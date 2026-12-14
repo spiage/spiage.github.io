@@ -1,0 +1,131 @@
+{
+  "chapter": "ch40",
+  "subchapter": "02",
+  "title": "Двусторонний обмен через `exec`, `printf` и `read`",
+  "description": "Через `exec` можно назначить дескриптор сетевому соединению, `printf` формировать запрос, а `read` читать ответ из указанного дескриптора.",
+  "learning_objectives": [
+    "`exec` позволяет связать дополнительный дескриптор с сетевым соединением.",
+    "`printf` формирует текстовую команду и передаёт её в дескриптор.",
+    "`read -u FD` читает из указанного дескриптора."
+  ],
+  "questions": [
+    {
+      "id": "ch40_02_q01",
+      "type": "single_choice",
+      "difficulty": "easy",
+      "question": "Как передать текстовую команду в дескриптор 3?",
+      "options": [
+        "`printf ... >&3`",
+        "`read ... <&3`",
+        "`exec 3>&-`",
+        "`timeout ...`"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "`printf` записывает форматированную команду в указанный дескриптор.",
+      "references": [
+        "vol4/part7/ch40_bash_network_io/02_fd_exchange.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch40_02_q02",
+      "type": "single_choice",
+      "difficulty": "easy",
+      "question": "Как прочитать ответ из дескриптора 3?",
+      "options": [
+        "`read ... <&3`",
+        "`printf ... >&3`",
+        "`exec 3>&-`",
+        "`timeout ...`"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "`read` читает из указанного дескриптора.",
+      "references": [
+        "vol4/part7/ch40_bash_network_io/02_fd_exchange.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch40_02_q03",
+      "type": "single_choice",
+      "difficulty": "medium",
+      "question": "Какой статус вернёт `read` после таймаута?",
+      "options": [
+        "Больше 128",
+        "Всегда 0",
+        "Всегда 1",
+        "Код 404"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Документация `read` определяет статус больший 128 для таймаута.",
+      "references": [
+        "vol4/part7/ch40_bash_network_io/02_fd_exchange.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch40_02_q04",
+      "type": "single_choice",
+      "difficulty": "medium",
+      "question": "Почему `read` не определяет границы сообщений TCP?",
+      "options": [
+        "TCP передаёт поток байтов",
+        "read работает только с UDP",
+        "Bash всегда сохраняет границы сообщений",
+        "TCP всегда запрещает `read`"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Границы сообщений определяет прикладной протокол.",
+      "references": [
+        "vol4/part7/ch40_bash_network_io/02_fd_exchange.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch40_02_q05",
+      "type": "single_choice",
+      "difficulty": "hard",
+      "question": "Как закрыть дескриптор?",
+      "options": [
+        "`exec 3>&-`",
+        "`read -u 3`",
+        "`printf >&3`",
+        "`timeout 3`"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "`exec 3>&-` закрывает дескриптор 3.",
+      "references": [
+        "vol4/part7/ch40_bash_network_io/02_fd_exchange.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    }
+  ],
+  "source_refs": [
+    "src/refs/bash/fd-exchange__ch40_02.md"
+  ],
+  "metadata": {
+    "created": "2026-12-13",
+    "total_questions": 5,
+    "estimated_time_minutes": 5
+  }
+}

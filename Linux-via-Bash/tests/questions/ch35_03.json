@@ -1,0 +1,129 @@
+{
+  "chapter": "ch35",
+  "subchapter": "03",
+  "title": "Ключи, CSR и локальный тестовый CA",
+  "description": "Для тестовой TLS-среды понадобятся ключи, запросы на подпись и собственный CA. Такой CA применяется только в лаборатории и не добавляется в системное доверие.",
+  "learning_objectives": [
+    "`req -newkey` создаёт ключ и соответствующий запрос на подпись сертификата.",
+    "`req -x509` позволяет создать самоподписанный сертификат.",
+    "`req -verify` проверяет подпись CSR."
+  ],
+  "questions": [
+    {
+      "id": "ch35_03_q01",
+      "type": "single_choice",
+      "difficulty": "easy",
+      "question": "Что создаёт `req -newkey rsa:2048`?",
+      "options": [
+        "Новый ключ и CSR",
+        "Только HTTP-запрос",
+        "Только сертификат сервера",
+        "Новый DNS-запрос"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Опция создаёт новый ключ и использует его для CSR.",
+      "references": [
+        "vol4/part7/ch35_openssl/03_keys_csr_ca.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch35_03_q02",
+      "type": "single_choice",
+      "difficulty": "easy",
+      "question": "Для чего нужен `req -verify`?",
+      "options": [
+        "Проверить подпись CSR",
+        "Проверить TLS-сервер",
+        "Подписать сертификат CA",
+        "Зашифровать канал"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Опция проверяет подпись запроса на сертификат.",
+      "references": [
+        "vol4/part7/ch35_openssl/03_keys_csr_ca.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch35_03_q03",
+      "type": "single_choice",
+      "difficulty": "medium",
+      "question": "Когда `req -x509` подходит для учебного стенда?",
+      "options": [
+        "Для самоподписанного сертификата в изолированной лаборатории",
+        "Для любого производственного HTTPS",
+        "Для замены DNSSEC",
+        "Для подписи чужого CA"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Самоподписанный сертификат полезен для локального эксперимента, но не является доверенным общим CA.",
+      "references": [
+        "vol4/part7/ch35_openssl/03_keys_csr_ca.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch35_03_q04",
+      "type": "single_choice",
+      "difficulty": "medium",
+      "question": "Должен ли тестовый CA автоматически становиться доверенным системным?",
+      "options": [
+        "Да",
+        "Нет"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Добавление CA в доверие — самостоятельное решение; для лаборатории оно не требуется.",
+      "references": [
+        "vol4/part7/ch35_openssl/03_keys_csr_ca.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch35_03_q05",
+      "type": "single_choice",
+      "difficulty": "hard",
+      "question": "Почему нельзя передавать закрытый ключ тестового CA?",
+      "options": [
+        "Он позволяет подписывать новые сертификаты от этого CA",
+        "Он меняет DNS-имя",
+        "Он отключает TLS",
+        "Он делает CSR недействительным"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Владение закрытым ключом CA позволяет подписывать сертификаты от его имени.",
+      "references": [
+        "vol4/part7/ch35_openssl/03_keys_csr_ca.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    }
+  ],
+  "source_refs": [
+    "src/refs/openssl/keys-csr-ca__ch35_03.md"
+  ],
+  "metadata": {
+    "created": "2026-12-13",
+    "total_questions": 5,
+    "estimated_time_minutes": 5
+  }
+}

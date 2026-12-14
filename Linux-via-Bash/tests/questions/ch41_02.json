@@ -1,0 +1,129 @@
+{
+  "chapter": "ch41",
+  "subchapter": "02",
+  "title": "Повторные попытки, экспоненциальная задержка и jitter",
+  "description": "Повторная попытка должна быть ограниченной и иметь задержку, чтобы не превратить временную ошибку в постоянную нагрузку. В задержке стоит сохранять интервал между вызовами и не запускать повтор без анализа причины.",
+  "learning_objectives": [
+    "`--retry` задаёт число повторов поддерживаемых временных ошибок curl.",
+    "`--retry-delay` управляет задержкой между повторами.",
+    "`--retry-max-time` ограничивает общее время повторов."
+  ],
+  "questions": [
+    {
+      "id": "ch41_02_q01",
+      "type": "single_choice",
+      "difficulty": "easy",
+      "question": "Что делает `--retry 3`?",
+      "options": [
+        "До трёх повторов",
+        "Три TCP-порта",
+        "Три DNS-запроса",
+        "Три HTTP-метода"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Опция ограничивает число повторов временных ошибок.",
+      "references": [
+        "vol4/part7/ch41_network_scripts/02_retries.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch41_02_q02",
+      "type": "single_choice",
+      "difficulty": "easy",
+      "question": "Для чего нужен `--retry-delay`?",
+      "options": [
+        "Задержка между повторами",
+        "Задержка DNS",
+        "Задержка TLS",
+        "Задержка HTTP"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Опция задаёт задержку между повторами.",
+      "references": [
+        "vol4/part7/ch41_network_scripts/02_retries.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch41_02_q03",
+      "type": "single_choice",
+      "difficulty": "medium",
+      "question": "Что ограничивает `--retry-max-time`?",
+      "options": [
+        "Общее время повторов",
+        "Время одного DNS-запроса",
+        "Время одного TLS-handshake",
+        "Число HTTP-заголовков"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Опция ограничивает общее время повторов.",
+      "references": [
+        "vol4/part7/ch41_network_scripts/02_retries.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch41_02_q04",
+      "type": "single_choice",
+      "difficulty": "medium",
+      "question": "Зачем откладывать повторную попытку?",
+      "options": [
+        "Не создавать постоянную нагрузку",
+        "Чтобы всегда заменить сервер",
+        "Чтобы отключить TLS",
+        "Чтобы изменить DNS"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Задержка помогает не превратить временную ошибку в постоянную нагрузку.",
+      "references": [
+        "vol4/part7/ch41_network_scripts/02_retries.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch41_02_q05",
+      "type": "single_choice",
+      "difficulty": "hard",
+      "question": "Можно ли повторять запрос бесконечно?",
+      "options": [
+        "Да",
+        "Нет"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Нужно ограничение общего времени и задержки.",
+      "references": [
+        "vol4/part7/ch41_network_scripts/02_retries.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    }
+  ],
+  "source_refs": [
+    "src/refs/curl/retries__ch41_02.md"
+  ],
+  "metadata": {
+    "created": "2026-12-13",
+    "total_questions": 5,
+    "estimated_time_minutes": 5
+  }
+}

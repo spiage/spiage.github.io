@@ -1,0 +1,131 @@
+{
+  "chapter": "ch29",
+  "subchapter": "04",
+  "title": "UDP и датаграммная модель обмена",
+  "description": "UDP-сокет позволяет отправлять датаграммы через `sendto`, а `connect` лишь назначает адрес назначения по умолчанию. Каждая операция приёма возвращает один пакет.",
+  "learning_objectives": [
+    "`sendto` и `sendmsg` принимают адрес назначения непосредственно при отправке.",
+    "`connect` для UDP задаёт адрес назначения по умолчанию и ограничивает источник принимаемых датаграмм.",
+    "Операция приёма возвращает один пакет; при недостаточном буфере пакет обрезается и устанавливается `MSG_TRUNC`."
+  ],
+  "questions": [
+    {
+      "id": "ch29_04_q01",
+      "type": "single_choice",
+      "difficulty": "easy",
+      "question": "Что задаёт `connect` для UDP-сокета?",
+      "options": [
+        "Надёжное TCP-соединение",
+        "Адрес назначения по умолчанию",
+        "Обязательный TLS-handshake",
+        "Новый сетевой интерфейс"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "`connect` задаёт ассоциацию адреса и позволяет использовать `send` или `write` без адреса.",
+      "references": [
+        "vol4/part7/ch29_sockets_transport/04_udp_datagrams.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch29_04_q02",
+      "type": "single_choice",
+      "difficulty": "easy",
+      "question": "Сколько пакетов возвращает одна операция приёма UDP?",
+      "options": [
+        "Один пакет",
+        "Всегда весь поток",
+        "Два пакета",
+        "Число пакетов равно MTU"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Каждая операция получения возвращает один пакет.",
+      "references": [
+        "vol4/part7/ch29_sockets_transport/04_udp_datagrams.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch29_04_q03",
+      "type": "single_choice",
+      "difficulty": "medium",
+      "question": "Что происходит с датаграммой, не помещающейся в буфер получателя?",
+      "options": [
+        "Она всегда повторяется",
+        "Она обрезается и устанавливается `MSG_TRUNC`",
+        "Она превращается в TCP-поток",
+        "Она автоматически фрагментируется приложением"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Документация `udp(7)` описывает обрезание и флаг `MSG_TRUNC`.",
+      "references": [
+        "vol4/part7/ch29_sockets_transport/04_udp_datagrams.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch29_04_q04",
+      "type": "single_choice",
+      "difficulty": "medium",
+      "question": "Что означает `EMSGSIZE` при отправке UDP?",
+      "options": [
+        "Слишком большая датаграмма с учётом MTU",
+        "Закончились TCP-порты",
+        "Ошибка сертификата",
+        "Пустой DNS-ответ"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Linux UDP может вернуть `EMSGSIZE`, если размер превышает допустимый для пути.",
+      "references": [
+        "vol4/part7/ch29_sockets_transport/04_udp_datagrams.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch29_04_q05",
+      "type": "single_choice",
+      "difficulty": "hard",
+      "question": "Почему после `connect` UDP не становится надёжным протоколом?",
+      "options": [
+        "Это лишь ассоциация адреса, а не TCP-подобное соединение",
+        "`connect` всегда шифрует UDP",
+        "UDP запрещает `connect`",
+        "Для надёжности нужен только `bind`"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "UDP остаётся датаграммным протоколом без гарантий доставки и порядка.",
+      "references": [
+        "vol4/part7/ch29_sockets_transport/04_udp_datagrams.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    }
+  ],
+  "source_refs": [
+    "src/refs/man7/udp-datagrams__ch29_04.md"
+  ],
+  "metadata": {
+    "created": "2026-12-13",
+    "total_questions": 5,
+    "estimated_time_minutes": 5
+  }
+}

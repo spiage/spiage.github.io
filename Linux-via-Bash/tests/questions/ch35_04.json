@@ -1,0 +1,131 @@
+{
+  "chapter": "ch35",
+  "subchapter": "04",
+  "title": "PEM, DER и PKCS#12",
+  "description": "Форматы PEM, DER и PKCS#12 служат разным представлениям сертификатов и связанных ключей. Преобразование формата не изменяет смысл сертификата и не заменяет его проверку.",
+  "learning_objectives": [
+    "PEM — текстовое представление с base64 и маркерами начала и конца.",
+    "DER — двоичная форма представления сертификата.",
+    "PKCS#12 — контейнер для сертификатов и связанных ключей."
+  ],
+  "questions": [
+    {
+      "id": "ch35_04_q01",
+      "type": "single_choice",
+      "difficulty": "easy",
+      "question": "Что представляет PEM?",
+      "options": [
+        "Текстовое представление с base64",
+        "Только закрытый ключ",
+        "DNS-зону",
+        "Бинарный HTTP-запрос"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "PEM содержит base64-представление данных с маркерами начала и конца.",
+      "references": [
+        "vol4/part7/ch35_openssl/04_formats.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch35_04_q02",
+      "type": "single_choice",
+      "difficulty": "easy",
+      "question": "Что представляет DER?",
+      "options": [
+        "Двоичное представление сертификата",
+        "Список DNS-серверов",
+        "Список HTTP-заголовков",
+        "Только закрытый ключ"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "DER — двоичное представление данных.",
+      "references": [
+        "vol4/part7/ch35_openssl/04_formats.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch35_04_q03",
+      "type": "single_choice",
+      "difficulty": "medium",
+      "question": "Для чего нужен PKCS#12?",
+      "options": [
+        "Контейнер для сертификатов и связанных ключей",
+        "Только сжатие CSR",
+        "Только TLS-handshake",
+        "Только DNS-запрос"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "PKCS#12 объединяет сертификаты и связанные с ними ключи.",
+      "references": [
+        "vol4/part7/ch35_openssl/04_formats.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch35_04_q04",
+      "type": "single_choice",
+      "difficulty": "medium",
+      "question": "Как преобразовать PEM в DER?",
+      "options": [
+        "`openssl x509 -outform DER`",
+        "`openssl req -verify`",
+        "`openssl version`",
+        "`openssl s_client -showcerts`"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Опция `-outform DER` задаёт формат вывода сертификата.",
+      "references": [
+        "vol4/part7/ch35_openssl/04_formats.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch35_04_q05",
+      "type": "single_choice",
+      "difficulty": "hard",
+      "question": "Меняет ли преобразование формата смысл сертификата?",
+      "options": [
+        "Да, всегда меняет",
+        "Нет, меняется представление, а не смысл",
+        "Только имя CA",
+        "Только номер порта"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Преобразование формата не меняет содержание или цепочку доверия сертификата.",
+      "references": [
+        "vol4/part7/ch35_openssl/04_formats.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    }
+  ],
+  "source_refs": [
+    "src/refs/openssl/certificate-formats__ch35_04.md"
+  ],
+  "metadata": {
+    "created": "2026-12-13",
+    "total_questions": 5,
+    "estimated_time_minutes": 5
+  }
+}

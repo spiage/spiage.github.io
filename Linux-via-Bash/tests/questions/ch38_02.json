@@ -1,0 +1,129 @@
+{
+  "chapter": "ch38",
+  "subchapter": "02",
+  "title": "WireGuard: ключи, интерфейсы и базовая конфигурация",
+  "description": "WireGuard настраивает peer, ключи, адрес интерфейса и путь трафика через `wg` или `wg-quick`. Приватный ключ не передаётся peer, а публичный ключ используется для идентификации.",
+  "learning_objectives": [
+    "`wg genkey` создаёт приватный ключ, `wg pubkey` вычисляет соответствующий публичный.",
+    "`wg set` настраивает интерфейс, peer, endpoint и allowed-ips.",
+    "`wg-quick` использует конфигурацию с `[Interface]` и `[Peer]`."
+  ],
+  "questions": [
+    {
+      "id": "ch38_02_q01",
+      "type": "single_choice",
+      "difficulty": "easy",
+      "question": "Как получить публичный ключ из приватного?",
+      "options": [
+        "`wg pubkey`",
+        "`wg genkey`",
+        "`wg show`",
+        "`wg-quick`"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "`wg pubkey` вычисляет соответствующий публичный ключ.",
+      "references": [
+        "vol4/part7/ch38_vpn/02_wireguard_setup.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch38_02_q02",
+      "type": "single_choice",
+      "difficulty": "easy",
+      "question": "Какой ключ передаётся peer?",
+      "options": [
+        "Публичный",
+        "Приватный"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Приватный ключ остаётся у владельца, peer получает публичный.",
+      "references": [
+        "vol4/part7/ch38_vpn/02_wireguard_setup.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch38_02_q03",
+      "type": "single_choice",
+      "difficulty": "medium",
+      "question": "Что задаёт `wg-quick`?",
+      "options": [
+        "Конфигурацию интерфейса и peer",
+        "Только DNS-зону",
+        "Только HTTP-запрос",
+        "Только SSH-ключ"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "`wg-quick` использует конфигурационный файл с `[Interface]` и `[Peer]`.",
+      "references": [
+        "vol4/part7/ch38_vpn/02_wireguard_setup.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch38_02_q04",
+      "type": "single_choice",
+      "difficulty": "medium",
+      "question": "Как проверить действующую конфигурацию WireGuard?",
+      "options": [
+        "`wg show`",
+        "`wg genkey`",
+        "`wg-quick` без конфигурации",
+        "`nslookup`"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "`wg show` показывает действующие peer и состояние.",
+      "references": [
+        "vol4/part7/ch38_vpn/02_wireguard_setup.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch38_02_q05",
+      "type": "single_choice",
+      "difficulty": "hard",
+      "question": "Почему `wg genkey | tee privatekey` требует осторожности?",
+      "options": [
+        "В файл попадает приватный ключ",
+        "Он публично доступен по UDP",
+        "Он всегда выводится на экран",
+        "Он всегда записывается в DNS"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Приватный ключ нужно защищать и не помещать в публичные команды и журналы.",
+      "references": [
+        "vol4/part7/ch38_vpn/02_wireguard_setup.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    }
+  ],
+  "source_refs": [
+    "src/refs/wireguard/setup__ch38_02.md"
+  ],
+  "metadata": {
+    "created": "2026-12-13",
+    "total_questions": 5,
+    "estimated_time_minutes": 5
+  }
+}

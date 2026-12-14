@@ -1,0 +1,129 @@
+{
+  "chapter": "ch31",
+  "subchapter": "01",
+  "title": "Пространство имён, зоны и делегирование",
+  "description": "DNS распределяет данные об именах между серверами. Авторитетные данные объединяются в зоны, а иерархия позволяет делегировать ответственность за части пространства имён.",
+  "learning_objectives": [
+    "Пространство доменных имён распределено между серверами, которые являются авторитетными для своих частей.",
+    "Авторитетные данные организованы в зоны с определёнными границами.",
+    "Name server обслуживает зоны, resolver обращается к серверам за информацией."
+  ],
+  "questions": [
+    {
+      "id": "ch31_01_q01",
+      "type": "single_choice",
+      "difficulty": "easy",
+      "question": "Что объединяет авторитетные данные DNS?",
+      "options": [
+        "Зоны",
+        "TCP-соединения",
+        "TLS-сертификаты",
+        "MAC-адреса"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "RFC 1034 организует авторитетные данные в зоны.",
+      "references": [
+        "vol4/part7/ch31_dns_fundamentals/01_namespace_zones.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch31_01_q02",
+      "type": "single_choice",
+      "difficulty": "easy",
+      "question": "Какой участник обращается к name server за информацией?",
+      "options": [
+        "Resolver",
+        "DHCP-реле",
+        "HTTP-proxy",
+        "Network namespace"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Resolver извлекает информацию из name server.",
+      "references": [
+        "vol4/part7/ch31_dns_fundamentals/01_namespace_zones.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch31_01_q03",
+      "type": "single_choice",
+      "difficulty": "medium",
+      "question": "Что делает сервер при рекурсивном подходе?",
+      "options": [
+        "Сам продолжает запрос для клиента",
+        "Всегда отвечает NXDOMAIN",
+        "Запрещает UDP",
+        "Отключает кэш"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "При рекурсии сервер преследует запрос для клиента.",
+      "references": [
+        "vol4/part7/ch31_dns_fundamentals/01_namespace_zones.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch31_01_q04",
+      "type": "single_choice",
+      "difficulty": "medium",
+      "question": "Какой ответ характерен для итеративного подхода?",
+      "options": [
+        "Направление клиента к другому серверу",
+        "Шифрование ответа",
+        "Обязательный HTTP 200",
+        "Новый TCP-порт клиента"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "При итеративном подходе сервер направляет клиента к другому серверу.",
+      "references": [
+        "vol4/part7/ch31_dns_fundamentals/01_namespace_zones.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch31_01_q05",
+      "type": "single_choice",
+      "difficulty": "hard",
+      "question": "Является ли любой DNS-сервер авторитетным для любого имени?",
+      "options": [
+        "Да",
+        "Нет"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Сервер является авторитетным для своих зон, а не для всего пространства имён.",
+      "references": [
+        "vol4/part7/ch31_dns_fundamentals/01_namespace_zones.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    }
+  ],
+  "source_refs": [
+    "src/refs/rfc/rfc1034__ch31_01.md"
+  ],
+  "metadata": {
+    "created": "2026-12-13",
+    "total_questions": 5,
+    "estimated_time_minutes": 5
+  }
+}

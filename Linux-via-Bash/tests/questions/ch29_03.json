@@ -1,0 +1,129 @@
+{
+  "chapter": "ch29",
+  "subchapter": "03",
+  "title": "Состояния TCP, буферы и `TIME_WAIT`",
+  "description": "TCP-соединение имеет состояние и буферы отправки и приёма. Их размеры и параметры можно наблюдать через интерфейс сокетов, а состояние определяет допустимые операции.",
+  "learning_objectives": [
+    "Протокол отслеживает состояние соединения и переходы между его этапами.",
+    "`SO_RCVBUF` и `SO_SNDBUF` задают размеры буферов приёма и отправки через `setsockopt`.",
+    "Ядро учитывает дополнительные внутренние расходы и может вернуть удвоенное относительно запрошенного значение буфера."
+  ],
+  "questions": [
+    {
+      "id": "ch29_03_q01",
+      "type": "single_choice",
+      "difficulty": "easy",
+      "question": "Для чего используются `SO_RCVBUF` и `SO_SNDBUF`?",
+      "options": [
+        "Для размеров буферов приёма и отправки",
+        "Для выбора DNS",
+        "Для номера TCP-порта",
+        "Для подписи пакета"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Эти параметры управляют размерами буферов сокета.",
+      "references": [
+        "vol4/part7/ch29_sockets_transport/03_tcp_states_buffers.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch29_03_q02",
+      "type": "single_choice",
+      "difficulty": "easy",
+      "question": "Всегда ли `getsockopt(SO_RCVBUF)` возвращает ровно заданное приложением число?",
+      "options": [
+        "Да",
+        "Нет"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Linux учитывает внутренние расходы и возвращает увеличенное значение.",
+      "references": [
+        "vol4/part7/ch29_sockets_transport/03_tcp_states_buffers.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch29_03_q03",
+      "type": "single_choice",
+      "difficulty": "medium",
+      "question": "Какая операция изменяет параметр сокета?",
+      "options": [
+        "`setsockopt`",
+        "`bind`",
+        "`accept`",
+        "`close`"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Параметры устанавливаются через `setsockopt`, читаются через `getsockopt`.",
+      "references": [
+        "vol4/part7/ch29_sockets_transport/03_tcp_states_buffers.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch29_03_q04",
+      "type": "single_choice",
+      "difficulty": "medium",
+      "question": "Ограничивает ли нулевой `SO_RCVTIMEO` время ожидания по умолчанию?",
+      "options": [
+        "Да, всегда нулём",
+        "Нет, это отсутствие такого таймаута",
+        "Да, ровно одной секундой",
+        "Зависит от DNS"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Нулевое значение по умолчанию означает отсутствие таймаута операции.",
+      "references": [
+        "vol4/part7/ch29_sockets_transport/03_tcp_states_buffers.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch29_03_q05",
+      "type": "single_choice",
+      "difficulty": "hard",
+      "question": "Почему состояние TCP важно для диагностики?",
+      "options": [
+        "Оно заменяет журнал приложения",
+        "Оно определяет допустимые переходы и операции соединения",
+        "Оно показывает содержимое HTTP",
+        "Оно задаёт IP-адрес интерфейса"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Поведение сокета зависит от состояния соединения.",
+      "references": [
+        "vol4/part7/ch29_sockets_transport/03_tcp_states_buffers.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    }
+  ],
+  "source_refs": [
+    "src/refs/man7/tcp-states-buffers__ch29_03.md"
+  ],
+  "metadata": {
+    "created": "2026-12-13",
+    "total_questions": 5,
+    "estimated_time_minutes": 5
+  }
+}

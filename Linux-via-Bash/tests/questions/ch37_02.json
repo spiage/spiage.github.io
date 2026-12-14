@@ -1,0 +1,131 @@
+{
+  "chapter": "ch37",
+  "subchapter": "02",
+  "title": "Удалённые команды: кавычки, stdin и коды возврата",
+  "description": "SSH передаёт строку команды на удалённую сторону, где её интерпретирует удалённый shell. Локальный shell сначала разбирает аргументы вызова SSH; поэтому кавычки и подстановки нужно анализировать на обеих сторонах.",
+  "learning_objectives": [
+    "Аргумент `command` выполняется на удалённом сервере вместо интерактивного login shell.",
+    "Аргументы команды объединяются пробелами перед передачей на удалённую сторону.",
+    "`ConnectTimeout` ограничивает время подключения, `ConnectionAttempts` — число попыток."
+  ],
+  "questions": [
+    {
+      "id": "ch37_02_q01",
+      "type": "single_choice",
+      "difficulty": "easy",
+      "question": "Где выполняется команда `ssh host command`?",
+      "options": [
+        "На удалённом сервере",
+        "Только в локальном shell",
+        "В DNS",
+        "В HTTP-proxy"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "При наличии команды SSH выполняет её на удалённом сервере.",
+      "references": [
+        "vol4/part7/ch37_ssh/02_remote_commands_quoting.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch37_02_q02",
+      "type": "single_choice",
+      "difficulty": "easy",
+      "question": "Что происходит с дополнительными аргументами команды SSH?",
+      "options": [
+        "Они объединяются пробелами перед отправкой",
+        "Они передаются как отдельные аргументы в TCP",
+        "Они удаляются",
+        "Они выполняются локально"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Дополнительные аргументы объединяются перед передачей удалённой стороне.",
+      "references": [
+        "vol4/part7/ch37_ssh/02_remote_commands_quoting.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch37_02_q03",
+      "type": "single_choice",
+      "difficulty": "medium",
+      "question": "Почему одинарные кавычки важны для удалённой команды?",
+      "options": [
+        "Они позволяют сохранить удалённые подстановки до удалённого shell",
+        "Они запускают команду дважды",
+        "Они отключают SSH",
+        "Они задают DNS"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Одинарные кавычки позволяют избежать преждевременного раскрытия ряда подстановок локальным shell.",
+      "references": [
+        "vol4/part7/ch37_ssh/02_remote_commands_quoting.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch37_02_q04",
+      "type": "single_choice",
+      "difficulty": "medium",
+      "question": "Можно ли считать строку `ssh host 'echo $HOME'` во всех контекстах гарантированно удалённой командой без анализа кавычек?",
+      "options": [
+        "Да, всегда",
+        "Нет, нужно анализировать обе стороны",
+        "Только для root",
+        "Только для UDP"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Локальный shell, SSH и удалённый shell определяют интерпретацию команды на разных этапах.",
+      "references": [
+        "vol4/part7/ch37_ssh/02_remote_commands_quoting.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch37_02_q05",
+      "type": "single_choice",
+      "difficulty": "hard",
+      "question": "Что означает `ConnectionAttempts=5`?",
+      "options": [
+        "До пяти попыток соединения",
+        "Пять серверов за один HTTP-запрос",
+        "Пять портов",
+        "Пять TLS-сертификатов"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Параметр задаёт количество попыток соединения.",
+      "references": [
+        "vol4/part7/ch37_ssh/02_remote_commands_quoting.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    }
+  ],
+  "source_refs": [
+    "src/refs/openssh/remote-commands__ch37_02.md"
+  ],
+  "metadata": {
+    "created": "2026-12-13",
+    "total_questions": 5,
+    "estimated_time_minutes": 5
+  }
+}

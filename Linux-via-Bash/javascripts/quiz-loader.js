@@ -306,6 +306,189 @@ const QUIZ_CONFIG = {
         }
       ]
     }
+    {
+      part: "Части VII–X. Networks via Bash",
+      chapters: [
+        {
+          id: "ch27",
+          title: "Глава 27. Сетевая модель Linux",
+          subchapters: [
+            { id: "ch27_01", title: "Путь сетевого пакета: процесс, стек протоколов и интерфейс", questions: 5 },
+            { id: "ch27_02", title: "Интерфейсы и IP-адресация", questions: 5 },
+            { id: "ch27_03", title: "TCP, UDP, порты и сетевые конечные точки", questions: 5 },
+            { id: "ch27_04", title: "Сокет как файловый дескриптор процесса", questions: 5 },
+            { id: "ch27_05", title: "Послойная модель сетевых ошибок", questions: 5 }
+          ]
+        },
+        {
+          id: "ch28",
+          title: "Глава 28. Интерфейсы, адресация и маршрутизация",
+          subchapters: [
+            { id: "ch28_01", title: "`ip link` и `ip address`: состояние и адреса интерфейсов", questions: 5 },
+            { id: "ch28_02", title: "`ip route` и `ip rule`: маршруты и политики выбора", questions: 5 },
+            { id: "ch28_03", title: "`ip neigh`: ARP и обнаружение соседей", questions: 5 },
+            { id: "ch28_04", title: "NAT: преобразование адресов и портов", questions: 5 },
+            { id: "ch28_05", title: "Network namespaces, `veth` и TUN/TAP", questions: 5 }
+          ]
+        },
+        {
+          id: "ch29",
+          title: "Глава 29. Сокеты и транспортные протоколы",
+          subchapters: [
+            { id: "ch29_01", title: "Системные вызовы сокетов: от `socket` до `close`", questions: 5 },
+            { id: "ch29_02", title: "Жизненный цикл TCP-соединения", questions: 5 },
+            { id: "ch29_03", title: "Состояния TCP, буферы и `TIME_WAIT`", questions: 5 },
+            { id: "ch29_04", title: "UDP и датаграммная модель обмена", questions: 5 },
+            { id: "ch29_05", title: "Таймауты и параметры сокетов", questions: 5 }
+          ]
+        },
+        {
+          id: "ch30",
+          title: "Глава 30. Наблюдение за соединениями и трафиком",
+          subchapters: [
+            { id: "ch30_01", title: "`ss`: слушающие и установленные сокеты", questions: 5 },
+            { id: "ch30_02", title: "`ss`: фильтры, процессы, память и таймеры", questions: 5 },
+            { id: "ch30_03", title: "`ping`, `traceroute` и `mtr`", questions: 5 },
+            { id: "ch30_04", title: "`ethtool` и `nstat`: интерфейс и счётчики стека", questions: 5 },
+            { id: "ch30_05", title: "`tcpdump`: захват и анализ трафика", questions: 5 }
+          ]
+        },
+        {
+          id: "ch31",
+          title: "Глава 31. DNS: устройство и разрешение имён",
+          subchapters: [
+            { id: "ch31_01", title: "Пространство имён, зоны и делегирование", questions: 5 },
+            { id: "ch31_02", title: "Типы DNS-записей", questions: 5 },
+            { id: "ch31_03", title: "Рекурсия, итерация, кэширование и TTL", questions: 5 },
+            { id: "ch31_04", title: "DNS-транспорт: UDP, TCP и EDNS", questions: 5 },
+            { id: "ch31_05", title: "DNS-сообщения: запросы, ответы и коды состояния", questions: 5 }
+          ]
+        },
+        {
+          id: "ch32",
+          title: "Глава 32. DNS: диагностика и защищённое разрешение",
+          subchapters: [
+            { id: "ch32_01", title: "Разрешение имён в Linux: NSS, `resolv.conf` и `getent`", questions: 5 },
+            { id: "ch32_02", title: "`dig` и `drill`: практическая диагностика DNS", questions: 5 },
+            { id: "ch32_03", title: "DNSSEC: подписи и цепочка доверия", questions: 5 },
+            { id: "ch32_04", title: "DNS over TLS и DNS over HTTPS", questions: 5 },
+            { id: "ch32_05", title: "Split DNS, VPN и DNS-утечки", questions: 5 }
+          ]
+        },
+        {
+          id: "ch33",
+          title: "Глава 33. HTTP, REST и curl",
+          subchapters: [
+            { id: "ch33_01", title: "HTTP-запрос и ответ", questions: 5 },
+            { id: "ch33_02", title: "HTTP/1.1, HTTP/2 и HTTP/3", questions: 5 },
+            { id: "ch33_03", title: "`curl`: запросы, заголовки и тело ответа", questions: 5 },
+            { id: "ch33_04", title: "`curl`: перенаправления, cookies и аутентификация", questions: 5 },
+            { id: "ch33_05", title: "JSON API и надёжная обработка ответов `curl`", questions: 5 }
+          ]
+        },
+        {
+          id: "ch34",
+          title: "Глава 34. TLS: защищённое соединение",
+          subchapters: [
+            { id: "ch34_01", title: "TLS handshake", questions: 5 },
+            { id: "ch34_02", title: "Сертификаты X.509 и цепочка доверия", questions: 5 },
+            { id: "ch34_03", title: "SAN, SNI и ALPN", questions: 5 },
+            { id: "ch34_04", title: "TLS 1.2 и TLS 1.3", questions: 5 },
+            { id: "ch34_05", title: "mTLS, OCSP и диагностика TLS", questions: 5 }
+          ]
+        },
+        {
+          id: "ch35",
+          title: "Глава 35. OpenSSL на практике",
+          subchapters: [
+            { id: "ch35_01", title: "`openssl s_client`: исследование TLS-сервера", questions: 5 },
+            { id: "ch35_02", title: "`openssl verify` и `openssl x509`", questions: 5 },
+            { id: "ch35_03", title: "Ключи, CSR и локальный тестовый CA", questions: 5 },
+            { id: "ch35_04", title: "PEM, DER и PKCS#12", questions: 5 },
+            { id: "ch35_05", title: "`openssl s_server`: локальный TLS и mTLS", questions: 5 }
+          ]
+        },
+        {
+          id: "ch36",
+          title: "Глава 36. Межсетевые экраны, NAT и фильтрация",
+          subchapters: [
+            { id: "ch36_01", title: "Путь пакета через Netfilter", questions: 5 },
+            { id: "ch36_02", title: "`nftables`: таблицы, цепочки и правила", questions: 5 },
+            { id: "ch36_03", title: "Stateful-фильтрация и `conntrack`", questions: 5 },
+            { id: "ch36_04", title: "NAT, masquerade, DNAT и перенаправление портов", questions: 5 },
+            { id: "ch36_05", title: "Безопасное управление правилами, firewalld, UFW и Docker", questions: 5 }
+          ]
+        },
+        {
+          id: "ch37",
+          title: "Глава 37. SSH как сетевой инструмент",
+          subchapters: [
+            { id: "ch37_01", title: "Аутентификация ключами и проверка `known_hosts`", questions: 5 },
+            { id: "ch37_02", title: "Удалённые команды: кавычки, stdin и коды возврата", questions: 5 },
+            { id: "ch37_03", title: "`scp`, `sftp` и `rsync`", questions: 5 },
+            { id: "ch37_04", title: "`ProxyJump`, `ProxyCommand` и мультиплексирование", questions: 5 },
+            { id: "ch37_05", title: "Безопасная неинтерактивная автоматизация SSH", questions: 5 }
+          ]
+        },
+        {
+          id: "ch38",
+          title: "Глава 38. VPN: туннели и виртуальные частные сети",
+          subchapters: [
+            { id: "ch38_01", title: "VPN: туннелирование, маршрутизация и модель доверия", questions: 5 },
+            { id: "ch38_02", title: "WireGuard: ключи, интерфейсы и базовая конфигурация", questions: 5 },
+            { id: "ch38_03", title: "WireGuard: `AllowedIPs`, NAT и keepalive", questions: 5 },
+            { id: "ch38_04", title: "OpenVPN: TLS, сертификаты и маршруты", questions: 5 },
+            { id: "ch38_05", title: "Диагностика VPN: DNS, IPv6, MTU/MSS и kill switch", questions: 5 }
+          ]
+        },
+        {
+          id: "ch39",
+          title: "Глава 39. Прокси, SOCKS5 и обход сетевых ограничений",
+          subchapters: [
+            { id: "ch39_01", title: "Forward proxy, reverse proxy и HTTP CONNECT", questions: 5 },
+            { id: "ch39_02", title: "SOCKS5: handshake, аутентификация и UDP ASSOC", questions: 5 },
+            { id: "ch39_03", title: "SSH-туннели: `ssh -L`, `ssh -R` и `ssh -D`", questions: 5 },
+            { id: "ch39_04", title: "Переменные окружения и `proxychains`", questions: 5 },
+            { id: "ch39_05", title: "Tor и подключаемые транспорты", questions: 5 },
+            { id: "ch39_06", title: "Shadowsocks, Xray, VLESS и Reality", questions: 5 },
+            { id: "ch39_07", title: "DPI, блокировки по DNS/IP/SNI и проверка утечек", questions: 5 }
+          ]
+        },
+        {
+          id: "ch40",
+          title: "Глава 40. Сетевое программирование на Bash",
+          subchapters: [
+            { id: "ch40_01", title: "`/dev/tcp` и `/dev/udp`", questions: 5 },
+            { id: "ch40_02", title: "Двусторонний обмен через `exec`, `printf` и `read`", questions: 5 },
+            { id: "ch40_03", title: "Таймауты, ошибки и очистка", questions: 5 },
+            { id: "ch40_04", title: "`nc`, `ncat` и `socat`", questions: 5 },
+            { id: "ch40_05", title: "Границы Bash: TLS, бинарные протоколы и нагрузка", questions: 5 }
+          ]
+        },
+        {
+          id: "ch41",
+          title: "Глава 41. Надёжные сетевые скрипты",
+          subchapters: [
+            { id: "ch41_01", title: "Коды возврата `curl`, SSH и OpenSSL", questions: 5 },
+            { id: "ch41_02", title: "Повторные попытки, экспоненциальная задержка и jitter", questions: 5 },
+            { id: "ch41_03", title: "Параллельные проверки и ограничение частоты запросов", questions: 5 },
+            { id: "ch41_04", title: "Журналирование, секреты и валидация входных данных", questions: 5 },
+            { id: "ch41_05", title: "`network-online.target`, службы и таймеры systemd", questions: 5 }
+          ]
+        },
+        {
+          id: "ch42",
+          title: "Глава 42. Интегрированные сценарии",
+          subchapters: [
+            { id: "ch42_01", title: "Полная послойная диагностика", questions: 5 },
+            { id: "ch42_02", title: "Мониторинг HTTPS и сроков действия сертификатов", questions: 5 },
+            { id: "ch42_03", title: "Проверка VPN и прокси: DNS и внешний адрес", questions: 5 },
+            { id: "ch42_04", title: "Лаборатория: network namespaces, NAT и nftables", questions: 5 },
+            { id: "ch42_05", title: "Итоговый проект: диагностический инструментарий Bash", questions: 5 }
+          ]
+        }
+      ]
+    }
   ]
 };
 

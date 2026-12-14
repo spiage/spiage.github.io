@@ -1,0 +1,129 @@
+{
+  "chapter": "ch39",
+  "subchapter": "03",
+  "title": "SSH-туннели: `ssh -L`, `ssh -R` и `ssh -D`",
+  "description": "Локальный `ssh -L` перенаправляет подключения через SSH-сервер, удалённый `ssh -R` открывает доступ в обратном направлении, а `ssh -D` создаёт SOCKS-прокси.",
+  "learning_objectives": [
+    "`ssh -L` перенаправляет локальные TCP-подключения через SSH-сервер.",
+    "`ssh -R` позволяет удалённой стороне обращаться к локальному сервису.",
+    "`ssh -D` запускает динамическое перенаправление с поддержкой SOCKS4 и SOCKS5."
+  ],
+  "questions": [
+    {
+      "id": "ch39_03_q01",
+      "type": "single_choice",
+      "difficulty": "easy",
+      "question": "Что делает `ssh -D 1080`?",
+      "options": [
+        "Создаёт SOCKS-прокси",
+        "Создаёт VPN-интерфейс",
+        "Запускает HTTP-сервер",
+        "Отключает SSH"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "`ssh -D` создаёт динамический SOCKS-прокси.",
+      "references": [
+        "vol4/part7/ch39_proxy_access/03_ssh_forwarding.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch39_03_q02",
+      "type": "single_choice",
+      "difficulty": "easy",
+      "question": "Что делает `ssh -L 8080:localhost:8080`?",
+      "options": [
+        "Перенаправляет локальный порт через SSH",
+        "Запускает DNS-сервер",
+        "Создаёт TUN-интерфейс",
+        "Отключает SSH-аутентификацию"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "`ssh -L` перенаправляет локальные подключения через SSH-сервер.",
+      "references": [
+        "vol4/part7/ch39_proxy_access/03_ssh_forwarding.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch39_03_q03",
+      "type": "single_choice",
+      "difficulty": "medium",
+      "question": "Что делает `ssh -R`?",
+      "options": [
+        "Позволяет удалённой стороне обращаться к локальному сервису",
+        "Создаёт локальный SOCKS",
+        "Запускает DNS-зону",
+        "Отключает TCP"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "`ssh -R` задаёт удалённое перенаправление.",
+      "references": [
+        "vol4/part7/ch39_proxy_access/03_ssh_forwarding.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch39_03_q04",
+      "type": "single_choice",
+      "difficulty": "medium",
+      "question": "Какой параметр завершает команду после неудачного туннеля?",
+      "options": [
+        "`ExitOnForwardFailure`",
+        "`BatchMode`",
+        "`ConnectTimeout`",
+        "`IdentitiesOnly`"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Опция делает неудачу туннеля условием завершения.",
+      "references": [
+        "vol4/part7/ch39_proxy_access/03_ssh_forwarding.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch39_03_q05",
+      "type": "single_choice",
+      "difficulty": "hard",
+      "question": "Заменяет ли `ssh -D` VPN для любого приложения?",
+      "options": [
+        "Да",
+        "Нет"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Для SOCKS-прокси приложение должно поддерживать такой режим или запускаться через proxychains.",
+      "references": [
+        "vol4/part7/ch39_proxy_access/03_ssh_forwarding.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    }
+  ],
+  "source_refs": [
+    "src/refs/openssh/ssh-forwarding__ch39_03.md"
+  ],
+  "metadata": {
+    "created": "2026-12-13",
+    "total_questions": 5,
+    "estimated_time_minutes": 5
+  }
+}

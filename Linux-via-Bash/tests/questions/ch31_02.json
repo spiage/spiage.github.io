@@ -1,0 +1,131 @@
+{
+  "chapter": "ch31",
+  "subchapter": "02",
+  "title": "Типы DNS-записей",
+  "description": "Разные записи отвечают за адреса, имена серверов, псевдонимы, почту и служебные данные. Тип записи определяет смысл ответа, а не только формат возвращаемого значения.",
+  "learning_objectives": [
+    "A связывает имя с адресом IPv4, AAAA — с адресом IPv6.",
+    "CNAME задаёт каноническое имя псевдонима, NS — авторитетный сервер имени, SOA — начало зоны ответственности.",
+    "MX описывает почтовый обмен, PTR — обратное отображение, TXT — текстовые строки."
+  ],
+  "questions": [
+    {
+      "id": "ch31_02_q01",
+      "type": "single_choice",
+      "difficulty": "easy",
+      "question": "Какой тип записи содержит адрес IPv4?",
+      "options": [
+        "A",
+        "AAAA",
+        "CNAME",
+        "MX"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Запись A связывает имя с адресом IPv4.",
+      "references": [
+        "vol4/part7/ch31_dns_fundamentals/02_record_types.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch31_02_q02",
+      "type": "single_choice",
+      "difficulty": "easy",
+      "question": "Какой тип записи содержит адрес IPv6?",
+      "options": [
+        "A",
+        "AAAA",
+        "PTR",
+        "TXT"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "AAAA предназначен для адреса IPv6.",
+      "references": [
+        "vol4/part7/ch31_dns_fundamentals/02_record_types.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch31_02_q03",
+      "type": "single_choice",
+      "difficulty": "medium",
+      "question": "Что задаёт CNAME?",
+      "options": [
+        "Каноническое имя псевдонима",
+        "Почтовый сервер",
+        "Адрес IPv6",
+        "Ключ DNSSEC"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "CNAME указывает каноническое имя для псевдонима.",
+      "references": [
+        "vol4/part7/ch31_dns_fundamentals/02_record_types.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch31_02_q04",
+      "type": "single_choice",
+      "difficulty": "medium",
+      "question": "Для чего нужна MX-запись?",
+      "options": [
+        "Почтовый обмен",
+        "Сетевой маршрут",
+        "TLS-handshake",
+        "UDP-порт"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "MX описывает почтовый обмен для имени.",
+      "references": [
+        "vol4/part7/ch31_dns_fundamentals/02_record_types.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch31_02_q05",
+      "type": "single_choice",
+      "difficulty": "hard",
+      "question": "Для чего нужна CAA-запись?",
+      "options": [
+        "Ограничение CA, которые могут выдавать сертификаты",
+        "Ускорение DNS",
+        "Обнаружение соседей",
+        "Шифрование DNS"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "CAA публикует разрешения на выдачу сертификатов удостоверяющим центрам.",
+      "references": [
+        "vol4/part7/ch31_dns_fundamentals/02_record_types.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    }
+  ],
+  "source_refs": [
+    "src/refs/rfc/dns-record-types__ch31_02.md"
+  ],
+  "metadata": {
+    "created": "2026-12-13",
+    "total_questions": 5,
+    "estimated_time_minutes": 5
+  }
+}

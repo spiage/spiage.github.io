@@ -1,0 +1,129 @@
+{
+  "chapter": "ch39",
+  "subchapter": "02",
+  "title": "SOCKS5: handshake, аутентификация и UDP ASSOC",
+  "description": "SOCKS5 позволяет клиенту обращаться к прокси с командами `CONNECT`, `BIND` и `UDP ASSOC`. После согласования метода аутентификации клиент передаёт запрос к удалённому адресу.",
+  "learning_objectives": [
+    "SOCKS5 начинается с предложения клиентом поддерживаемых методов аутентификации.",
+    "Сервер выбирает метод, после чего клиент отправляет запрос на соединение.",
+    "`CONNECT` используется для исходящего TCP-соединения."
+  ],
+  "questions": [
+    {
+      "id": "ch39_02_q01",
+      "type": "single_choice",
+      "difficulty": "easy",
+      "question": "Что делает клиент в начале работы SOCKS5?",
+      "options": [
+        "Предлагает методы аутентификации",
+        "Сразу запускает TLS",
+        "Сразу меняет DNS-зону",
+        "Сразу создаёт VPN-интерфейс"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Сначала клиент предлагает поддерживаемые методы аутентификации.",
+      "references": [
+        "vol4/part7/ch39_proxy_access/02_socks5.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch39_02_q02",
+      "type": "single_choice",
+      "difficulty": "easy",
+      "question": "Для чего нужен `UDP ASSOC`?",
+      "options": [
+        "Обмен UDP-датаграммами",
+        "Установление TCP-соединения",
+        "Запуск TLS-сервера",
+        "Проверка DNSSEC"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "`UDP ASSOC` предназначен для UDP-датаграмм.",
+      "references": [
+        "vol4/part7/ch39_proxy_access/02_socks5.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch39_02_q03",
+      "type": "single_choice",
+      "difficulty": "medium",
+      "question": "Что происходит между выбором аутентификации и `CONNECT`?",
+      "options": [
+        "Сервер выбирает метод аутентификации",
+        "Всегда создаётся TUN-интерфейс",
+        "Всегда отключается DNS",
+        "Запускается HTTP-сервер"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Сервер выбирает метод, после чего клиент может отправить `CONNECT`.",
+      "references": [
+        "vol4/part7/ch39_proxy_access/02_socks5.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch39_02_q04",
+      "type": "single_choice",
+      "difficulty": "medium",
+      "question": "Может ли проблема аутентификации SOCKS повторить ошибку удалённого HTTPS-сервера?",
+      "options": [
+        "Да",
+        "Нет"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Это разные этапы и разные протоколы.",
+      "references": [
+        "vol4/part7/ch39_proxy_access/02_socks5.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch39_02_q05",
+      "type": "single_choice",
+      "difficulty": "hard",
+      "question": "Относится ли SOCKS5 к VPN-интерфейсам?",
+      "options": [
+        "Да, это всегда полноценный VPN",
+        "Нет, это прокси-протокол",
+        "Только для UDP",
+        "Только для HTTP"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "SOCKS5 не создаёт универсальный VPN-интерфейс для всех IP-пакетов.",
+      "references": [
+        "vol4/part7/ch39_proxy_access/02_socks5.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    }
+  ],
+  "source_refs": [
+    "src/refs/rfc/socks5__ch39_02.md"
+  ],
+  "metadata": {
+    "created": "2026-12-13",
+    "total_questions": 5,
+    "estimated_time_minutes": 5
+  }
+}

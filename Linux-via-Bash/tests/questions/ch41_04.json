@@ -1,0 +1,131 @@
+{
+  "chapter": "ch41",
+  "subchapter": "04",
+  "title": "Журналирование, секреты и валидация входных данных",
+  "description": "Диагностика должна оставлять полезный след, но не попадать в него секретами. Логируются фактическая операция, адрес, код возврата и результат, а не пароли, ключи и токены.",
+  "learning_objectives": [
+    "В журнал полезно записывать команду, адрес, код возврата и полученный результат.",
+    "Для неинтерактивной работы используются ключи, `BatchMode` и ограниченные таймауты.",
+    "`Authorization` и `Cookie` не следует записывать в логи или передавать другому origin."
+  ],
+  "questions": [
+    {
+      "id": "ch41_04_q01",
+      "type": "single_choice",
+      "difficulty": "easy",
+      "question": "Что не следует записывать в журнал?",
+      "options": [
+        "Токены и приватные ключи",
+        "Код возврата",
+        "Имя команды",
+        "HTTP-статус"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Секретные данные не должны попадать в общий журнал.",
+      "references": [
+        "vol4/part7/ch41_network_scripts/04_logging_secrets.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch41_04_q02",
+      "type": "single_choice",
+      "difficulty": "easy",
+      "question": "Что полезно записывать в журнал?",
+      "options": [
+        "Команду, адрес, код возврата и результат",
+        "Пароль",
+        "Приватный ключ",
+        "Токен"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "В журнал нужны операция, адрес, код возврата и результат.",
+      "references": [
+        "vol4/part7/ch41_network_scripts/04_logging_secrets.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch41_04_q03",
+      "type": "single_choice",
+      "difficulty": "medium",
+      "question": "Почему `curl -v` может быть опасен в общем логе?",
+      "options": [
+        "Он может показать секретные заголовки",
+        "Он всегда отключает TLS",
+        "Он заменяет DNS",
+        "Он меняет HTTP-метод"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Подробный вывод может включать секретные заголовки.",
+      "references": [
+        "vol4/part7/ch41_network_scripts/04_logging_secrets.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch41_04_q04",
+      "type": "single_choice",
+      "difficulty": "medium",
+      "question": "Для чего нужен `BatchMode`?",
+      "options": [
+        "Не ждать интерактивного ввода",
+        "Отключить проверку сервера",
+        "Заменить ключи",
+        "Отключить DNS"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "BatchMode запрещает интерактивные запросы в пакетной работе.",
+      "references": [
+        "vol4/part7/ch41_network_scripts/04_logging_secrets.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch41_04_q05",
+      "type": "single_choice",
+      "difficulty": "hard",
+      "question": "Почему `Authorization` и `Cookie` нельзя бездумно записывать в журнал?",
+      "options": [
+        "Они могут раскрыть секретные данные",
+        "Они всегда открыты",
+        "Они не содержат данных",
+        "Они не используются"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Эти заголовки могут содержать токены и cookies пользователя.",
+      "references": [
+        "vol4/part7/ch41_network_scripts/04_logging_secrets.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    }
+  ],
+  "source_refs": [
+    "src/refs/bash/logging-secrets__ch41_04.md"
+  ],
+  "metadata": {
+    "created": "2026-12-13",
+    "total_questions": 5,
+    "estimated_time_minutes": 5
+  }
+}

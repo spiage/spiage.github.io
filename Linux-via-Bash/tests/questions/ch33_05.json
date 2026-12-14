@@ -1,0 +1,131 @@
+{
+  "chapter": "ch33",
+  "subchapter": "05",
+  "title": "JSON API и надёжная обработка ответов `curl`",
+  "description": "В скрипте нужно разделять транспортную ошибку, HTTP-статус и содержимое ответа. Для ограничения ожидания служат `--connect-timeout` и `--max-time`, для обработки серверных ошибок — `--fail-with-body`.",
+  "learning_objectives": [
+    "`--connect-timeout` ограничивает фазу подключения, `--max-time` — всю операцию.",
+    "`--fail-with-body` возвращает ошибку 22 для HTTP 400+, сохраняя тело ответа.",
+    "`--retry` задаёт число повторов временных ошибок, `--retry-delay` управляет задержкой."
+  ],
+  "questions": [
+    {
+      "id": "ch33_05_q01",
+      "type": "single_choice",
+      "difficulty": "easy",
+      "question": "Что ограничивает `--connect-timeout`?",
+      "options": [
+        "Фазу подключения",
+        "Всю обработку JSON",
+        "Время DNSSEC-проверки",
+        "Число HTTP-заголовков"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "После установления соединения curl продолжает операцию; отдельный общий предел задаёт `--max-time`.",
+      "references": [
+        "vol4/part7/ch33_http_curl/05_curl_scripts_api.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch33_05_q02",
+      "type": "single_choice",
+      "difficulty": "easy",
+      "question": "Что делает `--fail-with-body` для HTTP 500?",
+      "options": [
+        "Возвращает ошибку 22 и сохраняет тело ответа",
+        "Всегда возвращает HTTP 200",
+        "Удаляет тело ошибки",
+        "Повторяет запрос бесконечно"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Опция позволяет обработать серверную ошибку, сохранив ответ для анализа.",
+      "references": [
+        "vol4/part7/ch33_http_curl/05_curl_scripts_api.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch33_05_q03",
+      "type": "single_choice",
+      "difficulty": "medium",
+      "question": "Какой код возврата curl означает HTTP-статус 404 при `--fail-with-body`?",
+      "options": [
+        "Обычно ошибка 22",
+        "Код 404",
+        "Всегда код 0",
+        "Код 1"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "curl возвращает собственную ошибку 22, а не копирует HTTP-статус в код возврата.",
+      "references": [
+        "vol4/part7/ch33_http_curl/05_curl_scripts_api.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch33_05_q04",
+      "type": "single_choice",
+      "difficulty": "medium",
+      "question": "Для чего нужен `--retry`?",
+      "options": [
+        "Повторить временно неудавшуюся операцию",
+        "Заменить HTTP-метод",
+        "Подписать запрос",
+        "Отключить таймауты"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "`--retry` задаёт число повторов для поддерживаемых временных ошибок.",
+      "references": [
+        "vol4/part7/ch33_http_curl/05_curl_scripts_api.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch33_05_q05",
+      "type": "single_choice",
+      "difficulty": "hard",
+      "question": "Почему нужно отдельно проверять код возврата curl и HTTP-статус?",
+      "options": [
+        "Это разные ошибки транспорта, утилиты и приложения",
+        "curl всегда возвращает HTTP-статус как код возврата",
+        "HTTP-статус всегда равен коду errno",
+        "Проверять нужно только stdout"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Например, транспортная ошибка возможна без HTTP-ответа, а HTTP 404 может присутствовать в теле ответа.",
+      "references": [
+        "vol4/part7/ch33_http_curl/05_curl_scripts_api.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    }
+  ],
+  "source_refs": [
+    "src/refs/curl/curl-scripts__ch33_05.md"
+  ],
+  "metadata": {
+    "created": "2026-12-13",
+    "total_questions": 5,
+    "estimated_time_minutes": 5
+  }
+}

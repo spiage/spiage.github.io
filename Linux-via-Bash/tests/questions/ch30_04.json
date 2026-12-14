@@ -1,0 +1,131 @@
+{
+  "chapter": "ch30",
+  "subchapter": "04",
+  "title": "`ethtool` и `nstat`: интерфейс и счётчики стека",
+  "description": "`ethtool` показывает параметры драйвера и оборудования, а `nstat` — сетевые SNMP-счётчики ядра. По умолчанию `nstat` вычисляет приращения между измерениями.",
+  "learning_objectives": [
+    "`ethtool` запрашивает настройки драйвера и оборудования сетевого интерфейса.",
+    "`ethtool -S` выводит доступную статистику устройства, `ethtool -i` — сведения о драйвере.",
+    "`nstat` фильтрует счётчики по имени и по умолчанию показывает приращение с предыдущего запуска."
+  ],
+  "questions": [
+    {
+      "id": "ch30_04_q01",
+      "type": "single_choice",
+      "difficulty": "easy",
+      "question": "Какой уровень оборудования и драйвера исследует `ethtool`?",
+      "options": [
+        "Сетевой интерфейс",
+        "Только DNS",
+        "Только HTTP",
+        "Только PID"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "`ethtool` запрашивает настройки драйвера и оборудования интерфейса.",
+      "references": [
+        "vol4/part7/ch30_diagnostics/04_ethtool_nstat.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch30_04_q02",
+      "type": "single_choice",
+      "difficulty": "easy",
+      "question": "Что показывает `ethtool -S eth0`?",
+      "options": [
+        "Статистику устройства",
+        "Таблицу маршрутов",
+        "DNSSEC-ключи",
+        "Список процессов"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Параметр `-S` выводит статистику указанного устройства.",
+      "references": [
+        "vol4/part7/ch30_diagnostics/04_ethtool_nstat.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch30_04_q03",
+      "type": "single_choice",
+      "difficulty": "medium",
+      "question": "Что показывает `nstat` по умолчанию между запусками?",
+      "options": [
+        "Приращения счётчиков",
+        "Только нулевые значения",
+        "HTTP-статусы",
+        "Текущее время"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "По умолчанию вычисляются приращения с предыдущего измерения.",
+      "references": [
+        "vol4/part7/ch30_diagnostics/04_ethtool_nstat.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch30_04_q04",
+      "type": "single_choice",
+      "difficulty": "medium",
+      "question": "Какой параметр `nstat` включает абсолютные значения?",
+      "options": [
+        "`-a`",
+        "`-z`",
+        "`-j`",
+        "`-r`"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Параметр `-a` выводит абсолютные значения счётчиков.",
+      "references": [
+        "vol4/part7/ch30_diagnostics/04_ethtool_nstat.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch30_04_q05",
+      "type": "single_choice",
+      "difficulty": "hard",
+      "question": "Почему рост счётчика ошибок нельзя автоматически связывать с одним приложением?",
+      "options": [
+        "Счётчик может быть общим для интерфейса или стека",
+        "Счётчики всегда секретны",
+        "Приложения не используют сеть",
+        "Ошибки всегда вызваны DNS"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Нужно учитывать область счётчика и соотносить её с другими наблюдениями.",
+      "references": [
+        "vol4/part7/ch30_diagnostics/04_ethtool_nstat.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    }
+  ],
+  "source_refs": [
+    "src/refs/iproute2/interface-counters__ch30_04.md"
+  ],
+  "metadata": {
+    "created": "2026-12-13",
+    "total_questions": 5,
+    "estimated_time_minutes": 5
+  }
+}

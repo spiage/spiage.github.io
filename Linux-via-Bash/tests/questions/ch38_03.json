@@ -1,0 +1,129 @@
+{
+  "chapter": "ch38",
+  "subchapter": "03",
+  "title": "WireGuard: `AllowedIPs`, NAT и keepalive",
+  "description": "`AllowedIPs` связывает адресные префиксы с peer и влияет на выбор peer для исходящих пакетов. Для сохранения NAT-отображения при долгом молчании используется persistent keepalive.",
+  "learning_objectives": [
+    "`AllowedIPs` связывает IP-префиксы с конкретным peer.",
+    "Для исходящих пакетов префикс назначения выбирает peer.",
+    "Для входящих пакетов исходный адрес проверяется по разрешённым для peer префиксам."
+  ],
+  "questions": [
+    {
+      "id": "ch38_03_q01",
+      "type": "single_choice",
+      "difficulty": "easy",
+      "question": "Что делает `AllowedIPs` для исходящих пакетов?",
+      "options": [
+        "Выбирает peer по префиксу назначения",
+        "Заменяет DNS-зону",
+        "Шифрует DNS-запрос",
+        "Запускает HTTP-сервер"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Префикс назначения выбирает peer для отправки.",
+      "references": [
+        "vol4/part7/ch38_vpn/03_wireguard_routing_ops.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch38_03_q02",
+      "type": "single_choice",
+      "difficulty": "easy",
+      "question": "Что проверяется `AllowedIPs` для входящих пакетов?",
+      "options": [
+        "Исходный адрес в разрешённых префиксах peer",
+        "Только номер UDP-порта",
+        "Только имя интерфейса",
+        "Только HTTP-статус"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Для входящих пакетов исходный адрес проверяется по разрешённым префиксам peer.",
+      "references": [
+        "vol4/part7/ch38_vpn/03_wireguard_routing_ops.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch38_03_q03",
+      "type": "single_choice",
+      "difficulty": "medium",
+      "question": "Когда полезен `PersistentKeepalive = 25`?",
+      "options": [
+        "Для поддержания NAT-отображения",
+        "Для усиления DNSSEC",
+        "Для замены публичного ключа",
+        "Для шифрования HTTP"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Периодические пакеты поддерживают NAT-отображение при молчании peer.",
+      "references": [
+        "vol4/part7/ch38_vpn/03_wireguard_routing_ops.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch38_03_q04",
+      "type": "single_choice",
+      "difficulty": "medium",
+      "question": "Что означает `PersistentKeepalive = 0`?",
+      "options": [
+        "Отключение периодических keepalive",
+        "Отключение WireGuard",
+        "Запрет UDP",
+        "Отключение DNS"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "По умолчанию периодические keepalive отключены.",
+      "references": [
+        "vol4/part7/ch38_vpn/03_wireguard_routing_ops.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch38_03_q05",
+      "type": "single_choice",
+      "difficulty": "hard",
+      "question": "Зависит ли успех WireGuard только от криптографии?",
+      "options": [
+        "Да",
+        "Нет"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Нужны также маршруты, endpoint, NAT, DNS и правила firewall.",
+      "references": [
+        "vol4/part7/ch38_vpn/03_wireguard_routing_ops.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    }
+  ],
+  "source_refs": [
+    "src/refs/wireguard/routing-ops__ch38_03.md"
+  ],
+  "metadata": {
+    "created": "2026-12-13",
+    "total_questions": 5,
+    "estimated_time_minutes": 5
+  }
+}

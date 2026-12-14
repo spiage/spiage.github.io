@@ -1,0 +1,131 @@
+{
+  "chapter": "ch30",
+  "subchapter": "02",
+  "title": "`ss`: фильтры, процессы, память и таймеры",
+  "description": "Расширенные параметры `ss` связывают сокет с процессом и внутренними показателями TCP. Фильтр позволяет ограничить вывод состоянием, адресом или портом.",
+  "learning_objectives": [
+    "`-p` показывает процессы, `-m` — память сокета, `-o` — таймеры, `-i` — внутренние показатели TCP.",
+    "Фильтр `state` выбирает состояния, включая `established` и `listening`.",
+    "Предикаты `dst`, `src`, `dport` и `sport` ограничивают адреса и порты."
+  ],
+  "questions": [
+    {
+      "id": "ch30_02_q01",
+      "type": "single_choice",
+      "difficulty": "easy",
+      "question": "Какой параметр `ss` показывает процессы?",
+      "options": [
+        "`-p`",
+        "`-m`",
+        "`-o`",
+        "`-i`"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "`-p` выводит процессы, использующие сокеты.",
+      "references": [
+        "vol4/part7/ch30_diagnostics/02_ss_filters_details.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch30_02_q02",
+      "type": "single_choice",
+      "difficulty": "easy",
+      "question": "Какой параметр показывает таймеры сокетов?",
+      "options": [
+        "`-o`",
+        "`-n`",
+        "`-s`",
+        "`-x`"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "`-o` отображает таймеры, `-m` — память, `-i` — внутренние показатели TCP.",
+      "references": [
+        "vol4/part7/ch30_diagnostics/02_ss_filters_details.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch30_02_q03",
+      "type": "single_choice",
+      "difficulty": "medium",
+      "question": "Как выбрать только установленные TCP-соединения?",
+      "options": [
+        "`state established`",
+        "`state listening`",
+        "`state closed`",
+        "`state all`"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Фильтр `state established` выбирает установленные соединения.",
+      "references": [
+        "vol4/part7/ch30_diagnostics/02_ss_filters_details.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch30_02_q04",
+      "type": "single_choice",
+      "difficulty": "medium",
+      "question": "Какой фильтр ограничивает вывод портом назначения?",
+      "options": [
+        "`dport`",
+        "`sport`",
+        "`dev`",
+        "`cgroup`"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "`dport` относится к порту назначения, `sport` — к порту источника.",
+      "references": [
+        "vol4/part7/ch30_diagnostics/02_ss_filters_details.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch30_02_q05",
+      "type": "single_choice",
+      "difficulty": "hard",
+      "question": "Когда полезен `ss -s`?",
+      "options": [
+        "Для суммарной статистики вместо длинного списка",
+        "Для завершения всех сокетов",
+        "Для захвата пакетов",
+        "Для изменения DNS"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "`-s` предназначен для суммарной статистики.",
+      "references": [
+        "vol4/part7/ch30_diagnostics/02_ss_filters_details.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    }
+  ],
+  "source_refs": [
+    "src/refs/iproute2/ss-details__ch30_02.md"
+  ],
+  "metadata": {
+    "created": "2026-12-13",
+    "total_questions": 5,
+    "estimated_time_minutes": 5
+  }
+}

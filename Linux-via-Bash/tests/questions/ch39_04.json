@@ -1,0 +1,129 @@
+{
+  "chapter": "ch39",
+  "subchapter": "04",
+  "title": "Переменные окружения и `proxychains`",
+  "description": "Не каждое приложение самостоятельно использует один и тот же прокси. Одни читают переменные окружения curl, другие требуют отдельного запуска через `proxychains` или собственной SOCKS-конфигурации.",
+  "learning_objectives": [
+    "`curl` поддерживает HTTP- и SOCKS-прокси через опции и переменные окружения.",
+    "Опция `--proxy` задаёт прокси явно.",
+    "`--socks5-hostname` оставляет разрешение имени SOCKS-серверу."
+  ],
+  "questions": [
+    {
+      "id": "ch39_04_q01",
+      "type": "single_choice",
+      "difficulty": "easy",
+      "question": "Какое поведение имеет `socks5h` у curl?",
+      "options": [
+        "Отправляет имя сервера для разрешения прокси",
+        "Работает без DNS",
+        "Всегда использует локальный DNS",
+        "Всегда отключает SOCKS"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Вариант `socks5h` позволяет SOCKS-серверу разрешать имя назначения.",
+      "references": [
+        "vol4/part7/ch39_proxy_access/04_proxy_clients.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch39_04_q02",
+      "type": "single_choice",
+      "difficulty": "easy",
+      "question": "Как задать прокси явно?",
+      "options": [
+        "`curl --proxy ...`",
+        "`curl --resolve ...`",
+        "`curl --connect-timeout ...`",
+        "`curl --retry ...`"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "`curl --proxy` задаёт прокси явно.",
+      "references": [
+        "vol4/part7/ch39_proxy_access/04_proxy_clients.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch39_04_q03",
+      "type": "single_choice",
+      "difficulty": "medium",
+      "question": "Для чего нужен `proxychains`?",
+      "options": [
+        "Направлять вызовы других приложений через proxy",
+        "Заменить DNS",
+        "Запустить VPN-интерфейс",
+        "Подписать DNS-зону"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "`proxychains` перенаправляет вызовы через proxy.",
+      "references": [
+        "vol4/part7/ch39_proxy_access/04_proxy_clients.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch39_04_q04",
+      "type": "single_choice",
+      "difficulty": "medium",
+      "question": "Может ли curl использовать отдельный SOCKS-прокси для одного запроса?",
+      "options": [
+        "Да",
+        "Нет"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Опция `--proxy` позволяет задать прокси явно для запроса.",
+      "references": [
+        "vol4/part7/ch39_proxy_access/04_proxy_clients.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch39_04_q05",
+      "type": "single_choice",
+      "difficulty": "hard",
+      "question": "Одинаково ли все приложения читают `http_proxy`?",
+      "options": [
+        "Да, всегда",
+        "Нет, правила и синтаксис зависят от приложения",
+        "Только для HTTPS",
+        "Только для UDP"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "У приложений разные правила использования переменных и опций.",
+      "references": [
+        "vol4/part7/ch39_proxy_access/04_proxy_clients.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    }
+  ],
+  "source_refs": [
+    "src/refs/proxychains/environment__ch39_04.md"
+  ],
+  "metadata": {
+    "created": "2026-12-13",
+    "total_questions": 5,
+    "estimated_time_minutes": 5
+  }
+}

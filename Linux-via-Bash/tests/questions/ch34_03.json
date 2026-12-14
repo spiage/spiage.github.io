@@ -1,0 +1,129 @@
+{
+  "chapter": "ch34",
+  "subchapter": "03",
+  "title": "SAN, SNI и ALPN",
+  "description": "SNI сообщает серверу имя, для которого клиент хочет получить сертификат, а ALPN позволяет выбрать прикладной протокол. Оба расширения передаются в ClientHello.",
+  "learning_objectives": [
+    "SNI позволяет серверу выбрать подходящее имя и сертификат при размещении нескольких сайтов.",
+    "Клиент передаёт список поддерживаемых ALPN-протоколов, сервер выбирает один.",
+    "ALPN используется, например, для согласования HTTP/2."
+  ],
+  "questions": [
+    {
+      "id": "ch34_03_q01",
+      "type": "single_choice",
+      "difficulty": "easy",
+      "question": "Для чего нужен SNI?",
+      "options": [
+        "Выбрать имя и подходящий сертификат виртуального сервера",
+        "Выбрать UDP вместо TCP",
+        "Подписать DNS-запрос",
+        "Заменить HTTP-метод"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "SNI сообщает серверу желаемое DNS-имя для выбора подходящего сертификата.",
+      "references": [
+        "vol4/part7/ch34_tls/03_names_sni_alpn.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch34_03_q02",
+      "type": "single_choice",
+      "difficulty": "easy",
+      "question": "Что делает ALPN?",
+      "options": [
+        "Согласует прикладной протокол",
+        "Назначает IP-адрес",
+        "Шифрует DNS",
+        "Проверяет MAC-адрес"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "ALPN позволяет согласовать, например, HTTP/2 или HTTP/1.1.",
+      "references": [
+        "vol4/part7/ch34_tls/03_names_sni_alpn.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch34_03_q03",
+      "type": "single_choice",
+      "difficulty": "medium",
+      "question": "Сколько протоколов выбирает сервер в ALPN-ответе?",
+      "options": [
+        "Один",
+        "Все предложенные",
+        "Только UDP",
+        "Только HTTP/3"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Сервер выбирает один протокол из предложенного клиентом списка.",
+      "references": [
+        "vol4/part7/ch34_tls/03_names_sni_alpn.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch34_03_q04",
+      "type": "single_choice",
+      "difficulty": "medium",
+      "question": "Где передаются SNI и ALPN?",
+      "options": [
+        "В ClientHello",
+        "В HTTP-статусе",
+        "В DNS NXDOMAIN",
+        "В MAC-адресе"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Это расширения TLS ClientHello.",
+      "references": [
+        "vol4/part7/ch34_tls/03_names_sni_alpn.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch34_03_q05",
+      "type": "single_choice",
+      "difficulty": "hard",
+      "question": "Является ли ALPN заменой DNS?",
+      "options": [
+        "Да",
+        "Нет"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "ALPN выбирает прикладной протокол, а DNS разрешает имя.",
+      "references": [
+        "vol4/part7/ch34_tls/03_names_sni_alpn.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    }
+  ],
+  "source_refs": [
+    "src/refs/rfc/sni-alpn__ch34_03.md"
+  ],
+  "metadata": {
+    "created": "2026-12-13",
+    "total_questions": 5,
+    "estimated_time_minutes": 5
+  }
+}

@@ -1,0 +1,129 @@
+{
+  "chapter": "ch30",
+  "subchapter": "03",
+  "title": "`ping`, `traceroute` и `mtr`",
+  "description": "Эти инструменты проверяют разные аспекты достижимости: `ping` отправляет ICMP Echo Request, `traceroute` исследует маршрут, а `mtr` объединяет измерения этих двух подходов.",
+  "learning_objectives": [
+    "`ping` использует ICMP Echo Request и вычисляет время оборота и статистику потерь.",
+    "Опция `-c` ограничивает число запросов, а `-w` задаёт общий предел времени работы `ping`.",
+    "Отсутствие всех ответов даёт `ping` код возврата 1, другая ошибка — код 2, успешный ответ — 0."
+  ],
+  "questions": [
+    {
+      "id": "ch30_03_q01",
+      "type": "single_choice",
+      "difficulty": "easy",
+      "question": "Какой запрос использует `ping`?",
+      "options": [
+        "TCP SYN",
+        "ICMP Echo Request",
+        "HTTP GET",
+        "DNS PTR"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "`ping` отправляет ICMP Echo Request и ожидает Echo Response.",
+      "references": [
+        "vol4/part7/ch30_diagnostics/03_ping_traceroute_mtr.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch30_03_q02",
+      "type": "single_choice",
+      "difficulty": "easy",
+      "question": "Что делает `ping -c 4`?",
+      "options": [
+        "Ограничивает работу четырьмя запросами",
+        "Устанавливает TTL 4",
+        "Выбирает четвёртый интерфейс",
+        "Задаёт четырёхсекундный таймаут"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Параметр `-c count` останавливает работу после заданного числа запросов.",
+      "references": [
+        "vol4/part7/ch30_diagnostics/03_ping_traceroute_mtr.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch30_03_q03",
+      "type": "single_choice",
+      "difficulty": "medium",
+      "question": "Какой код вернёт `ping`, если не получено ни одного ответа?",
+      "options": [
+        "0",
+        "1",
+        "2",
+        "127"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Код 1 сигнализирует об отсутствии ответов, код 2 — о другой ошибке.",
+      "references": [
+        "vol4/part7/ch30_diagnostics/03_ping_traceroute_mtr.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch30_03_q04",
+      "type": "single_choice",
+      "difficulty": "medium",
+      "question": "С какого узла документация рекомендует начинать диагностику?",
+      "options": [
+        "Самого удалённого",
+        "С локального",
+        "Со случайного маршрутизатора",
+        "С DNS-корня"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Сначала проверяется локальный интерфейс, затем шлюз и более удалённые узлы.",
+      "references": [
+        "vol4/part7/ch30_diagnostics/03_ping_traceroute_mtr.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch30_03_q05",
+      "type": "single_choice",
+      "difficulty": "hard",
+      "question": "Доказывает ли успешный `ping` работоспособность HTTPS?",
+      "options": [
+        "Да",
+        "Нет"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "ICMP и HTTPS относятся к разным этапам проверки; TCP, TLS и HTTP проверяются отдельно.",
+      "references": [
+        "vol4/part7/ch30_diagnostics/03_ping_traceroute_mtr.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    }
+  ],
+  "source_refs": [
+    "src/refs/iputils/reachability__ch30_03.md"
+  ],
+  "metadata": {
+    "created": "2026-12-13",
+    "total_questions": 5,
+    "estimated_time_minutes": 5
+  }
+}

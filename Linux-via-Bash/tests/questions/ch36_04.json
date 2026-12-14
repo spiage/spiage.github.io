@@ -1,0 +1,131 @@
+{
+  "chapter": "ch36",
+  "subchapter": "04",
+  "title": "NAT, masquerade, DNAT и перенаправление портов",
+  "description": "NAT изменяет адреса и порты в проходящих пакетах, а DNAT перенаправляет их в другой адрес. Для пересылки пакетов между интерфейсами дополнительно требуется разрешение пересылки и соответствующие правила.",
+  "learning_objectives": [
+    "NAT использует отслеживание соединений для последующих пакетов.",
+    "Masquerade подставляет подходящий исходный адрес интерфейса.",
+    "DNAT изменяет назначение пакета, например для перенаправления внутреннего сервиса."
+  ],
+  "questions": [
+    {
+      "id": "ch36_04_q01",
+      "type": "single_choice",
+      "difficulty": "easy",
+      "question": "Что делает DNAT?",
+      "options": [
+        "Изменяет назначение пакета",
+        "Шифрует DNS-зону",
+        "Назначает MAC-адрес",
+        "Запускает HTTP-сервер"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "DNAT изменяет назначение пакета.",
+      "references": [
+        "vol4/part7/ch36_firewall_nat/04_nat_forwarding.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch36_04_q02",
+      "type": "single_choice",
+      "difficulty": "easy",
+      "question": "Для чего используется `masquerade`?",
+      "options": [
+        "Подставить подходящий исходный адрес интерфейса",
+        "Скрыть HTTP-статус",
+        "Запретить DNS",
+        "Отключить TCP"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "`masquerade` изменяет исходный адрес пакетов.",
+      "references": [
+        "vol4/part7/ch36_firewall_nat/04_nat_forwarding.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch36_04_q03",
+      "type": "single_choice",
+      "difficulty": "medium",
+      "question": "Дополняет ли NAT правила `forward` и разрешение пересылки пакетов?",
+      "options": [
+        "Да, NAT не заменяет их",
+        "Нет, NAT их полностью заменяет",
+        "Только для UDP",
+        "Только для HTTP"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "NAT меняет адреса, но не отменяет маршрутизацию и фильтрацию.",
+      "references": [
+        "vol4/part7/ch36_firewall_nat/04_nat_forwarding.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch36_04_q04",
+      "type": "single_choice",
+      "difficulty": "medium",
+      "question": "Что делает следующий пакет после установления NAT-соединения?",
+      "options": [
+        "Использует отслеживаемое соединение",
+        "Всегда отбрасывается",
+        "Всегда создаёт новый DNS-запрос",
+        "Шифруется DNSSEC"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Последующие пакеты обрабатываются через отслеживаемое соединение.",
+      "references": [
+        "vol4/part7/ch36_firewall_nat/04_nat_forwarding.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch36_04_q05",
+      "type": "single_choice",
+      "difficulty": "hard",
+      "question": "Почему DNAT может не работать без `forward`?",
+      "options": [
+        "Пакеты могут не пройти через маршрутизатор",
+        "DNAT не меняет адрес",
+        "DNS не поддерживает forward",
+        "HTTP не поддерживает NAT"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Межсетевой экран должен разрешать пересылку пакетов.",
+      "references": [
+        "vol4/part7/ch36_firewall_nat/04_nat_forwarding.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    }
+  ],
+  "source_refs": [
+    "src/refs/nftables/nat-forwarding__ch36_04.md"
+  ],
+  "metadata": {
+    "created": "2026-12-13",
+    "total_questions": 5,
+    "estimated_time_minutes": 5
+  }
+}

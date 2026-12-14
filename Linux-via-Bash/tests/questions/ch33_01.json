@@ -1,0 +1,129 @@
+{
+  "chapter": "ch33",
+  "subchapter": "01",
+  "title": "HTTP-запрос и ответ",
+  "description": "HTTP описывает смысл запроса и ответа независимо от конкретного транспорта. Метод определяет намерение операции, статус — результат, а заголовки и тело передают дополнительные данные.",
+  "learning_objectives": [
+    "Запрос содержит метод и цель запроса; дополнительно передаются заголовки, содержимое и trailer fields.",
+    "Ответ содержит статус-код и может включать заголовки, содержимое и trailer fields.",
+    "Клиент определяет дальнейшие действия по статусу и содержимому ответа."
+  ],
+  "questions": [
+    {
+      "id": "ch33_01_q01",
+      "type": "single_choice",
+      "difficulty": "easy",
+      "question": "Что определяет метод HTTP-запроса?",
+      "options": [
+        "Намерение операции",
+        "MAC-адрес клиента",
+        "Длину TCP-пакета",
+        "Номер UDP-порта"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Метод определяет семантику намеренной операции с ресурсом.",
+      "references": [
+        "vol4/part7/ch33_http_curl/01_http_semantics.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch33_01_q02",
+      "type": "single_choice",
+      "difficulty": "easy",
+      "question": "Что сообщает статус-код HTTP-ответа?",
+      "options": [
+        "Результат обработки запроса",
+        "Количество маршрутизаторов",
+        "Размер MTU",
+        "Адрес DNS-сервера"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Клиент анализирует статус-код и содержимое для определения результата.",
+      "references": [
+        "vol4/part7/ch33_http_curl/01_http_semantics.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch33_01_q03",
+      "type": "single_choice",
+      "difficulty": "medium",
+      "question": "Что делает `curl -i`?",
+      "options": [
+        "Включает заголовки ответа в вывод",
+        "Отключает HTTP-заголовки запроса",
+        "Шифрует тело",
+        "Включает HTTP/3"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Опция `-i` добавляет заголовки HTTP-ответа к выводу.",
+      "references": [
+        "vol4/part7/ch33_http_curl/01_http_semantics.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch33_01_q04",
+      "type": "single_choice",
+      "difficulty": "medium",
+      "question": "Является ли успешное TCP-соединение доказательством HTTP 200?",
+      "options": [
+        "Да",
+        "Нет"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "TCP лишь переносит данные; HTTP-статус определяется отдельным ответом сервера.",
+      "references": [
+        "vol4/part7/ch33_http_curl/01_http_semantics.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch33_01_q05",
+      "type": "single_choice",
+      "difficulty": "hard",
+      "question": "Где находятся метаданные запроса и ответа?",
+      "options": [
+        "В заголовках и trailer fields",
+        "Только в IP-адресах",
+        "Только в MAC-адресах",
+        "Только в TCP-портах"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "HTTP использует заголовки и trailer fields для метаданных.",
+      "references": [
+        "vol4/part7/ch33_http_curl/01_http_semantics.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    }
+  ],
+  "source_refs": [
+    "src/refs/rfc/http-semantics__ch33_01.md"
+  ],
+  "metadata": {
+    "created": "2026-12-13",
+    "total_questions": 5,
+    "estimated_time_minutes": 5
+  }
+}

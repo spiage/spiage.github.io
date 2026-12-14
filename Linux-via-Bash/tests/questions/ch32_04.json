@@ -1,0 +1,127 @@
+{
+  "chapter": "ch32",
+  "subchapter": "04",
+  "title": "DNS over TLS и DNS over HTTPS",
+  "description": "DoT переносит DNS через TLS, обычно на TCP-порту 853, а DoH отображает обмен DNS в HTTPS. Оба защищают транспорт, но не заменяют проверку DNSSEC.",
+  "learning_objectives": [
+    "DoT по умолчанию использует TCP-порт 853 и запрещает незашифрованные DNS-сообщения на назначенном TLS-порту.",
+    "DoH отображает каждую пару DNS-запрос—ответ в HTTP-обмен.",
+    "DoH использует HTTPS и поддерживает GET и POST с типом `application/dns-message`."
+  ],
+  "questions": [
+    {
+      "id": "ch32_04_q01",
+      "type": "single_choice",
+      "difficulty": "easy",
+      "question": "Какой порт по умолчанию использует DNS over TLS?",
+      "options": [
+        "TCP 53",
+        "TCP 853",
+        "UDP 53",
+        "TCP 443"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "RFC 7858 назначает для DoT TCP-порт 853.",
+      "references": [
+        "vol4/part7/ch32_dns_operations/04_dot_doh.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch32_04_q02",
+      "type": "single_choice",
+      "difficulty": "easy",
+      "question": "Какой транспорт использует DoH?",
+      "options": [
+        "HTTPS",
+        "Незашифрованный UDP",
+        "Только Unix-сокет",
+        "Только ICMP"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "DoH отображает DNS-запросы и ответы в HTTPS-обмен.",
+      "references": [
+        "vol4/part7/ch32_dns_operations/04_dot_doh.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch32_04_q03",
+      "type": "single_choice",
+      "difficulty": "medium",
+      "question": "Какой медиатип обязателен для DoH?",
+      "options": [
+        "`application/dns-message`",
+        "`application/json`",
+        "`text/html`",
+        "`application/ssh`"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Обязательным форматом DNS-сообщения для DoH является `application/dns-message`.",
+      "references": [
+        "vol4/part7/ch32_dns_operations/04_dot_doh.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch32_04_q04",
+      "type": "single_choice",
+      "difficulty": "medium",
+      "question": "Заменяет ли DoH необходимость DNSSEC?",
+      "options": [
+        "Да",
+        "Нет"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "HTTPS защищает транспорт, а DNSSEC — целостность DNS-данных: это независимые механизмы.",
+      "references": [
+        "vol4/part7/ch32_dns_operations/04_dot_doh.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch32_04_q05",
+      "type": "single_choice",
+      "difficulty": "hard",
+      "question": "Может ли DoH-ответ с NXDOMAIN иметь HTTP 200?",
+      "options": [
+        "Да",
+        "Нет"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "HTTP успешно переносит допустимый DNS-ответ независимо от DNS-кода результата.",
+      "references": [
+        "vol4/part7/ch32_dns_operations/04_dot_doh.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    }
+  ],
+  "source_refs": [
+    "src/refs/rfc/secure-dns-transports__ch32_04.md"
+  ],
+  "metadata": {
+    "created": "2026-12-13",
+    "total_questions": 5,
+    "estimated_time_minutes": 5
+  }
+}

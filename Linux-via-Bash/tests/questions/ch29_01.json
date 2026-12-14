@@ -1,0 +1,131 @@
+{
+  "chapter": "ch29",
+  "subchapter": "01",
+  "title": "Системные вызовы сокетов: от `socket` до `close`",
+  "description": "Сокет проходит последовательность системных вызовов, разную у клиента и сервера. `listen` переводит потоковый сокет в пассивный режим, а `accept` создаёт отдельный дескриптор для принятого соединения.",
+  "learning_objectives": [
+    "`socket` создаёт конечную точку и возвращает её файловый дескриптор.",
+    "`bind` назначает локальный адрес, после чего `listen` разрешает очередь входящих соединений.",
+    "`accept` извлекает запрос из очереди и возвращает новый подключённый сокет, не меняя слушающий."
+  ],
+  "questions": [
+    {
+      "id": "ch29_01_q01",
+      "type": "single_choice",
+      "difficulty": "easy",
+      "question": "Какой вызов переводит потоковый сокет в режим приёма входящих соединений?",
+      "options": [
+        "`connect`",
+        "`listen`",
+        "`close`",
+        "`getsockname`"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "`listen` делает сокет пассивным и задаёт очередь входящих соединений.",
+      "references": [
+        "vol4/part7/ch29_sockets_transport/01_socket_syscalls.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch29_01_q02",
+      "type": "single_choice",
+      "difficulty": "easy",
+      "question": "Что возвращает `accept` при успехе?",
+      "options": [
+        "Новый файловый дескриптор подключённого сокета",
+        "Номер порта слушателя",
+        "PID клиента",
+        "Новый IP-адрес"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "`accept` возвращает новый сокет для принятого соединения.",
+      "references": [
+        "vol4/part7/ch29_sockets_transport/01_socket_syscalls.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch29_01_q03",
+      "type": "single_choice",
+      "difficulty": "medium",
+      "question": "Меняет ли `accept` сам слушающий сокет?",
+      "options": [
+        "Да, он всегда закрывается",
+        "Нет, исходный сокет остаётся слушающим",
+        "Да, он становится UDP-сокетом",
+        "Только после `close`"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Документация прямо указывает, что исходный слушающий сокет не изменяется.",
+      "references": [
+        "vol4/part7/ch29_sockets_transport/01_socket_syscalls.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch29_01_q04",
+      "type": "single_choice",
+      "difficulty": "medium",
+      "question": "Для чего клиент TCP использует `connect`?",
+      "options": [
+        "Для назначения локального порта сервера",
+        "Для инициирования соединения с удалённым адресом",
+        "Для завершения приёма данных",
+        "Для включения broadcast"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "`connect` инициирует соединение с указанным адресом.",
+      "references": [
+        "vol4/part7/ch29_sockets_transport/01_socket_syscalls.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch29_01_q05",
+      "type": "single_choice",
+      "difficulty": "hard",
+      "question": "Очередь входящих соединений пуста, а сокет неблокирующий. Что вернёт `accept`?",
+      "options": [
+        "`EAGAIN` или `EWOULDBLOCK`",
+        "Успешный нулевой дескриптор",
+        "Новый сокет",
+        "`EADDRINUSE`"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "При отсутствии ожидающих соединений неблокирующий `accept` сообщает `EAGAIN` или `EWOULDBLOCK`.",
+      "references": [
+        "vol4/part7/ch29_sockets_transport/01_socket_syscalls.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    }
+  ],
+  "source_refs": [
+    "src/refs/man7/socket-lifecycle__ch29_01.md"
+  ],
+  "metadata": {
+    "created": "2026-12-13",
+    "total_questions": 5,
+    "estimated_time_minutes": 5
+  }
+}

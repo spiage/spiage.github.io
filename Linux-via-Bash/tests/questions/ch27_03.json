@@ -1,0 +1,50 @@
+{
+  "chapter": "ch27",
+  "subchapter": "03",
+  "title": "TCP, UDP и порты",
+  "description": "Модели надёжного потока и независимых датаграмм",
+  "learning_objectives": [
+    "Различать свойства TCP и UDP",
+    "Объяснять назначение портов",
+    "Различать границы сообщений и поток байтов"
+  ],
+  "questions": [
+    {
+      "id": "ch27_03_q01", "type": "single_choice", "difficulty": "easy",
+      "question": "Какую модель предоставляет TCP приложению?",
+      "options": ["Ненадёжные датаграммы", "Надёжный упорядоченный поток байтов", "Широковещательные кадры", "Только один запрос на соединение"], "correct": [1],
+      "explanation": "RFC 9293 определяет TCP как надёжную упорядоченную службу потока байтов.",
+      "references": ["vol4/part7/ch27_network_model/03_transport_protocols.md"], "tags": ["TCP", "поток"]
+    },
+    {
+      "id": "ch27_03_q02", "type": "single_choice", "difficulty": "easy",
+      "question": "Что гарантирует UDP?",
+      "options": ["Доставку и порядок", "Только шифрование", "Датаграммный обмен без гарантии доставки и порядка", "Автоматическое повторение запросов"], "correct": [2],
+      "explanation": "UDP минимизирует протокольный механизм и не гарантирует доставку, порядок или защиту от дубликатов.",
+      "references": ["vol4/part7/ch27_network_model/03_transport_protocols.md"], "tags": ["UDP", "датаграммы"]
+    },
+    {
+      "id": "ch27_03_q03", "type": "true_false", "difficulty": "medium",
+      "question": "TCP сохраняет границы отдельных записей приложения.",
+      "options": ["Верно", "Неверно"], "correct": [1],
+      "explanation": "TCP передаёт поток байтов; границы сообщений должен определять прикладной протокол.",
+      "references": ["vol4/part7/ch27_network_model/03_transport_protocols.md"], "tags": ["TCP", "сообщения"]
+    },
+    {
+      "id": "ch27_03_q04", "type": "single_choice", "difficulty": "medium",
+      "question": "Зачем нужны номера портов?",
+      "options": ["Идентифицировать прикладные службы и различать потоки", "Заменять IP-адреса", "Измерять скорость канала", "Ограничивать TTL"], "correct": [0],
+      "explanation": "Порты относятся к транспортному уровню и помогают различать службы и потоки между узлами.",
+      "references": ["vol4/part7/ch27_network_model/03_transport_protocols.md"], "tags": ["порты", "мультиплексирование"]
+    },
+    {
+      "id": "ch27_03_q05", "type": "single_choice", "difficulty": "hard",
+      "question": "UDP-запрос не получил ответа. Что можно заключить без дополнительных данных?",
+      "options": ["Запрос точно потерян", "Сервер точно выключен", "Нужна отдельная проверка: ответ мог быть потерян, а приложение могло не ответить", "Нужно автоматически повторять запрос бесконечно"], "correct": [2],
+      "explanation": "UDP не подтверждает доставку; одно отсутствие ответа не раскрывает его причину.",
+      "references": ["vol4/part7/ch27_network_model/03_transport_protocols.md"], "tags": ["UDP", "диагностика"]
+    }
+  ],
+  "source_refs": ["src/refs/rfc/rfc9293.md", "src/refs/rfc/rfc768.md", "src/refs/man7/ip.7.md"],
+  "metadata": {"created": "2026-12-13", "total_questions": 5, "estimated_time_minutes": 5}
+}

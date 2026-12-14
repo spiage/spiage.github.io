@@ -1,0 +1,50 @@
+{
+  "chapter": "ch27",
+  "subchapter": "01",
+  "title": "Путь сетевого пакета",
+  "description": "Уровни протоколов и их области ответственности",
+  "learning_objectives": [
+    "Различать канальный, IP, транспортный и прикладной уровни",
+    "Соотносить ошибку с ответственным уровнем",
+    "Не принимать доставку IP за успех приложения"
+  ],
+  "questions": [
+    {
+      "id": "ch27_01_q01", "type": "single_choice", "difficulty": "easy",
+      "question": "Какой уровень обеспечивает взаимодействие конечных узлов через TCP и UDP?",
+      "options": ["Канальный", "IP", "Транспортный", "Физический"], "correct": [2],
+      "explanation": "RFC 1122 относит TCP и UDP к транспортному уровню связи «конец–конец».",
+      "references": ["vol4/part7/ch27_network_model/01_packet_path.md"], "tags": ["уровни", "TCP", "UDP"]
+    },
+    {
+      "id": "ch27_01_q02", "type": "true_false", "difficulty": "easy",
+      "question": "IP гарантирует доставку пакетов в правильном порядке.",
+      "options": ["Верно", "Неверно"], "correct": [1],
+      "explanation": "IP допускает потерю, дублирование и нарушение порядка датаграмм.",
+      "references": ["vol4/part7/ch27_network_model/01_packet_path.md"], "tags": ["IP", "доставка"]
+    },
+    {
+      "id": "ch27_01_q03", "type": "single_choice", "difficulty": "medium",
+      "question": "Что доказывает успешная доставка IP-пакета?",
+      "options": ["Приложение вернуло успешный ответ", "TCP-соединение установлено", "Пакет прошёл соответствующий участок пути", "Канал исправен во всех направлениях"], "correct": [2],
+      "explanation": "Доставка на уровне IP не подтверждает установление TCP-соединения или успех прикладного протокола.",
+      "references": ["vol4/part7/ch27_network_model/01_packet_path.md"], "tags": ["диагностика", "уровни"]
+    },
+    {
+      "id": "ch27_01_q04", "type": "multiple_choice", "difficulty": "medium",
+      "question": "Какие эффекты допускает датаграммная служба IP?",
+      "options": ["Потерю пакета", "Дублирование пакета", "Нарушение порядка", "Гарантированное восстановление данных"], "correct": [0, 1, 2],
+      "explanation": "Восстановление не входит в базовую гарантию IP: при необходимости его обеспечивают вышележащие уровни.",
+      "references": ["vol4/part7/ch27_network_model/01_packet_path.md"], "tags": ["IP", "датаграммы"]
+    },
+    {
+      "id": "ch27_01_q05", "type": "single_choice", "difficulty": "hard",
+      "question": "TCP-соединение установлено, но сервер возвращает HTTP 500. На каком уровне обнаружена ошибка?",
+      "options": ["Канальном", "IP", "Транспортном", "Прикладном"], "correct": [3],
+      "explanation": "TCP уже работает; HTTP 500 относится к результату прикладного обмена.",
+      "references": ["vol4/part7/ch27_network_model/01_packet_path.md"], "tags": ["HTTP", "диагностика"]
+    }
+  ],
+  "source_refs": ["src/refs/rfc/rfc1122.md", "src/refs/man7/socket.7.md"],
+  "metadata": {"created": "2026-12-13", "total_questions": 5, "estimated_time_minutes": 5}
+}

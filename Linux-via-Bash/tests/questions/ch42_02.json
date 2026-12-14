@@ -1,0 +1,131 @@
+{
+  "chapter": "ch42",
+  "subchapter": "02",
+  "title": "Мониторинг HTTPS и сроков действия сертификатов",
+  "description": "Монитор HTTPS должен проверять не только ответ HTTP: полезно измерять время ответа и заранее проверять сертификат и срок его действия.",
+  "learning_objectives": [
+    "`curl --connect-timeout` ограничивает ожидание подключения, `--max-time` — всю операцию.",
+    "`curl -w` выводит дополнительные измерения и статистику запроса.",
+    "`s_client` позволяет исследовать сертификат и параметры TLS."
+  ],
+  "questions": [
+    {
+      "id": "ch42_02_q01",
+      "type": "single_choice",
+      "difficulty": "easy",
+      "question": "Что измеряет `curl -w '%{time_total}'`?",
+      "options": [
+        "Общее время операции",
+        "Только DNS-запрос",
+        "Только TLS-handshake",
+        "Только первый пакет"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Формат `%{time_total}` выводит общее время операции.",
+      "references": [
+        "vol4/part7/ch42_scenarios/02_https_monitor.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch42_02_q02",
+      "type": "single_choice",
+      "difficulty": "easy",
+      "question": "Что ограничивает `--connect-timeout 3`?",
+      "options": [
+        "Фазу подключения",
+        "Всю операцию",
+        "Время чтения сертификата",
+        "Время закрытия соединения"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Фаза подключения ограничивается отдельно от общего времени.",
+      "references": [
+        "vol4/part7/ch42_scenarios/02_https_monitor.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch42_02_q03",
+      "type": "single_choice",
+      "difficulty": "medium",
+      "question": "Как проверить TLS-сервер через OpenSSL?",
+      "options": [
+        "`openssl s_client -connect ...`",
+        "`curl -k` без анализа",
+        "`dig +short`",
+        "`ping -c 4`"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "`s_client` позволяет исследовать TLS-соединение и сертификат.",
+      "references": [
+        "vol4/part7/ch42_scenarios/02_https_monitor.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch42_02_q04",
+      "type": "single_choice",
+      "difficulty": "medium",
+      "question": "Что делает `--max-time 10`?",
+      "options": [
+        "Ограничивает всю операцию",
+        "Ограничивает DNS-запрос",
+        "Ограничивает число редиректов",
+        "Ограничивает HTTP-статус"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Опция ограничивает общее время выполнения curl.",
+      "references": [
+        "vol4/part7/ch42_scenarios/02_https_monitor.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch42_02_q05",
+      "type": "single_choice",
+      "difficulty": "hard",
+      "question": "Почему нужна проверка сертификата, а не только HTTP-статус?",
+      "options": [
+        "HTTP-статус не доказывает доверие к сертификату",
+        "Сертификат всегда доверен",
+        "TLS не требует проверки",
+        "HTTP-статус всегда правильный"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Нужны отдельные проверки цепочки и назначения сертификата.",
+      "references": [
+        "vol4/part7/ch42_scenarios/02_https_monitor.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    }
+  ],
+  "source_refs": [
+    "src/refs/monitoring/https-certificate__ch42_02.md"
+  ],
+  "metadata": {
+    "created": "2026-12-13",
+    "total_questions": 5,
+    "estimated_time_minutes": 5
+  }
+}

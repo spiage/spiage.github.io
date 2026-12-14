@@ -1,0 +1,131 @@
+{
+  "chapter": "ch39",
+  "subchapter": "07",
+  "title": "DPI, блокировки по DNS/IP/SNI и проверка утечек",
+  "description": "Разные ограничения требуют разных решений: подмена DNS-ответа, запрет адреса, фильтр SNI, анализ TLS-handshake и блокировка IP подходят для разных этапов соединения.",
+  "learning_objectives": [
+    "Блокировка по DNS не является доказательством отсутствия самого ресурса.",
+    "SNI раскрывает имя TLS-сервера и поэтому используется для фильтрации и маскировки.",
+    "Для поиска причины полезно разделить DNS, TCP, TLS, сертификат и HTTP."
+  ],
+  "questions": [
+    {
+      "id": "ch39_07_q01",
+      "type": "single_choice",
+      "difficulty": "easy",
+      "question": "Что раскрывает SNI?",
+      "options": [
+        "Имя TLS-сервера",
+        "Содержимое HTTP-ответа",
+        "Приватный ключ",
+        "Номер UDP-порта"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "SNI сообщает серверу имя и может использоваться для фильтрации и маскировки.",
+      "references": [
+        "vol4/part7/ch39_proxy_access/07_dpi_leaks.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch39_07_q02",
+      "type": "single_choice",
+      "difficulty": "easy",
+      "question": "Что делает DNS-блокировка?",
+      "options": [
+        "Запрещает разрешение имени",
+        "Всегда запрещает доступ по IP",
+        "Шифрует DNS",
+        "Заменяет SNI"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Блокировка на уровне DNS и блокировка по IP — разные ограничения.",
+      "references": [
+        "vol4/part7/ch39_proxy_access/07_dpi_leaks.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch39_07_q03",
+      "type": "single_choice",
+      "difficulty": "medium",
+      "question": "Какой транспорт поддерживает Shadowsocks 2022?",
+      "options": [
+        "TCP и UDP",
+        "Только TCP",
+        "Только HTTP",
+        "Только Unix-сокеты"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Протокол поддерживает TCP и UDP.",
+      "references": [
+        "vol4/part7/ch39_proxy_access/07_dpi_leaks.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch39_07_q04",
+      "type": "single_choice",
+      "difficulty": "medium",
+      "question": "Что делает `socks5h://...`?",
+      "options": [
+        "Разрешает имя через SOCKS-сервер",
+        "Запрещает DNS",
+        "Шифрует всю сеть",
+        "Отключает прокси"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Этот режим отдаёт разрешение имени прокси-серверу.",
+      "references": [
+        "vol4/part7/ch39_proxy_access/07_dpi_leaks.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch39_07_q05",
+      "type": "single_choice",
+      "difficulty": "hard",
+      "question": "Почему нужно отдельно проверять IPv6?",
+      "options": [
+        "IPv6 может миновать настроенный IPv4-прокси",
+        "IPv6 всегда использует VPN",
+        "IPv6 не поддерживает DNS",
+        "IPv6 не поддерживает HTTPS"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Правила и маршруты IPv6 могут оставить трафик вне защищённого пути.",
+      "references": [
+        "vol4/part7/ch39_proxy_access/07_dpi_leaks.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    }
+  ],
+  "source_refs": [
+    "src/refs/xray/dpi-leaks__ch39_07.md"
+  ],
+  "metadata": {
+    "created": "2026-12-13",
+    "total_questions": 5,
+    "estimated_time_minutes": 5
+  }
+}

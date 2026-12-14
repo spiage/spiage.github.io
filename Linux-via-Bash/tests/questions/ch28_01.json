@@ -1,0 +1,129 @@
+{
+  "chapter": "ch28",
+  "subchapter": "01",
+  "title": "`ip link` и `ip address`: состояние и адреса интерфейсов",
+  "description": "Команда `ip link` показывает и изменяет сетевые устройства, а `ip address` — привязанные к ним адреса IPv4 и IPv6. Эти операции дают разные доказательства: состояние устройства не равно наличию IP-адреса.",
+  "learning_objectives": [
+    "`ip link` управляет сетевым устройством, включая состояние `up`/`down`, MTU и перемещение в network namespace.",
+    "`ip address` показывает, добавляет и удаляет протокольные адреса устройства.",
+    "Одно устройство может иметь несколько адресов IPv4 и IPv6; термин alias для них не требуется."
+  ],
+  "questions": [
+    {
+      "id": "ch28_01_q01",
+      "type": "single_choice",
+      "difficulty": "easy",
+      "question": "Какая команда показывает адреса IPv4 и IPv6 устройства?",
+      "options": [
+        "`ip address show`",
+        "`ip link set`",
+        "`ip route flush`",
+        "`ss -l`"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "`ip address` управляет протокольными адресами и выводит их через `show`.",
+      "references": [
+        "vol4/part7/ch28_interfaces_routing/01_ip_link_address.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch28_01_q02",
+      "type": "single_choice",
+      "difficulty": "easy",
+      "question": "Может ли одно устройство иметь несколько IP-адресов?",
+      "options": [
+        "Да",
+        "Нет"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Документация `ip address` прямо допускает несколько адресов на одном устройстве.",
+      "references": [
+        "vol4/part7/ch28_interfaces_routing/01_ip_link_address.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch28_01_q03",
+      "type": "single_choice",
+      "difficulty": "medium",
+      "question": "Какой операцией изменяют MTU устройства?",
+      "options": [
+        "`ip address show`",
+        "`ip link set ... mtu ...`",
+        "`ip neigh show`",
+        "`ss -m`"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Параметр MTU относится к устройству и управляется через `ip link set`.",
+      "references": [
+        "vol4/part7/ch28_interfaces_routing/01_ip_link_address.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch28_01_q04",
+      "type": "single_choice",
+      "difficulty": "medium",
+      "question": "Что означает запись `/64` после IPv6-адреса в аргументе `ip address`?",
+      "options": [
+        "Номер порта",
+        "Длину префикса",
+        "MTU",
+        "Индекс устройства"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Косая черта вводит десятичную длину сетевого префикса.",
+      "references": [
+        "vol4/part7/ch28_interfaces_routing/01_ip_link_address.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch28_01_q05",
+      "type": "single_choice",
+      "difficulty": "hard",
+      "question": "Интерфейс включён, но `ip address show` не показывает IPv4-адрес. Что можно заключить?",
+      "options": [
+        "Устройство обязательно отключено",
+        "Адрес уже назначен",
+        "Устройство может быть активным без назначенного IPv4-адреса",
+        "Маршрут по умолчанию обязательно правильный"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Состояние устройства и наличие адреса — независимые свойства.",
+      "references": [
+        "vol4/part7/ch28_interfaces_routing/01_ip_link_address.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    }
+  ],
+  "source_refs": [
+    "src/refs/man7/ip-link-address__ch28_01.md"
+  ],
+  "metadata": {
+    "created": "2026-12-13",
+    "total_questions": 5,
+    "estimated_time_minutes": 5
+  }
+}

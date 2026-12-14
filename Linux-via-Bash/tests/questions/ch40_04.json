@@ -1,0 +1,131 @@
+{
+  "chapter": "ch40",
+  "subchapter": "04",
+  "title": "`nc`, `ncat` и `socat`",
+  "description": "Эти инструменты закрывают задачи, для которых сетевые примитивы Bash слишком ограниченны: гибкое клиентское и серверное соединение, SSL и преобразование адресов.",
+  "learning_objectives": [
+    "Ncat может выступать TCP/UDP/SSL клиентом и сервером.",
+    "Ncat поддерживает IPv4 и IPv6, SSL и proxy-соединения.",
+    "`socat` соединяет два адреса: TCP, UDP, SSL, Unix-сокеты, файлы и выполняемые команды."
+  ],
+  "questions": [
+    {
+      "id": "ch40_04_q01",
+      "type": "single_choice",
+      "difficulty": "easy",
+      "question": "Когда стоит выбрать Ncat вместо самописного Bash-кода?",
+      "options": [
+        "Нужны SSL, готовые клиенты или серверы",
+        "Нужно показать простую модель сокета",
+        "Нужно записать один байт в обычный файл",
+        "Нужно изменить DNS-зону"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Ncat уже предоставляет готовые сетевые клиенты и серверы.",
+      "references": [
+        "vol4/part7/ch40_bash_network_io/04_nc_socat.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch40_04_q02",
+      "type": "single_choice",
+      "difficulty": "easy",
+      "question": "Какие адреса соединяет `socat`?",
+      "options": [
+        "TCP, UDP, SSL, Unix-сокеты, файлы и команды",
+        "Только TCP",
+        "Только HTTP",
+        "Только DNS"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "`socat` связывает два адреса разных типов.",
+      "references": [
+        "vol4/part7/ch40_bash_network_io/04_nc_socat.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch40_04_q03",
+      "type": "single_choice",
+      "difficulty": "medium",
+      "question": "Зачем нужен `ncat`?",
+      "options": [
+        "Готовые клиенты и серверы, SSL и преобразование сетевых соединений",
+        "Только замена Bash во всех скриптах",
+        "Только DNS",
+        "Только HTTP"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Ncat поддерживает TCP/UDP/SSL и IPv4/IPv6.",
+      "references": [
+        "vol4/part7/ch40_bash_network_io/04_nc_socat.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch40_04_q04",
+      "type": "single_choice",
+      "difficulty": "medium",
+      "question": "Что общего между `nc` и `socat`?",
+      "options": [
+        "Они могут заменить простой сетевой обмен и предоставить более гибкие инструменты",
+        "Они заменяют весь стек приложения",
+        "Они работают только без сети",
+        "Они не поддерживают SSL"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Оба инструмента избавляют от самописной реализации базовых сетевых операций.",
+      "references": [
+        "vol4/part7/ch40_bash_network_io/04_nc_socat.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch40_04_q05",
+      "type": "single_choice",
+      "difficulty": "hard",
+      "question": "Можно ли реализовать HTTPS только через `cat < /dev/tcp/...`?",
+      "options": [
+        "Да, всегда",
+        "Нет, нужен TLS и специализированная библиотека",
+        "Только для HTTP/3",
+        "Только для root"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Сетевой сокет сам по себе не реализует TLS.",
+      "references": [
+        "vol4/part7/ch40_bash_network_io/04_nc_socat.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    }
+  ],
+  "source_refs": [
+    "src/refs/ncat/nc-socat__ch40_04.md"
+  ],
+  "metadata": {
+    "created": "2026-12-13",
+    "total_questions": 5,
+    "estimated_time_minutes": 5
+  }
+}

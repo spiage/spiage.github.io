@@ -1,0 +1,131 @@
+{
+  "chapter": "ch38",
+  "subchapter": "04",
+  "title": "OpenVPN: TLS, сертификаты и маршруты",
+  "description": "OpenVPN использует TLS для защиты туннеля и подключает серверные и клиентские конфигурации с сертификатами, ключами и маршрутами.",
+  "learning_objectives": [
+    "OpenVPN поддерживает серверные и клиентские конфигурации с TLS-сертификатами и ключами.",
+    "`ca`, `cert` и `key` задают CA, сертификат и ключ.",
+    "Опции `route` и `redirect-gateway` управляют маршрутами через туннель."
+  ],
+  "questions": [
+    {
+      "id": "ch38_04_q01",
+      "type": "single_choice",
+      "difficulty": "easy",
+      "question": "Какой протокол защищает соединение OpenVPN?",
+      "options": [
+        "TLS",
+        "DNSSEC",
+        "SSH-агент без ключей",
+        "HTTP без TLS"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "OpenVPN использует TLS для защиты туннеля.",
+      "references": [
+        "vol4/part7/ch38_vpn/04_openvpn.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch38_04_q02",
+      "type": "single_choice",
+      "difficulty": "easy",
+      "question": "Что задаёт директива `remote`?",
+      "options": [
+        "Адрес VPN-сервера",
+        "Имя локального CA",
+        "Имя HTTP-proxy",
+        "Имя DNS-зоны"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "`remote` задаёт сервер OpenVPN.",
+      "references": [
+        "vol4/part7/ch38_vpn/04_openvpn.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch38_04_q03",
+      "type": "single_choice",
+      "difficulty": "medium",
+      "question": "Для чего нужны `ca`, `cert` и `key`?",
+      "options": [
+        "CA, сертификат и ключ",
+        "Разные версии SSH-ключей",
+        "Только имена VPN-интерфейсов",
+        "Только имена DNS-серверов"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Эти директивы задают материал сертификатов и ключей OpenVPN.",
+      "references": [
+        "vol4/part7/ch38_vpn/04_openvpn.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch38_04_q04",
+      "type": "single_choice",
+      "difficulty": "medium",
+      "question": "Для чего нужен `redirect-gateway`?",
+      "options": [
+        "Перенаправить маршрут через туннель",
+        "Изменить DNS-зону",
+        "Запустить HTTP-сервер",
+        "Отключить IPv6"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Директива влияет на маршрутизацию трафика через OpenVPN.",
+      "references": [
+        "vol4/part7/ch38_vpn/04_openvpn.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch38_04_q05",
+      "type": "single_choice",
+      "difficulty": "hard",
+      "question": "Какая общая проблема важна и для WireGuard, и для OpenVPN?",
+      "options": [
+        "Проверка маршрутов, DNS и поведения трафика",
+        "Отсутствие необходимости проверять firewall",
+        "Отсутствие необходимости проверять MTU",
+        "Обязательное отключение IPv6"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Оба туннеля требуют проверки фактического пути трафика и ошибок.",
+      "references": [
+        "vol4/part7/ch38_vpn/04_openvpn.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    }
+  ],
+  "source_refs": [
+    "src/refs/openvpn/configuration__ch38_04.md"
+  ],
+  "metadata": {
+    "created": "2026-12-13",
+    "total_questions": 5,
+    "estimated_time_minutes": 5
+  }
+}

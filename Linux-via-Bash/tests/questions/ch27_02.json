@@ -1,0 +1,50 @@
+{
+  "chapter": "ch27",
+  "subchapter": "02",
+  "title": "Интерфейсы и IP-адресация",
+  "description": "IPv4, IPv6, префиксы, адреса и шлюзы",
+  "learning_objectives": [
+    "Читать запись адреса с префиксом",
+    "Различать адрес интерфейса, сеть и шлюз",
+    "Объяснять назначение TTL и Hop Limit"
+  ],
+  "questions": [
+    {
+      "id": "ch27_02_q01", "type": "single_choice", "difficulty": "easy",
+      "question": "Какова длина IPv6-адреса?",
+      "options": ["32 бита", "64 бита", "128 бит", "256 бит"], "correct": [2],
+      "explanation": "RFC 8200 и RFC 4291 определяют 128-битные IPv6-адреса.",
+      "references": ["vol4/part7/ch27_network_model/02_ip_addressing.md"], "tags": ["IPv6", "адреса"]
+    },
+    {
+      "id": "ch27_02_q02", "type": "single_choice", "difficulty": "easy",
+      "question": "Что означает `/24` в записи `192.168.99.0/24`?",
+      "options": ["Номер порта", "24 значимых бита префикса", "24 адреса интерфейсов", "24 маршрутизатора"], "correct": [1],
+      "explanation": "В CIDR число после косой черты задаёт количество значимых битов префикса.",
+      "references": ["vol4/part7/ch27_network_model/02_ip_addressing.md"], "tags": ["CIDR", "префикс"]
+    },
+    {
+      "id": "ch27_02_q03", "type": "true_false", "difficulty": "medium",
+      "question": "Запись адреса с префиксом сама по себе сообщает адрес шлюза.",
+      "options": ["Верно", "Неверно"], "correct": [1],
+      "explanation": "Префикс описывает общую часть адресов сети; шлюз определяется конфигурацией и таблицей маршрутизации.",
+      "references": ["vol4/part7/ch27_network_model/02_ip_addressing.md"], "tags": ["шлюз", "маршрутизация"]
+    },
+    {
+      "id": "ch27_02_q04", "type": "single_choice", "difficulty": "medium",
+      "question": "Что происходит с Hop Limit при пересылке IPv6-пакета маршрутизатором?",
+      "options": ["Увеличивается на 1", "Уменьшается на 1", "Всегда становится 64", "Не изменяется"], "correct": [1],
+      "explanation": "Каждый пересылающий узел уменьшает Hop Limit; при обнулении пакет отбрасывается.",
+      "references": ["vol4/part7/ch27_network_model/02_ip_addressing.md"], "tags": ["IPv6", "Hop Limit"]
+    },
+    {
+      "id": "ch27_02_q05", "type": "single_choice", "difficulty": "hard",
+      "question": "Почему нельзя считать TTL IPv4 измерением задержки пакета в миллисекундах?",
+      "options": ["TTL шифруется", "TTL задаётся только сервером", "TTL ограничивает существование датаграммы и уменьшается при обработке на маршруте", "TTL измеряет только размер пакета"], "correct": [2],
+      "explanation": "TTL — механизм ограничения существования датаграммы, а не счётчик времени прохождения пакета.",
+      "references": ["vol4/part7/ch27_network_model/02_ip_addressing.md"], "tags": ["IPv4", "TTL"]
+    }
+  ],
+  "source_refs": ["src/refs/rfc/rfc791.md", "src/refs/rfc/rfc8200.md", "src/refs/rfc/rfc4291.md", "src/refs/rfc/rfc4632.md"],
+  "metadata": {"created": "2026-12-13", "total_questions": 5, "estimated_time_minutes": 5}
+}

@@ -1,0 +1,131 @@
+{
+  "chapter": "ch37",
+  "subchapter": "04",
+  "title": "`ProxyJump`, `ProxyCommand` и мультиплексирование",
+  "description": "Промежуточный SSH-сервер позволяет добраться до внутренней сети, а ControlMaster повторно использует одно соединение для нескольких команд. Для туннелей важно проверить их фактическое создание.",
+  "learning_objectives": [
+    "`ProxyJump` задаёт цепочку промежуточных SSH-серверов.",
+    "`ProxyCommand` позволяет задать собственную команду, соединяющую клиента с сервером.",
+    "`ControlMaster` включает совместное использование существующего соединения."
+  ],
+  "questions": [
+    {
+      "id": "ch37_04_q01",
+      "type": "single_choice",
+      "difficulty": "easy",
+      "question": "Для чего нужен `ProxyJump`?",
+      "options": [
+        "Подключение через промежуточный SSH-сервер",
+        "Замена DNS-запроса",
+        "Запуск HTTP-сервера",
+        "Отключение SSH-аутентификации"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "`ProxyJump` задаёт путь через промежуточный SSH-сервер.",
+      "references": [
+        "vol4/part7/ch37_ssh/04_ssh_multiplexing_jump.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch37_04_q02",
+      "type": "single_choice",
+      "difficulty": "easy",
+      "question": "Для чего нужен `ControlMaster`?",
+      "options": [
+        "Повторное использование соединения",
+        "Изменение DNS-резолвера",
+        "Запрет туннелей",
+        "Создание HTTP-запросов"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Мультиплексирование повторно использует SSH-соединение для операций.",
+      "references": [
+        "vol4/part7/ch37_ssh/04_ssh_multiplexing_jump.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch37_04_q03",
+      "type": "single_choice",
+      "difficulty": "medium",
+      "question": "Что проверяет `ExitOnForwardFailure`?",
+      "options": [
+        "Успешное создание туннелей",
+        "Наличие DNS-записи",
+        "Сертификат сервера HTTP",
+        "Номер PID SSH"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Опция делает успешное создание туннеля условием успеха операции.",
+      "references": [
+        "vol4/part7/ch37_ssh/04_ssh_multiplexing_jump.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch37_04_q04",
+      "type": "single_choice",
+      "difficulty": "medium",
+      "question": "Для чего нужен `ProxyCommand`?",
+      "options": [
+        "Собственная команда соединения с сервером",
+        "Обычный DNS-запрос",
+        "Очистка файлов SSH",
+        "Изменение HTTP-метода"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "`ProxyCommand` позволяет задать собственный механизм соединения.",
+      "references": [
+        "vol4/part7/ch37_ssh/04_ssh_multiplexing_jump.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch37_04_q05",
+      "type": "single_choice",
+      "difficulty": "hard",
+      "question": "Считает ли `ProxyJump` любой трафик автоматически доступным после соединения?",
+      "options": [
+        "Да",
+        "Нет, остаются права и правила внутренней сети",
+        "Только для root",
+        "Только для UDP"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Промежуточный сервер не отменяет ограничений доступа и правил внутренней сети.",
+      "references": [
+        "vol4/part7/ch37_ssh/04_ssh_multiplexing_jump.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    }
+  ],
+  "source_refs": [
+    "src/refs/openssh/ssh-jump-multiplexing__ch37_04.md"
+  ],
+  "metadata": {
+    "created": "2026-12-13",
+    "total_questions": 5,
+    "estimated_time_minutes": 5
+  }
+}

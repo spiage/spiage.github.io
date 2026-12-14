@@ -1,0 +1,131 @@
+{
+  "chapter": "ch41",
+  "subchapter": "03",
+  "title": "Параллельные проверки и ограничение частоты запросов",
+  "description": "Для множества проверок полезны параллельное выполнение и ограничение скорости. Но параллельные запросы не должны создавать чрезмерную нагрузку на сеть или сервер.",
+  "learning_objectives": [
+    "curl поддерживает параллельные запросы.",
+    "`--parallel-max` ограничивает число одновременных подключений.",
+    "`--rate` ограничивает скорость передачи данных."
+  ],
+  "questions": [
+    {
+      "id": "ch41_03_q01",
+      "type": "single_choice",
+      "difficulty": "easy",
+      "question": "Что делает `--parallel`?",
+      "options": [
+        "Запускает параллельные запросы",
+        "Отключает TCP",
+        "Подписывает сертификат",
+        "Заменяет DNS"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Опция включает параллельные запросы curl.",
+      "references": [
+        "vol4/part7/ch41_network_scripts/03_parallel_rate_limit.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch41_03_q02",
+      "type": "single_choice",
+      "difficulty": "easy",
+      "question": "Что ограничивает `--parallel-max`?",
+      "options": [
+        "Число одновременных подключений",
+        "Время DNS-запроса",
+        "Число TLS-сертификатов",
+        "Размер HTTP-ответа"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Опция ограничивает число параллельных подключений.",
+      "references": [
+        "vol4/part7/ch41_network_scripts/03_parallel_rate_limit.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch41_03_q03",
+      "type": "single_choice",
+      "difficulty": "medium",
+      "question": "Для чего нужен `--rate`?",
+      "options": [
+        "Ограничить скорость передачи",
+        "Ограничить DNS",
+        "Ограничить TLS",
+        "Ограничить число процессов"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Опция ограничивает скорость передачи данных.",
+      "references": [
+        "vol4/part7/ch41_network_scripts/03_parallel_rate_limit.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch41_03_q04",
+      "type": "single_choice",
+      "difficulty": "medium",
+      "question": "Почему нельзя запускать неограниченные параллельные проверки?",
+      "options": [
+        "Можно перегрузить сеть и сервер",
+        "Это всегда ускоряет работу",
+        "Они не используют сеть",
+        "Они не нагружают сервер"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Параллельные проверки создают нагрузку на сеть и сервер.",
+      "references": [
+        "vol4/part7/ch41_network_scripts/03_parallel_rate_limit.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch41_03_q05",
+      "type": "single_choice",
+      "difficulty": "hard",
+      "question": "Зачем нужно ограничение скорости?",
+      "options": [
+        "Не исчерпать канал и не перегрузить сервер",
+        "Чтобы заменить HTTP",
+        "Чтобы отключить DNS",
+        "Чтобы отключить TLS"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Ограничение скорости помогает не исчерпать канал и не перегрузить сервер.",
+      "references": [
+        "vol4/part7/ch41_network_scripts/03_parallel_rate_limit.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    }
+  ],
+  "source_refs": [
+    "src/refs/curl/parallel-rate__ch41_03.md"
+  ],
+  "metadata": {
+    "created": "2026-12-13",
+    "total_questions": 5,
+    "estimated_time_minutes": 5
+  }
+}

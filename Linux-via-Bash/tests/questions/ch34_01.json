@@ -1,0 +1,129 @@
+{
+  "chapter": "ch34",
+  "subchapter": "01",
+  "title": "TLS handshake",
+  "description": "TLS handshake аутентифицирует стороны, согласует параметры и формирует общий ключевой материал. После него record protocol защищает прикладные данные.",
+  "learning_objectives": [
+    "Handshake согласует версию и криптографические параметры соединения.",
+    "Сертификаты позволяют аутентифицировать стороны в рамках выбранной модели доверия.",
+    "Общий ключевой материал используется для защиты последующего прикладного трафика."
+  ],
+  "questions": [
+    {
+      "id": "ch34_01_q01",
+      "type": "single_choice",
+      "difficulty": "easy",
+      "question": "Какие задачи выполняет TLS handshake?",
+      "options": [
+        "Аутентификацию и согласование параметров",
+        "Только передачу HTML",
+        "Только выбор MAC-адреса",
+        "Только DNS-резолвинг"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Handshake аутентифицирует стороны и согласует параметры защищённого соединения.",
+      "references": [
+        "vol4/part7/ch34_tls/01_tls_handshake.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch34_01_q02",
+      "type": "single_choice",
+      "difficulty": "easy",
+      "question": "Что происходит с прикладным трафиком после handshake?",
+      "options": [
+        "Он защищается установленными параметрами",
+        "Он всегда становится открытым",
+        "Он заменяется ICMP",
+        "Он больше не использует TCP"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Record protocol использует результаты handshake для защиты трафика.",
+      "references": [
+        "vol4/part7/ch34_tls/01_tls_handshake.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch34_01_q03",
+      "type": "single_choice",
+      "difficulty": "medium",
+      "question": "Можно ли считать успешный TCP handshake завершённым TLS handshake?",
+      "options": [
+        "Да",
+        "Нет"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "TCP и TLS имеют отдельные этапы установления защищённого соединения.",
+      "references": [
+        "vol4/part7/ch34_tls/01_tls_handshake.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch34_01_q04",
+      "type": "single_choice",
+      "difficulty": "medium",
+      "question": "Что происходит при ошибке TLS handshake?",
+      "options": [
+        "Соединение завершается",
+        "HTTP-запрос продолжается без защиты",
+        "DNS переключается на UDP",
+        "Сертификат признаётся доверенным"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Ошибка протокола завершает соединение, а не продолжает незащищённый HTTP-обмен.",
+      "references": [
+        "vol4/part7/ch34_tls/01_tls_handshake.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch34_01_q05",
+      "type": "single_choice",
+      "difficulty": "hard",
+      "question": "Для чего нужен общий ключевой материал?",
+      "options": [
+        "Для защиты последующего прикладного трафика",
+        "Для выбора IP-адреса",
+        "Для генерации MAC-адреса",
+        "Для замены DNS-запроса"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Согласованные ключи защищают прикладные данные.",
+      "references": [
+        "vol4/part7/ch34_tls/01_tls_handshake.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    }
+  ],
+  "source_refs": [
+    "src/refs/rfc/tls-handshake__ch34_01.md"
+  ],
+  "metadata": {
+    "created": "2026-12-13",
+    "total_questions": 5,
+    "estimated_time_minutes": 5
+  }
+}

@@ -1,0 +1,131 @@
+{
+  "chapter": "ch28",
+  "subchapter": "03",
+  "title": "`ip neigh`: ARP и обнаружение соседей",
+  "description": "Записи соседей связывают IP-адреса с адресами канального уровня внутри общего канала. Команда `ip neigh` показывает эти связи и состояние их проверки.",
+  "learning_objectives": [
+    "Таблица соседей IPv4 также называется таблицей ARP.",
+    "Запись связывает протокольный адрес, устройство и канальный адрес `lladdr`.",
+    "`reachable` означает подтверждённую достижимость до истечения соответствующего таймаута."
+  ],
+  "questions": [
+    {
+      "id": "ch28_03_q01",
+      "type": "single_choice",
+      "difficulty": "easy",
+      "question": "Что связывает запись `ip neigh`?",
+      "options": [
+        "IP-адрес и канальный адрес",
+        "Доменное имя и сертификат",
+        "TCP-порт и HTTP-метод",
+        "PID и UID"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Neighbour-запись устанавливает соответствие протокольного и канального адресов.",
+      "references": [
+        "vol4/part7/ch28_interfaces_routing/03_ip_neigh.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch28_03_q02",
+      "type": "single_choice",
+      "difficulty": "easy",
+      "question": "Как называется таблица соседей IPv4?",
+      "options": [
+        "DNS cache",
+        "ARP table",
+        "TLS session",
+        "Routing socket"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Документация прямо называет таблицу соседей IPv4 таблицей ARP.",
+      "references": [
+        "vol4/part7/ch28_interfaces_routing/03_ip_neigh.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch28_03_q03",
+      "type": "single_choice",
+      "difficulty": "medium",
+      "question": "Что означает состояние `incomplete`?",
+      "options": [
+        "Адрес окончательно недоступен",
+        "Разрешение ещё не завершено",
+        "Сосед подключён по TCP",
+        "Запись вечна"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "`incomplete` описывает ещё не подтверждённое или незавершённое разрешение.",
+      "references": [
+        "vol4/part7/ch28_interfaces_routing/03_ip_neigh.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch28_03_q04",
+      "type": "single_choice",
+      "difficulty": "medium",
+      "question": "Какая команда показывает текущие neighbour-записи?",
+      "options": [
+        "`ip neigh show`",
+        "`ip route get`",
+        "`ip address add`",
+        "`ss -p`"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Для отображения таблицы используется `ip neigh show`.",
+      "references": [
+        "vol4/part7/ch28_interfaces_routing/03_ip_neigh.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch28_03_q05",
+      "type": "single_choice",
+      "difficulty": "hard",
+      "question": "Когда `failed` является более сильным сигналом, чем `incomplete`?",
+      "options": [
+        "Когда разрешение ещё выполняется",
+        "Когда исчерпаны попытки проверки соседа",
+        "Когда запись просто устарела",
+        "Когда DNS вернул NXDOMAIN"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "`failed` означает неуспех после исчерпания попыток проверки.",
+      "references": [
+        "vol4/part7/ch28_interfaces_routing/03_ip_neigh.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    }
+  ],
+  "source_refs": [
+    "src/refs/man7/ip-neighbour__ch28_03.md"
+  ],
+  "metadata": {
+    "created": "2026-12-13",
+    "total_questions": 5,
+    "estimated_time_minutes": 5
+  }
+}

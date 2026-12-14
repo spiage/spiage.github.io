@@ -1,0 +1,131 @@
+{
+  "chapter": "ch33",
+  "subchapter": "04",
+  "title": "`curl`: перенаправления, cookies и аутентификация",
+  "description": "`curl` поддерживает перенаправления и сеансовые данные, но не все правила применимы к неинтерактивному сценарию. Особенно важно не передать чувствительные заголовки другому origin после перенаправления.",
+  "learning_objectives": [
+    "`-L` включает следование HTTP-перенаправлениям.",
+    "`-b` читает cookies из файла, `-c` сохраняет cookies в cookie jar.",
+    "`--max-redirs` ограничивает число последовательных перенаправлений."
+  ],
+  "questions": [
+    {
+      "id": "ch33_04_q01",
+      "type": "single_choice",
+      "difficulty": "easy",
+      "question": "Что включает `curl -L`?",
+      "options": [
+        "Следование HTTP-перенаправлениям",
+        "Отключение cookies",
+        "Проверку DNSSEC",
+        "Поддержку только HTTP/1.0"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Опция `-L` разрешает следовать перенаправлениям.",
+      "references": [
+        "vol4/part7/ch33_http_curl/04_curl_http_features.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch33_04_q02",
+      "type": "single_choice",
+      "difficulty": "easy",
+      "question": "Что делает `curl -c cookies.txt`?",
+      "options": [
+        "Сохраняет cookies в файл",
+        "Читает cookies из файла",
+        "Удаляет cookies сервера",
+        "Шифрует cookies"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Опция `-c` записывает cookie jar, `-b` использует cookies при запросе.",
+      "references": [
+        "vol4/part7/ch33_http_curl/04_curl_http_features.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch33_04_q03",
+      "type": "single_choice",
+      "difficulty": "medium",
+      "question": "Когда `Authorization` может быть передан другому origin?",
+      "options": [
+        "Только при явном доверии через `--location-trusted`",
+        "Всегда после любого редиректа",
+        "Только для HTTP/3",
+        "Никогда"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "По умолчанию curl не передаёт эти чувствительные заголовки другому origin.",
+      "references": [
+        "vol4/part7/ch33_http_curl/04_curl_http_features.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch33_04_q04",
+      "type": "single_choice",
+      "difficulty": "medium",
+      "question": "Зачем нужен `--max-redirs`?",
+      "options": [
+        "Ограничить число перенаправлений",
+        "Ограничить число DNS-серверов",
+        "Ограничить MTU",
+        "Запретить HTTPS"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Параметр защищает от бесконечной цепочки перенаправлений.",
+      "references": [
+        "vol4/part7/ch33_http_curl/04_curl_http_features.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch33_04_q05",
+      "type": "single_choice",
+      "difficulty": "hard",
+      "question": "Почему `--location-trusted` не следует включать без разбора?",
+      "options": [
+        "Он разрешает передачу чувствительных заголовков другому origin",
+        "Он отключает TLS",
+        "Он запрещает cookies",
+        "Он меняет DNS-сервер"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Это создаёт риск раскрытия токена или cookies стороннему серверу.",
+      "references": [
+        "vol4/part7/ch33_http_curl/04_curl_http_features.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    }
+  ],
+  "source_refs": [
+    "src/refs/curl/http-features__ch33_04.md"
+  ],
+  "metadata": {
+    "created": "2026-12-13",
+    "total_questions": 5,
+    "estimated_time_minutes": 5
+  }
+}

@@ -1,0 +1,129 @@
+{
+  "chapter": "ch30",
+  "subchapter": "01",
+  "title": "`ss`: слушающие и установленные сокеты",
+  "description": "Команда `ss` показывает статистику сокетов. По умолчанию отображаются подключённые не слушающие сокеты; параметры `-l`, `-a`, `-t` и `-u` позволяют выбрать нужную категорию.",
+  "learning_objectives": [
+    "Без параметров `ss` показывает открытые не слушающие сокеты с установленными соединениями.",
+    "`-l` выбирает слушающие сокеты, `-a` включает слушающие и не слушающие.",
+    "`-t` ограничивает вывод TCP, `-u` — UDP, `-x` — Unix domain sockets."
+  ],
+  "questions": [
+    {
+      "id": "ch30_01_q01",
+      "type": "single_choice",
+      "difficulty": "easy",
+      "question": "Что показывает `ss` без параметров?",
+      "options": [
+        "Слушающие сокеты",
+        "Подключённые не слушающие сокеты",
+        "Только UDP",
+        "Только процессы"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "По умолчанию отображаются открытые не слушающие сокеты с установленными соединениями.",
+      "references": [
+        "vol4/part7/ch30_diagnostics/01_ss_sockets.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch30_01_q02",
+      "type": "single_choice",
+      "difficulty": "easy",
+      "question": "Какой параметр включает слушающие сокеты?",
+      "options": [
+        "`-l`",
+        "`-u`",
+        "`-n`",
+        "`-p`"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "` -l` ограничивает вывод слушающими сокетами; без него они пропускаются.",
+      "references": [
+        "vol4/part7/ch30_diagnostics/01_ss_sockets.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch30_01_q03",
+      "type": "single_choice",
+      "difficulty": "medium",
+      "question": "Какая команда показывает все TCP-сокеты с числовыми портами?",
+      "options": [
+        "`ss -t -a -n`",
+        "`ss -u -l`",
+        "`ss -x -p`",
+        "`ss -s`"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "`-t` выбирает TCP, `-a` включает все состояния, `-n` отключает разрешение имён.",
+      "references": [
+        "vol4/part7/ch30_diagnostics/01_ss_sockets.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch30_01_q04",
+      "type": "single_choice",
+      "difficulty": "medium",
+      "question": "Что делает параметр `-u`?",
+      "options": [
+        "Показывает UDP-сокеты",
+        "Показывает UID процесса",
+        "Удаляет TCP-сокеты",
+        "Включает Unix-сокеты"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Параметр `-u` ограничивает вывод UDP.",
+      "references": [
+        "vol4/part7/ch30_diagnostics/01_ss_sockets.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch30_01_q05",
+      "type": "single_choice",
+      "difficulty": "hard",
+      "question": "Пустой `ss -t` доказывает отсутствие слушающего TCP-сервера?",
+      "options": [
+        "Да",
+        "Нет"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Для слушающих сокетов нужно добавить `-l`.",
+      "references": [
+        "vol4/part7/ch30_diagnostics/01_ss_sockets.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    }
+  ],
+  "source_refs": [
+    "src/refs/iproute2/ss-basic__ch30_01.md"
+  ],
+  "metadata": {
+    "created": "2026-12-13",
+    "total_questions": 5,
+    "estimated_time_minutes": 5
+  }
+}

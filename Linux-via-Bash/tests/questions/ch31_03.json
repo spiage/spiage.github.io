@@ -1,0 +1,129 @@
+{
+  "chapter": "ch31",
+  "subchapter": "03",
+  "title": "Рекурсия, итерация, кэширование и TTL",
+  "description": "Stub resolver обычно полагается на recursive resolver. Последний выполняет разрешение и может кэшировать ответы, а TTL ограничивает время их использования.",
+  "learning_objectives": [
+    "Stub resolver не выполняет всё разрешение самостоятельно и полагается на recursive resolver.",
+    "Рекурсивный сервер преследует запрос для клиента, итеративный ответ направляет клиента к следующему серверу.",
+    "TTL ограничивает максимальное время жизни записи в кэше."
+  ],
+  "questions": [
+    {
+      "id": "ch31_03_q01",
+      "type": "single_choice",
+      "difficulty": "easy",
+      "question": "На кого обычно полагается stub resolver?",
+      "options": [
+        "Recursive resolver",
+        "Только authoritative server корня",
+        "HTTP-proxy",
+        "DHCP-сервер без DNS"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Stub resolver обычно доверяет фактическое разрешение recursive resolver.",
+      "references": [
+        "vol4/part7/ch31_dns_fundamentals/03_resolution_caching.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch31_03_q02",
+      "type": "single_choice",
+      "difficulty": "easy",
+      "question": "Что ограничивает TTL?",
+      "options": [
+        "Время кэширования записи",
+        "Длину DNS-имени",
+        "Число UDP-портов",
+        "Время TLS-handshake"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "TTL задаёт максимальное время жизни ресурсной записи в кэше.",
+      "references": [
+        "vol4/part7/ch31_dns_fundamentals/03_resolution_caching.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch31_03_q03",
+      "type": "single_choice",
+      "difficulty": "medium",
+      "question": "Обязан ли кэш хранить запись до истечения TTL?",
+      "options": [
+        "Да, всегда",
+        "Нет, запись может быть удалена раньше"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "TTL является максимумом, а кэш может удалить запись раньше.",
+      "references": [
+        "vol4/part7/ch31_dns_fundamentals/03_resolution_caching.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch31_03_q04",
+      "type": "single_choice",
+      "difficulty": "medium",
+      "question": "Что делает рекурсивный сервер?",
+      "options": [
+        "Преследует запрос для клиента",
+        "Только возвращает MAC-адрес",
+        "Отключает итеративные ответы",
+        "Заменяет DNSSEC"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Рекурсивный сервер сам продолжает разрешение для клиента.",
+      "references": [
+        "vol4/part7/ch31_dns_fundamentals/03_resolution_caching.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch31_03_q05",
+      "type": "single_choice",
+      "difficulty": "hard",
+      "question": "Почему после смены DNS-записи разные клиенты могут видеть разные ответы?",
+      "options": [
+        "У кэшей могут быть разные старые записи и TTL",
+        "DNS запрещает изменение записей",
+        "TCP всегда кэширует ответ навсегда",
+        "IPv6 не поддерживает DNS"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Независимые кэши могут сохранять прежние данные до удаления или обновления.",
+      "references": [
+        "vol4/part7/ch31_dns_fundamentals/03_resolution_caching.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    }
+  ],
+  "source_refs": [
+    "src/refs/rfc/dns-resolution-cache__ch31_03.md"
+  ],
+  "metadata": {
+    "created": "2026-12-13",
+    "total_questions": 5,
+    "estimated_time_minutes": 5
+  }
+}

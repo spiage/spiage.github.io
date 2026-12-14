@@ -1,0 +1,50 @@
+{
+  "chapter": "ch27",
+  "subchapter": "05",
+  "title": "Послойная модель сетевых ошибок",
+  "description": "Интерпретация ошибок операций и результатов протоколов",
+  "learning_objectives": [
+    "Соотносить код ошибки с выполняемой операцией",
+    "Различать ошибки адресации, маршрута и соединения",
+    "Не делать вывод о приложении только по сетевой ошибке"
+  ],
+  "questions": [
+    {
+      "id": "ch27_05_q01", "type": "single_choice", "difficulty": "easy",
+      "question": "Что обычно означает `EADDRINUSE`?",
+      "options": ["Адрес уже используется", "Нет маршрута", "Сертификат просрочен", "Пакет превышает MTU"], "correct": [0],
+      "explanation": "`EADDRINUSE` сообщает о попытке связать сокет с уже используемым адресом.",
+      "references": ["vol4/part7/ch27_network_model/05_error_layers.md"], "tags": ["EADDRINUSE", "bind"]
+    },
+    {
+      "id": "ch27_05_q02", "type": "single_choice", "difficulty": "easy",
+      "question": "Какая ошибка связана с отсутствием подходящего маршрута?",
+      "options": ["EHOSTUNREACH", "EADDRINUSE", "ENOTCONN", "EMFILE"], "correct": [0],
+      "explanation": "`EHOSTUNREACH` может означать отсутствие маршрута или сообщение о недостижимости узла.",
+      "references": ["vol4/part7/ch27_network_model/05_error_layers.md"], "tags": ["EHOSTUNREACH", "маршрут"]
+    },
+    {
+      "id": "ch27_05_q03", "type": "true_false", "difficulty": "medium",
+      "question": "Ошибка `bind` сама по себе доказывает неисправность удалённого сервера.",
+      "options": ["Верно", "Неверно"], "correct": [1],
+      "explanation": "`bind` назначает локальный адрес; его ошибка относится прежде всего к локальной операции.",
+      "references": ["vol4/part7/ch27_network_model/05_error_layers.md"], "tags": ["bind", "диагностика"]
+    },
+    {
+      "id": "ch27_05_q04", "type": "multiple_choice", "difficulty": "medium",
+      "question": "Какие наблюдения нужно разделять при диагностике HTTPS?",
+      "options": ["Маршрут и доступность узла", "TCP-соединение", "TLS и HTTP-ответ", "Все они всегда означают одно и то же"], "correct": [0, 1, 2],
+      "explanation": "Маршрут, TCP, TLS и HTTP принадлежат разным этапам и дают разные доказательства.",
+      "references": ["vol4/part7/ch27_network_model/05_error_layers.md"], "tags": ["HTTPS", "уровни"]
+    },
+    {
+      "id": "ch27_05_q05", "type": "single_choice", "difficulty": "hard",
+      "question": "Что означает `EMSGSIZE` при отправке датаграммы?",
+      "options": ["Недостаточно прав", "Размер превышает допустимый с учётом MTU", "Локальный порт занят", "Приложение вернуло HTTP 413"], "correct": [1],
+      "explanation": "`EMSGSIZE` относится к размеру передаваемых данных и не является HTTP-ответом сервера.",
+      "references": ["vol4/part7/ch27_network_model/05_error_layers.md"], "tags": ["EMSGSIZE", "MTU"]
+    }
+  ],
+  "source_refs": ["src/refs/man7/ip.7.md", "src/refs/man7/socket.7.md", "src/refs/rfc/rfc1122.md"],
+  "metadata": {"created": "2026-12-13", "total_questions": 5, "estimated_time_minutes": 5}
+}

@@ -1,0 +1,131 @@
+{
+  "chapter": "ch37",
+  "subchapter": "03",
+  "title": "`scp`, `sftp` и `rsync`",
+  "description": "Для копирования и синхронизации доступны интерактивные и пакетные режимы SFTP, простое копирование через `scp` и синхронизация через `rsync`. Для чувствительных к каталогам операций полезен предварительный `rsync --dry-run`.",
+  "learning_objectives": [
+    "`scp` копирует файлы между узлами по SSH.",
+    "`sftp` поддерживает файловые операции по защищённому транспорту и пакетные batch-файлы.",
+    "`rsync -e` выбирает удалённый shell, `-a` включает архивный режим."
+  ],
+  "questions": [
+    {
+      "id": "ch37_03_q01",
+      "type": "single_choice",
+      "difficulty": "easy",
+      "question": "Для чего нужен `rsync -e ssh`?",
+      "options": [
+        "Выбрать SSH для удалённого доступа",
+        "Заменить SSH HTTP",
+        "Отключить синхронизацию",
+        "Зашифровать локальный каталог"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Опция `-e` выбирает команду удалённого shell.",
+      "references": [
+        "vol4/part7/ch37_ssh/03_file_transfers.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch37_03_q02",
+      "type": "single_choice",
+      "difficulty": "easy",
+      "question": "Что включает `rsync -a`?",
+      "options": [
+        "Архивный режим",
+        "Удаление всех файлов",
+        "Только синхронизацию одного файла",
+        "Отключение рекурсии"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Архивный режим объединяет набор операций синхронизации атрибутов и рекурсии.",
+      "references": [
+        "vol4/part7/ch37_ssh/03_file_transfers.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch37_03_q03",
+      "type": "single_choice",
+      "difficulty": "medium",
+      "question": "Что делает `rsync --dry-run`?",
+      "options": [
+        "Показывает действия без изменения файлов",
+        "Удаляет старые файлы",
+        "Всегда выполняет удаление",
+        "Отключает SSH"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Пробный запуск позволяет оценить изменения заранее.",
+      "references": [
+        "vol4/part7/ch37_ssh/03_file_transfers.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch37_03_q04",
+      "type": "single_choice",
+      "difficulty": "medium",
+      "question": "Когда `rsync --delete` особенно опасен?",
+      "options": [
+        "При ошибке в назначении",
+        "При отсутствии SSH",
+        "При отсутствии DNS",
+        "При HTTP-запросе"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Опция может удалить файлы в неправильном каталоге назначения.",
+      "references": [
+        "vol4/part7/ch37_ssh/03_file_transfers.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch37_03_q05",
+      "type": "single_choice",
+      "difficulty": "hard",
+      "question": "Что делает `sftp -b batchfile`?",
+      "options": [
+        "Выполняет batch-операции SFTP",
+        "Создаёт резервную копию SSH-ключа",
+        "Запускает HTTP-сервер",
+        "Отключает шифрование"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Batch-файл содержит последовательность операций SFTP.",
+      "references": [
+        "vol4/part7/ch37_ssh/03_file_transfers.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    }
+  ],
+  "source_refs": [
+    "src/refs/openssh/file-transfers__ch37_03.md"
+  ],
+  "metadata": {
+    "created": "2026-12-13",
+    "total_questions": 5,
+    "estimated_time_minutes": 5
+  }
+}

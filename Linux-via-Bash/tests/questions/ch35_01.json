@@ -1,0 +1,129 @@
+{
+  "chapter": "ch35",
+  "subchapter": "01",
+  "title": "`openssl s_client`: исследование TLS-сервера",
+  "description": "`s_client` открывает TLS-соединение и показывает его параметры и сертификаты сервера. Это диагностический инструмент: он не заменяет строгую проверку цепочки приложением.",
+  "learning_objectives": [
+    "`-connect` задаёт адрес и порт сервера.",
+    "`-servername` передаёт SNI для выбора виртуального сервера.",
+    "`-showcerts` выводит присланные сервером сертификаты, но это ещё не проверенная цепочка."
+  ],
+  "questions": [
+    {
+      "id": "ch35_01_q01",
+      "type": "single_choice",
+      "difficulty": "easy",
+      "question": "Как передать имя виртуального сервера в SNI?",
+      "options": [
+        "`openssl s_client -servername ...`",
+        "`openssl s_client -server ...`",
+        "`openssl s_client -dns ...`",
+        "`openssl s_client -alpn ...`"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Опция `-servername` передаёт SNI в TLS ClientHello.",
+      "references": [
+        "vol4/part7/ch35_openssl/01_s_client.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch35_01_q02",
+      "type": "single_choice",
+      "difficulty": "easy",
+      "question": "Что показывает `-showcerts`?",
+      "options": [
+        "Сертификаты, присланные сервером",
+        "Только доверенные корневые CA",
+        "Только CSR",
+        "Только ключи клиента"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Вывод содержит сертификаты, присланные сервером, но это ещё не проверенная цепочка.",
+      "references": [
+        "vol4/part7/ch35_openssl/01_s_client.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch35_01_q03",
+      "type": "single_choice",
+      "difficulty": "medium",
+      "question": "Какой параметр завершает работу после ошибки проверки сертификата?",
+      "options": [
+        "`-verify_return_error`",
+        "`-showcerts`",
+        "`-servername`",
+        "`-connect`"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Этот параметр запрещает продолжать работу после ошибки проверки.",
+      "references": [
+        "vol4/part7/ch35_openssl/01_s_client.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch35_01_q04",
+      "type": "single_choice",
+      "difficulty": "medium",
+      "question": "Какой адрес имеет вид `example.net:443`?",
+      "options": [
+        "Адрес и порт",
+        "DNS-зона и TTL",
+        "Имя канала",
+        "HTTP-метод"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Опция `-connect` принимает адрес и порт TLS-сервера.",
+      "references": [
+        "vol4/part7/ch35_openssl/01_s_client.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch35_01_q05",
+      "type": "single_choice",
+      "difficulty": "hard",
+      "question": "Является ли вывод `-showcerts` доказательством доверенной цепочки?",
+      "options": [
+        "Да",
+        "Нет"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Вывод отображает присланные сервером сертификаты, но не результат их проверки.",
+      "references": [
+        "vol4/part7/ch35_openssl/01_s_client.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    }
+  ],
+  "source_refs": [
+    "src/refs/openssl/s-client__ch35_01.md"
+  ],
+  "metadata": {
+    "created": "2026-12-13",
+    "total_questions": 5,
+    "estimated_time_minutes": 5
+  }
+}

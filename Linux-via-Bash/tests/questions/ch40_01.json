@@ -1,0 +1,131 @@
+{
+  "chapter": "ch40",
+  "subchapter": "01",
+  "title": "`/dev/tcp` и `/dev/udp`",
+  "description": "Bash представляет сетевые соединения как пути `/dev/tcp` и `/dev/udp`. Перенаправление открывает соответствующий сокет и связывает его с потоком ввода-вывода.",
+  "learning_objectives": [
+    "`/dev/tcp/хост/порт` открывает TCP-сокет.",
+    "`/dev/udp/хост/порт` открывает UDP-сокет.",
+    "Каталоги `/dev/stdin`, `/dev/stdout` и `/dev/stderr` связывают пути с потоками 0, 1 и 2."
+  ],
+  "questions": [
+    {
+      "id": "ch40_01_q01",
+      "type": "single_choice",
+      "difficulty": "easy",
+      "question": "Что делает `/dev/tcp/127.0.0.1/8080` в Bash?",
+      "options": [
+        "Открывает TCP-сокет",
+        "Создаёт обычный файл",
+        "Запускает DNS-сервер",
+        "Изменяет таблицу маршрутов"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Этот специальный путь открывает TCP-соединение.",
+      "references": [
+        "vol4/part7/ch40_bash_network_io/01_dev_tcp_udp.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch40_01_q02",
+      "type": "single_choice",
+      "difficulty": "easy",
+      "question": "Что делает `/dev/udp`?",
+      "options": [
+        "Открывает UDP-сокет",
+        "Запускает TCP-сервер",
+        "Создаёт TLS-зону",
+        "Отключает сеть"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Этот путь открывает UDP-сокет.",
+      "references": [
+        "vol4/part7/ch40_bash_network_io/01_dev_tcp_udp.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch40_01_q03",
+      "type": "single_choice",
+      "difficulty": "medium",
+      "question": "Как связаны `read` и дескриптором сокета в Bash?",
+      "options": [
+        "Чтение выполняется через файловый дескриптор",
+        "Bash не поддерживает `read`",
+        "Сокет читается только через HTTP",
+        "Только через UDP"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Bash позволяет использовать модель дескрипторов для сетевого ввода-вывода.",
+      "references": [
+        "vol4/part7/ch40_bash_network_io/01_dev_tcp_udp.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch40_01_q04",
+      "type": "single_choice",
+      "difficulty": "medium",
+      "question": "В чём разница `cat < /dev/tcp/...` и обычного файла?",
+      "options": [
+        "Открывается сетевое соединение, а не чтение обычного файла",
+        "Нет разницы",
+        "Это всегда UDP",
+        "Это всегда TLS"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Специальный путь Bash создаёт сетевое соединение.",
+      "references": [
+        "vol4/part7/ch40_bash_network_io/01_dev_tcp_udp.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch40_01_q05",
+      "type": "single_choice",
+      "difficulty": "hard",
+      "question": "Зачем после TCP-обмена закрыть дескриптор?",
+      "options": [
+        "Чтобы завершить использование ресурса",
+        "Чтобы изменить IP-адрес",
+        "Чтобы подписать ответ",
+        "Чтобы включить UDP"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Открытый сокет остаётся ресурсом процесса, пока его не закроют.",
+      "references": [
+        "vol4/part7/ch40_bash_network_io/01_dev_tcp_udp.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    }
+  ],
+  "source_refs": [
+    "src/refs/bash/dev-tcp-udp__ch40_01.md"
+  ],
+  "metadata": {
+    "created": "2026-12-13",
+    "total_questions": 5,
+    "estimated_time_minutes": 5
+  }
+}

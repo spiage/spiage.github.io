@@ -1,0 +1,131 @@
+{
+  "chapter": "ch37",
+  "subchapter": "01",
+  "title": "Аутентификация ключами и проверка `known_hosts`",
+  "description": "SSH защищает канал и проверяет идентичность сервера и пользователя. Отпечаток и ключи сервера сверяются с `known_hosts`, а `BatchMode` отключает интерактивные подтверждения в автоматизации.",
+  "learning_objectives": [
+    "SSH предоставляет защищённый удалённый доступ и выполнение команд.",
+    "`StrictHostKeyChecking` определяет поведение при новых и изменившихся ключах сервера.",
+    "`BatchMode` отключает запросы паролей и подтверждений ключей для неинтерактивной работы."
+  ],
+  "questions": [
+    {
+      "id": "ch37_01_q01",
+      "type": "single_choice",
+      "difficulty": "easy",
+      "question": "Для чего нужен `BatchMode=yes`?",
+      "options": [
+        "Отключить интерактивные запросы",
+        "Отключить SSH-аутентификацию",
+        "Отключить проверку сервера",
+        "Разрешить HTTP"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "В пакетном режиме SSH не ждёт паролей и подтверждений интерактивно.",
+      "references": [
+        "vol4/part7/ch37_ssh/01_authentication_hosts.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch37_01_q02",
+      "type": "single_choice",
+      "difficulty": "easy",
+      "question": "Какая проверка защищает от подмены сервера?",
+      "options": [
+        "Проверка ключа сервера через known_hosts",
+        "Проверка размера пакета",
+        "Проверка DNS TTL",
+        "Проверка HTTP-статуса"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "SSH сверяет ключ сервера с известными ключами.",
+      "references": [
+        "vol4/part7/ch37_ssh/01_authentication_hosts.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch37_01_q03",
+      "type": "single_choice",
+      "difficulty": "medium",
+      "question": "Как ограничить использование ключей явно заданными?",
+      "options": [
+        "`IdentitiesOnly=yes`",
+        "`BatchMode=yes`",
+        "`ConnectTimeout=5`",
+        "`ExitOnForwardFailure=yes`"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "`IdentitiesOnly` ограничивает идентичности явно настроенными ключами.",
+      "references": [
+        "vol4/part7/ch37_ssh/01_authentication_hosts.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch37_01_q04",
+      "type": "single_choice",
+      "difficulty": "medium",
+      "question": "Что означает изменившийся ключ сервера?",
+      "options": [
+        "Повод проверить причину и смену ключа",
+        "Безусловно доверить новый ключ",
+        "Ошибку DNS",
+        "Ошибку HTTP"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Изменение ключа требует проверки: это может быть законная ротация или подмена сервера.",
+      "references": [
+        "vol4/part7/ch37_ssh/01_authentication_hosts.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch37_01_q05",
+      "type": "single_choice",
+      "difficulty": "hard",
+      "question": "Какой параметр ограничивает время SSH-подключения?",
+      "options": [
+        "`ConnectTimeout`",
+        "`ConnectionAttempts`",
+        "`IdentitiesOnly`",
+        "`ExitOnForwardFailure`"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "`ConnectTimeout` ограничивает время установления соединения.",
+      "references": [
+        "vol4/part7/ch37_ssh/01_authentication_hosts.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    }
+  ],
+  "source_refs": [
+    "src/refs/openssh/ssh-authentication__ch37_01.md"
+  ],
+  "metadata": {
+    "created": "2026-12-13",
+    "total_questions": 5,
+    "estimated_time_minutes": 5
+  }
+}

@@ -1,0 +1,131 @@
+{
+  "chapter": "ch32",
+  "subchapter": "02",
+  "title": "`dig` и `drill`: практическая диагностика DNS",
+  "description": "`dig` позволяет выбрать сервер, тип записи, транспорт и трассировку делегирования. Это инструмент прямого DNS-эксперимента, а не замена проверке системного NSS.",
+  "learning_objectives": [
+    "Форма `dig @server name type` задаёт сервер, имя и тип записи.",
+    "`+short` сокращает ответ, `+tcp` выбирает TCP, `+dnssec` запрашивает DNSSEC-записи.",
+    "`+trace` показывает путь делегирования от корневых серверов."
+  ],
+  "questions": [
+    {
+      "id": "ch32_02_q01",
+      "type": "single_choice",
+      "difficulty": "easy",
+      "question": "Как указать `dig` конкретный DNS-сервер?",
+      "options": [
+        "`@server`",
+        "`--server` только через файл",
+        "`+server`",
+        "`+nameserver`"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Аргумент `@server` выбирает сервер для запроса.",
+      "references": [
+        "vol4/part7/ch32_dns_operations/02_dig_diagnostics.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch32_02_q02",
+      "type": "single_choice",
+      "difficulty": "easy",
+      "question": "Что делает `dig +trace`?",
+      "options": [
+        "Показывает путь DNS-делегирования",
+        "Измеряет MTU",
+        "Показывает TCP-маршрут",
+        "Проверяет TLS-сертификат"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "`+trace` исследует делегирование от корневых серверов.",
+      "references": [
+        "vol4/part7/ch32_dns_operations/02_dig_diagnostics.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch32_02_q03",
+      "type": "single_choice",
+      "difficulty": "medium",
+      "question": "Какой параметр принудительно выбирает TCP?",
+      "options": [
+        "`+tcp`",
+        "`+short`",
+        "`+dnssec`",
+        "`+trace`"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "`+tcp` указывает использовать TCP для DNS-запросов.",
+      "references": [
+        "vol4/part7/ch32_dns_operations/02_dig_diagnostics.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch32_02_q04",
+      "type": "single_choice",
+      "difficulty": "medium",
+      "question": "Для чего нужен `+short`?",
+      "options": [
+        "Сократить вывод",
+        "Уменьшить TTL",
+        "Отключить DNSSEC",
+        "Выбрать UDP"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "`+short` выводит краткий ответ.",
+      "references": [
+        "vol4/part7/ch32_dns_operations/02_dig_diagnostics.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch32_02_q05",
+      "type": "single_choice",
+      "difficulty": "hard",
+      "question": "Что делает `+dnssec`?",
+      "options": [
+        "Запрашивает DNSSEC-записи через DO bit",
+        "Шифрует DNS через TLS",
+        "Проверяет HTTPS-сертификат",
+        "Отключает рекурсию навсегда"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "`+dnssec` устанавливает DO bit и запрашивает DNSSEC-данные.",
+      "references": [
+        "vol4/part7/ch32_dns_operations/02_dig_diagnostics.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    }
+  ],
+  "source_refs": [
+    "src/refs/bind/dig-diagnostics__ch32_02.md"
+  ],
+  "metadata": {
+    "created": "2026-12-13",
+    "total_questions": 5,
+    "estimated_time_minutes": 5
+  }
+}

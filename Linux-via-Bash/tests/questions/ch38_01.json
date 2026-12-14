@@ -1,0 +1,129 @@
+{
+  "chapter": "ch38",
+  "subchapter": "01",
+  "title": "VPN: туннелирование, маршрутизация и модель доверия",
+  "description": "VPN переносит IP-пакеты через защищённый туннель и меняет путь трафика через виртуальный интерфейс и маршруты. Модель доверия не ограничивается шифрованием: важны ключи, проверка сервера, маршруты и границы VPN.",
+  "learning_objectives": [
+    "TUN работает с IP-пакетами, TAP — с кадрами канального уровня.",
+    "WireGuard использует UDP и handshake для получения ключей сеанса.",
+    "Ключи и идентификация peer отделяют доверенный туннель от простого инкапсулированного трафика."
+  ],
+  "questions": [
+    {
+      "id": "ch38_01_q01",
+      "type": "single_choice",
+      "difficulty": "easy",
+      "question": "Какой уровень подходит TUN?",
+      "options": [
+        "IP-пакеты",
+        "Кадры канального уровня",
+        "Только HTTP",
+        "Только DNS"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "TUN работает с IP-пакетами, TAP — с кадрами канального уровня.",
+      "references": [
+        "vol4/part7/ch38_vpn/01_vpn_fundamentals.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch38_01_q02",
+      "type": "single_choice",
+      "difficulty": "easy",
+      "question": "Какой транспорт использует WireGuard?",
+      "options": [
+        "UDP",
+        "Только TCP",
+        "Только HTTP",
+        "Только ICMP"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "WireGuard передаёт пакеты через UDP.",
+      "references": [
+        "vol4/part7/ch38_vpn/01_vpn_fundamentals.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch38_01_q03",
+      "type": "single_choice",
+      "difficulty": "medium",
+      "question": "Какие элементы определяют путь трафика через VPN?",
+      "options": [
+        "Маршруты, DNS и firewall",
+        "Только название VPN",
+        "Только HTTP-метод",
+        "Только размер MTU"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "VPN-интерфейс не заменяет маршруты, DNS и правила фильтрации.",
+      "references": [
+        "vol4/part7/ch38_vpn/01_vpn_fundamentals.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch38_01_q04",
+      "type": "single_choice",
+      "difficulty": "medium",
+      "question": "Для чего нужен WireGuard handshake?",
+      "options": [
+        "Установление ключей сеанса",
+        "Выбор HTTP-метода",
+        "Подпись DNS-зоны",
+        "Назначение MAC-адреса"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Handshake устанавливает симметричные ключи для защиты сеанса.",
+      "references": [
+        "vol4/part7/ch38_vpn/01_vpn_fundamentals.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch38_01_q05",
+      "type": "single_choice",
+      "difficulty": "hard",
+      "question": "Гарантирует ли шифрование VPN автоматическую проверку всех серверов?",
+      "options": [
+        "Да",
+        "Нет"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Шифрование дополняется ключами, идентификацией peer и проверкой маршрутов.",
+      "references": [
+        "vol4/part7/ch38_vpn/01_vpn_fundamentals.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    }
+  ],
+  "source_refs": [
+    "src/refs/vpn/fundamentals__ch38_01.md"
+  ],
+  "metadata": {
+    "created": "2026-12-13",
+    "total_questions": 5,
+    "estimated_time_minutes": 5
+  }
+}

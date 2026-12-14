@@ -1,0 +1,131 @@
+{
+  "chapter": "ch32",
+  "subchapter": "01",
+  "title": "Разрешение имён в Linux: NSS, `resolv.conf` и `getent`",
+  "description": "Linux не сводит разрешение имени к одному DNS-запросу: NSS выбирает источники, resolver использует настроенные серверы, а `getent` позволяет проверить итоговый системный вызов.",
+  "learning_objectives": [
+    "`/etc/nsswitch.conf` определяет источники данных и порядок их опроса, включая `files` и `dns` для базы hosts.",
+    "`/etc/resolv.conf` задаёт DNS-серверы, search-домены и параметры resolver.",
+    "Несколько `nameserver` опрашиваются в порядке перечисления; по умолчанию используется сервер на локальной машине."
+  ],
+  "questions": [
+    {
+      "id": "ch32_01_q01",
+      "type": "single_choice",
+      "difficulty": "easy",
+      "question": "Какая строка NSS определяет порядок источников для имён узлов?",
+      "options": [
+        "`hosts: ...`",
+        "`nameserver ...`",
+        "`search ...`",
+        "`options ...`"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "База `hosts` в `nsswitch.conf` задаёт источники и порядок их опроса.",
+      "references": [
+        "vol4/part7/ch32_dns_operations/01_resolution_linux.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch32_01_q02",
+      "type": "single_choice",
+      "difficulty": "easy",
+      "question": "Какая директива `resolv.conf` задаёт DNS-сервер?",
+      "options": [
+        "`nameserver`",
+        "`search`",
+        "`options`",
+        "`hosts`"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "`nameserver` указывает адрес DNS-сервера.",
+      "references": [
+        "vol4/part7/ch32_dns_operations/01_resolution_linux.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch32_01_q03",
+      "type": "single_choice",
+      "difficulty": "medium",
+      "question": "Для чего нужна директива `search`?",
+      "options": [
+        "Список доменов для неполных имён",
+        "Пароль DNSSEC",
+        "Фильтр TCP",
+        "Список TLS-сертификатов"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Search-домены дополняют имена в соответствии с правилами resolver.",
+      "references": [
+        "vol4/part7/ch32_dns_operations/01_resolution_linux.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch32_01_q04",
+      "type": "single_choice",
+      "difficulty": "medium",
+      "question": "Почему `getent` и `dig` могут дать разные ответы?",
+      "options": [
+        "`getent` учитывает NSS и файлы, а `dig` обращается к DNS напрямую",
+        "`dig` всегда использует `/etc/hosts`",
+        "`getent` не использует библиотеку",
+        "Разницы быть не может"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Системное разрешение и прямой DNS-запрос не обязаны иметь одинаковый путь.",
+      "references": [
+        "vol4/part7/ch32_dns_operations/01_resolution_linux.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch32_01_q05",
+      "type": "single_choice",
+      "difficulty": "hard",
+      "question": "Какой источник используется для `/etc/hosts`?",
+      "options": [
+        "`files`",
+        "`dns`",
+        "`ldap` в любом случае",
+        "`systemd` в любом случае"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "NSS-источник `files` позволяет получать данные из локального файла hosts.",
+      "references": [
+        "vol4/part7/ch32_dns_operations/01_resolution_linux.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    }
+  ],
+  "source_refs": [
+    "src/refs/man7/linux-name-resolution__ch32_01.md"
+  ],
+  "metadata": {
+    "created": "2026-12-13",
+    "total_questions": 5,
+    "estimated_time_minutes": 5
+  }
+}

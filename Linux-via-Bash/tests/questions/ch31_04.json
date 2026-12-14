@@ -1,0 +1,129 @@
+{
+  "chapter": "ch31",
+  "subchapter": "04",
+  "title": "DNS-транспорт: UDP, TCP и EDNS",
+  "description": "Традиционный DNS использует UDP, но протокол предусматривает и TCP. EDNS расширяет возможности DNS, включая размеры UDP-ответов и дополнительные флаги.",
+  "learning_objectives": [
+    "Без EDNS максимальный размер DNS-сообщения через UDP ограничен 512 октетами.",
+    "EDNS позволяет увеличить полезную нагрузку UDP и передавать дополнительные флаги и коды ответов.",
+    "EDNS — hop-by-hop расширение: оно согласуется между каждой парой участников обмена."
+  ],
+  "questions": [
+    {
+      "id": "ch31_04_q01",
+      "type": "single_choice",
+      "difficulty": "easy",
+      "question": "Какой размер DNS-сообщения через UDP ограничен исходным RFC 1035?",
+      "options": [
+        "512 октетов",
+        "64 октета",
+        "1500 октетов",
+        "65535 октетов"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Без EDNS действует ограничение 512 октетов.",
+      "references": [
+        "vol4/part7/ch31_dns_fundamentals/04_dns_transport.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch31_04_q02",
+      "type": "single_choice",
+      "difficulty": "easy",
+      "question": "Что позволяет EDNS увеличить?",
+      "options": [
+        "Размер UDP-ответа",
+        "Длину TLS-ключа",
+        "Число TCP-соединений",
+        "Размер MAC-адреса"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "EDNS расширяет допустимый размер UDP-сообщений.",
+      "references": [
+        "vol4/part7/ch31_dns_fundamentals/04_dns_transport.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch31_04_q03",
+      "type": "single_choice",
+      "difficulty": "medium",
+      "question": "Шифрует ли EDNS DNS-запросы?",
+      "options": [
+        "Да",
+        "Нет"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "EDNS добавляет расширения протокола, но не является механизмом шифрования.",
+      "references": [
+        "vol4/part7/ch31_dns_fundamentals/04_dns_transport.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch31_04_q04",
+      "type": "single_choice",
+      "difficulty": "medium",
+      "question": "Как EDNS согласуется между участниками?",
+      "options": [
+        "Как hop-by-hop расширение",
+        "Как глобальное правило всех сетей",
+        "Только через HTTP",
+        "Только через сертификат"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "EDNS согласуется между каждой парой участников обмена.",
+      "references": [
+        "vol4/part7/ch31_dns_fundamentals/04_dns_transport.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch31_04_q05",
+      "type": "single_choice",
+      "difficulty": "hard",
+      "question": "Почему EDNS полезен для DNSSEC?",
+      "options": [
+        "Позволяет передавать больше данных и дополнительные флаги",
+        "Подписывает зону",
+        "Проверяет сертификат сервера",
+        "Заменяет DNSKEY"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Подписи и ключи увеличивают ответы, а EDNS помогает передавать их через UDP.",
+      "references": [
+        "vol4/part7/ch31_dns_fundamentals/04_dns_transport.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    }
+  ],
+  "source_refs": [
+    "src/refs/rfc/rfc6891__ch31_04.md"
+  ],
+  "metadata": {
+    "created": "2026-12-13",
+    "total_questions": 5,
+    "estimated_time_minutes": 5
+  }
+}

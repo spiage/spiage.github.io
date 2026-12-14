@@ -1,0 +1,131 @@
+{
+  "chapter": "ch34",
+  "subchapter": "05",
+  "title": "mTLS, OCSP и диагностика TLS",
+  "description": "mTLS аутентифицирует обе стороны, а OCSP позволяет получать своевременный статус отзыва сертификатов. Для диагностики нужно отделять handshake, проверку сертификата и последующий HTTP-ответ.",
+  "learning_objectives": [
+    "mTLS требует аутентификации и проверки сертификатов обеих сторон.",
+    "OCSP позволяет получать своевременный статус отзыва сертификата.",
+    "Проверка цепочки, срока действия и назначения сертификата выполняется независимо от HTTP-статуса."
+  ],
+  "questions": [
+    {
+      "id": "ch34_05_q01",
+      "type": "single_choice",
+      "difficulty": "easy",
+      "question": "Что характерно для mTLS?",
+      "options": [
+        "Аутентификация обеих сторон",
+        "Отсутствие сертификатов",
+        "Только DNSSEC",
+        "Только HTTP без TLS"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "mTLS предполагает аутентификацию клиента и сервера.",
+      "references": [
+        "vol4/part7/ch34_tls/05_tls_diagnostics_mtls.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch34_05_q02",
+      "type": "single_choice",
+      "difficulty": "easy",
+      "question": "Для чего нужен OCSP?",
+      "options": [
+        "Проверка статуса отзыва сертификата",
+        "Ускорение UDP",
+        "Выбор MAC-адреса",
+        "Шифрование DNS-зоны"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "OCSP предоставляет своевременный статус отзыва сертификата.",
+      "references": [
+        "vol4/part7/ch34_tls/05_tls_diagnostics_mtls.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch34_05_q03",
+      "type": "single_choice",
+      "difficulty": "medium",
+      "question": "Доказывает ли HTTP 200 успешную проверку сертификата?",
+      "options": [
+        "Да, всегда",
+        "Нет, это отдельные этапы",
+        "Только для mTLS",
+        "Только для localhost"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "HTTP-ответ анализируется после успешного TLS-обмена и не заменяет проверку сертификата.",
+      "references": [
+        "vol4/part7/ch34_tls/05_tls_diagnostics_mtls.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch34_05_q04",
+      "type": "single_choice",
+      "difficulty": "medium",
+      "question": "Что делает `curl --insecure`?",
+      "options": [
+        "Отключает проверку сертификата",
+        "Включает mTLS",
+        "Проверяет DNSSEC",
+        "Включает HTTP/3"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Отключение проверки полезно только в ограниченном контролируемом эксперименте, но не отменяет риск такого режима.",
+      "references": [
+        "vol4/part7/ch34_tls/05_tls_diagnostics_mtls.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch34_05_q05",
+      "type": "single_choice",
+      "difficulty": "hard",
+      "question": "Где правильно искать ошибку «certificate verify failed»?",
+      "options": [
+        "В проверке сертификата",
+        "В TTL пакета",
+        "В номере UDP-порта",
+        "В размере HTTP-ответа"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Ошибка относится к этапу проверки сертификата, а не к маршруту или HTTP-статусу.",
+      "references": [
+        "vol4/part7/ch34_tls/05_tls_diagnostics_mtls.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    }
+  ],
+  "source_refs": [
+    "src/refs/rfc/tls-diagnostics__ch34_05.md"
+  ],
+  "metadata": {
+    "created": "2026-12-13",
+    "total_questions": 5,
+    "estimated_time_minutes": 5
+  }
+}

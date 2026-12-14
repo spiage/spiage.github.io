@@ -1,0 +1,127 @@
+{
+  "chapter": "ch28",
+  "subchapter": "04",
+  "title": "NAT: преобразование адресов и портов",
+  "description": "NAT изменяет адреса в пакетах при прохождении граничного маршрутизатора. NAPT дополнительно преобразует транспортные идентификаторы, позволяя многим внутренним узлам разделять внешний адрес.",
+  "learning_objectives": [
+    "Basic NAT отображает IP-адреса одной адресной области в адреса другой.",
+    "NAPT отображает кортежи из внутреннего адреса и TCP/UDP-порта во внешний адрес и назначенный порт.",
+    "Запросы и ответы одной сессии должны проходить через соответствующий NAT-механизм."
+  ],
+  "questions": [
+    {
+      "id": "ch28_04_q01",
+      "type": "single_choice",
+      "difficulty": "easy",
+      "question": "Что дополнительно преобразует NAPT по сравнению с Basic NAT?",
+      "options": [
+        "Только DNS-имя",
+        "TCP/UDP-порты наряду с адресами",
+        "Только MAC-адрес",
+        "TLS-сертификат"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "NAPT отображает пары адрес—транспортный идентификатор.",
+      "references": [
+        "vol4/part7/ch28_interfaces_routing/04_nat_concepts.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch28_04_q02",
+      "type": "single_choice",
+      "difficulty": "easy",
+      "question": "Позволяет ли NAPT нескольким внутренним узлам использовать один внешний адрес?",
+      "options": [
+        "Да",
+        "Нет"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Разные внутренние кортежи адреса и порта отображаются в разные внешние отображения.",
+      "references": [
+        "vol4/part7/ch28_interfaces_routing/04_nat_concepts.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch28_04_q03",
+      "type": "single_choice",
+      "difficulty": "medium",
+      "question": "Почему обратный трафик должен пройти через NAT-маршрутизатор?",
+      "options": [
+        "Чтобы изменить HTTP-метод",
+        "Чтобы выполнить обратное преобразование по состоянию сессии",
+        "Чтобы увеличить TTL",
+        "Чтобы заменить DNS-сервер"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "NAT сохраняет отображение сессии и использует его для обратного преобразования.",
+      "references": [
+        "vol4/part7/ch28_interfaces_routing/04_nat_concepts.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch28_04_q04",
+      "type": "single_choice",
+      "difficulty": "medium",
+      "question": "Меняет ли NAT сквозное значение IP-адреса конечного узла?",
+      "options": [
+        "Да",
+        "Нет"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "RFC отмечает потерю сквозного значения адресов и появление состояния на промежуточном устройстве.",
+      "references": [
+        "vol4/part7/ch28_interfaces_routing/04_nat_concepts.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch28_04_q05",
+      "type": "single_choice",
+      "difficulty": "hard",
+      "question": "Внешний сервер видит адрес NAT-маршрутизатора вместо внутреннего узла. Является ли это доказательством подмены DNS?",
+      "options": [
+        "Да, всегда",
+        "Нет, это ожидаемый эффект трансляции адресов",
+        "Только для UDP",
+        "Только при ошибке DNSSEC"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "NAT специально скрывает внутренний адрес за внешним отображением.",
+      "references": [
+        "vol4/part7/ch28_interfaces_routing/04_nat_concepts.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    }
+  ],
+  "source_refs": [
+    "src/refs/rfc/rfc3022__ch28_04.md"
+  ],
+  "metadata": {
+    "created": "2026-12-13",
+    "total_questions": 5,
+    "estimated_time_minutes": 5
+  }
+}

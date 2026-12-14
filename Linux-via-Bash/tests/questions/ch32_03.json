@@ -1,0 +1,129 @@
+{
+  "chapter": "ch32",
+  "subchapter": "03",
+  "title": "DNSSEC: подписи и цепочка доверия",
+  "description": "DNSSEC добавляет подписи DNS-данным и позволяет проверять их происхождение и целостность. Цепочка доверия связывает trust anchor, DS, DNSKEY и подписи RRset.",
+  "learning_objectives": [
+    "RRSIG содержит цифровую подпись набора DNS-записей.",
+    "DNSKEY публикует открытый ключ, DS содержит хеш соответствующего DNSKEY делегированной зоны.",
+    "Чередование DS и DNSKEY образует цепочку аутентификации от trust anchor до подписанных данных."
+  ],
+  "questions": [
+    {
+      "id": "ch32_03_q01",
+      "type": "single_choice",
+      "difficulty": "easy",
+      "question": "Что содержит RRSIG?",
+      "options": [
+        "Подпись набора DNS-записей",
+        "Адрес IPv6",
+        "Пароль DNS-сервера",
+        "HTTP-сертификат"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "RRSIG хранит подпись RRset.",
+      "references": [
+        "vol4/part7/ch32_dns_operations/03_dnssec.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch32_03_q02",
+      "type": "single_choice",
+      "difficulty": "easy",
+      "question": "Что содержит DS-запись?",
+      "options": [
+        "Хеш DNSKEY делегированной зоны",
+        "Адрес почтового сервера",
+        "Закрытый ключ",
+        "TLS-сессию"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "DS связывает делегирование с хешем соответствующего DNSKEY.",
+      "references": [
+        "vol4/part7/ch32_dns_operations/03_dnssec.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch32_03_q03",
+      "type": "single_choice",
+      "difficulty": "medium",
+      "question": "С чего начинается проверка цепочки доверия?",
+      "options": [
+        "С trust anchor",
+        "Со случайного DNS-сервера",
+        "С HTTP 200",
+        "С MAC-адреса"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Доверенный ключ или хеш служит исходной точкой построения цепочки.",
+      "references": [
+        "vol4/part7/ch32_dns_operations/03_dnssec.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch32_03_q04",
+      "type": "single_choice",
+      "difficulty": "medium",
+      "question": "Обеспечивает ли DNSSEC конфиденциальность запросов?",
+      "options": [
+        "Да",
+        "Нет"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "DNSSEC защищает целостность и происхождение данных, а не конфиденциальность трафика.",
+      "references": [
+        "vol4/part7/ch32_dns_operations/03_dnssec.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch32_03_q05",
+      "type": "single_choice",
+      "difficulty": "hard",
+      "question": "Достаточно ли для доверия просто получить DNSKEY?",
+      "options": [
+        "Да, любой ключ доверен",
+        "Нет, требуется проверяемая цепочка доверия",
+        "Только для UDP",
+        "Только без DS"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Ключ должен быть аутентифицирован через trust anchor и цепочку.",
+      "references": [
+        "vol4/part7/ch32_dns_operations/03_dnssec.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    }
+  ],
+  "source_refs": [
+    "src/refs/rfc/rfc4033__ch32_03.md"
+  ],
+  "metadata": {
+    "created": "2026-12-13",
+    "total_questions": 5,
+    "estimated_time_minutes": 5
+  }
+}

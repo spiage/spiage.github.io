@@ -1,0 +1,131 @@
+{
+  "chapter": "ch38",
+  "subchapter": "05",
+  "title": "Диагностика VPN: DNS, IPv6, MTU/MSS и kill switch",
+  "description": "Для VPN проверяется не только установление туннеля: отдельно анализируются маршруты, DNS, IPv6, MTU и поведение трафика при разрыве. Kill switch должен действительно блокировать нежелательный выход в обход VPN.",
+  "learning_objectives": [
+    "Маршрут по умолчанию через VPN не должен перехватывать пакеты к самому VPN-серверу.",
+    "DNS-запросы проверяются отдельно от внешнего IP-адреса.",
+    "Проблемы фрагментации и MTU проявляются иначе, чем отказ handshake."
+  ],
+  "questions": [
+    {
+      "id": "ch38_05_q01",
+      "type": "single_choice",
+      "difficulty": "easy",
+      "question": "Почему внешний IP не закрывает вопрос DNS-утечек?",
+      "options": [
+        "DNS-запросы могут идти мимо VPN",
+        "DNS всегда защищён VPN",
+        "DNS не использует сеть",
+        "IP-адрес не связан с VPN"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Маршрут IP-запросов и путь DNS-запросов проверяются отдельно.",
+      "references": [
+        "vol4/part7/ch38_vpn/05_vpn_diagnostics.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch38_05_q02",
+      "type": "single_choice",
+      "difficulty": "easy",
+      "question": "Что важно проверить при туннеле с масштабируемым MTU?",
+      "options": [
+        "Фрагментацию и поведение пакетов",
+        "Только имя VPN-интерфейса",
+        "Только HTTP-статус",
+        "Только DNS-зону"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "MTU и MSS влияют на прохождение пакетов через туннель.",
+      "references": [
+        "vol4/part7/ch38_vpn/05_vpn_diagnostics.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch38_05_q03",
+      "type": "single_choice",
+      "difficulty": "medium",
+      "question": "Что должен делать kill switch после разрыва VPN?",
+      "options": [
+        "Блокировать нежелательный выход в обход VPN",
+        "Всегда разрешать весь трафик",
+        "Отключать DNSSEC",
+        "Удалять сертификаты"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Kill switch должен ограничивать нежелательный выход трафика после разрыва.",
+      "references": [
+        "vol4/part7/ch38_vpn/05_vpn_diagnostics.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch38_05_q04",
+      "type": "single_choice",
+      "difficulty": "medium",
+      "question": "Почему нужна проверка внешнего IP и DNS вместе?",
+      "options": [
+        "Они описывают разные аспекты приватности",
+        "DNS всегда шифруется VPN",
+        "Внешний IP никогда не меняется",
+        "DNS не зависит от маршрута"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Внешний IP не показывает путь DNS-запросов.",
+      "references": [
+        "vol4/part7/ch38_vpn/05_vpn_diagnostics.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch38_05_q05",
+      "type": "single_choice",
+      "difficulty": "hard",
+      "question": "Почему часть трафика может пройти мимо VPN?",
+      "options": [
+        "Маршруты, DNS и firewall могут оставить часть путей без изменений",
+        "VPN всегда пропускает весь трафик",
+        "Linux не поддерживает маршруты",
+        "HTTP всегда игнорирует VPN"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Без правильной маршрутизации и kill switch часть трафика может проходить мимо VPN.",
+      "references": [
+        "vol4/part7/ch38_vpn/05_vpn_diagnostics.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    }
+  ],
+  "source_refs": [
+    "src/refs/vpn/diagnostics__ch38_05.md"
+  ],
+  "metadata": {
+    "created": "2026-12-13",
+    "total_questions": 5,
+    "estimated_time_minutes": 5
+  }
+}

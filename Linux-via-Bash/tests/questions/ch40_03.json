@@ -1,0 +1,131 @@
+{
+  "chapter": "ch40",
+  "subchapter": "03",
+  "title": "Таймауты, ошибки и очистка",
+  "description": "Сетевое ожидание не должно длиться бесконечно. Для ограничения чтения служит `read -t`, для внешнего ограничения команды — `timeout`, а для очистки — закрытие дескриптора и `trap`.",
+  "learning_objectives": [
+    "`read -t SECONDS` ограничивает ожидание ввода.",
+    "`timeout` запускает команду с ограничением времени выполнения.",
+    "При таймауте `read` возвращает статус больший 128."
+  ],
+  "questions": [
+    {
+      "id": "ch40_03_q01",
+      "type": "single_choice",
+      "difficulty": "easy",
+      "question": "Что ограничивает `read -t 3`?",
+      "options": [
+        "Ожидание ввода",
+        "Всю работу сетевого соединения",
+        "Подпись сертификата",
+        "Время работы DNS-сервера"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "`read -t` ограничивает время ожидания ввода.",
+      "references": [
+        "vol4/part7/ch40_bash_network_io/03_timeouts_cleanup.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch40_03_q02",
+      "type": "single_choice",
+      "difficulty": "easy",
+      "question": "Какой статус имеет `read` после таймаута?",
+      "options": [
+        "Больше 128",
+        "0",
+        "Всегда 1",
+        "HTTP 408"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Для таймаута предусмотрен статус больший 128.",
+      "references": [
+        "vol4/part7/ch40_bash_network_io/03_timeouts_cleanup.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch40_03_q03",
+      "type": "single_choice",
+      "difficulty": "medium",
+      "question": "Когда нужен `timeout`?",
+      "options": [
+        "Ограничить время выполнения команды",
+        "Ограничить время ожидания `read`",
+        "Изменить порт",
+        "Очистить DNS-кэш"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "`timeout` ограничивает время выполнения внешней команды.",
+      "references": [
+        "vol4/part7/ch40_bash_network_io/03_timeouts_cleanup.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch40_03_q04",
+      "type": "single_choice",
+      "difficulty": "medium",
+      "question": "Что делает `exec 3>&-`?",
+      "options": [
+        "Закрывает дескриптор",
+        "Открывает новый сокет",
+        "Запускает `read -t`",
+        "Изменяет IP-адрес"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Оператор закрывает дескриптор после завершения обмена.",
+      "references": [
+        "vol4/part7/ch40_bash_network_io/03_timeouts_cleanup.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch40_03_q05",
+      "type": "single_choice",
+      "difficulty": "hard",
+      "question": "Зачем нужен `trap` при сетевом сценарии?",
+      "options": [
+        "Очистить ресурсы при завершении",
+        "Подключить DNS",
+        "Подписать сертификат",
+        "Изменить порт"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Очистка ресурсов не должна зависеть только от успешного завершения сценария.",
+      "references": [
+        "vol4/part7/ch40_bash_network_io/03_timeouts_cleanup.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    }
+  ],
+  "source_refs": [
+    "src/refs/bash/network-timeouts__ch40_03.md"
+  ],
+  "metadata": {
+    "created": "2026-12-13",
+    "total_questions": 5,
+    "estimated_time_minutes": 5
+  }
+}

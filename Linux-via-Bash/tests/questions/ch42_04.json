@@ -1,0 +1,131 @@
+{
+  "chapter": "ch42",
+  "subchapter": "04",
+  "title": "Лаборатория: network namespaces, NAT и nftables",
+  "description": "Изолированная лаборатория позволяет исследовать `veth`, маршрутизацию, NAT и правила firewall без изменения публичной конфигурации машины. Такие эксперименты требуют явного отличия от рабочей сети.",
+  "learning_objectives": [
+    "network namespaces изолирует устройства, маршруты, правила и сокеты эксперимента.",
+    "`veth` позволяет соединить два изолированных окружения.",
+    "NAT требует сопоставления маршрутов, `forward` и обратного пути."
+  ],
+  "questions": [
+    {
+      "id": "ch42_04_q01",
+      "type": "single_choice",
+      "difficulty": "easy",
+      "question": "Что изолирует network namespace?",
+      "options": [
+        "Сетевые устройства, маршруты, правила и сокеты",
+        "Только файлы каталога",
+        "Только DNS-запросы",
+        "Только имя процесса"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Namespace изолирует сетевые ресурсы.",
+      "references": [
+        "vol4/part7/ch42_scenarios/04_netns_firewall_lab.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch42_04_q02",
+      "type": "single_choice",
+      "difficulty": "easy",
+      "question": "Как соединить две network namespaces?",
+      "options": [
+        "Через пару `veth`",
+        "Через отдельный HTTP-запрос",
+        "Через замену DNS",
+        "Через изменение MAC-адреса"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Пара `veth` образует связь между изолированными окружениями.",
+      "references": [
+        "vol4/part7/ch42_scenarios/04_netns_firewall_lab.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch42_04_q03",
+      "type": "single_choice",
+      "difficulty": "medium",
+      "question": "Почему NAT нужно исследовать в лаборатории?",
+      "options": [
+        "Изменение NAT и маршрутов может затронуть другие системы",
+        "NAT всегда безопасен",
+        "NAT не меняет маршруты",
+        "NAT не влияет на firewall"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Ошибка в NAT и маршрутах может нарушить доступ к сети.",
+      "references": [
+        "vol4/part7/ch42_scenarios/04_netns_firewall_lab.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch42_04_q04",
+      "type": "single_choice",
+      "difficulty": "medium",
+      "question": "Что нужно очистить после лаборатории?",
+      "options": [
+        "Устройства, namespace, правила и маршруты",
+        "Только DNS-записи",
+        "Только файл конфигурации",
+        "Только HTTP-ответы"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Оставшиеся устройства и правила могут мешать последующим экспериментам.",
+      "references": [
+        "vol4/part7/ch42_scenarios/04_netns_firewall_lab.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch42_04_q05",
+      "type": "single_choice",
+      "difficulty": "hard",
+      "question": "Почему важно различать лабораторную и рабочую сеть?",
+      "options": [
+        "Изменения могут затронуть внешний доступ и другие приложения",
+        "Лаборатория всегда безопасна",
+        "Namespace всегда полностью отрезан от сети",
+        "Linux не поддерживает такие эксперименты"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Изменения могут затронуть сетевую конфигурацию машины.",
+      "references": [
+        "vol4/part7/ch42_scenarios/04_netns_firewall_lab.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    }
+  ],
+  "source_refs": [
+    "src/refs/diagnostics/netns-lab__ch42_04.md"
+  ],
+  "metadata": {
+    "created": "2026-12-13",
+    "total_questions": 5,
+    "estimated_time_minutes": 5
+  }
+}

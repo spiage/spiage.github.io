@@ -1,0 +1,129 @@
+{
+  "chapter": "ch41",
+  "subchapter": "01",
+  "title": "Коды возврата `curl`, SSH и OpenSSL",
+  "description": "Сетевой скрипт различает ошибку транспорта, результат утилиты и ответ приложения. `curl`, SSH и OpenSSL имеют собственные коды и не заменяют HTTP-статус или содержимое ошибки.",
+  "learning_objectives": [
+    "curl возвращает собственный код ошибки, а не любой HTTP-статус как номер.",
+    "HTTP-статус, код возврата curl и содержимое ответа являются разными уровнями результата.",
+    "Для `curl --fail-with-body` ошибка HTTP 400+ обычно превращается в ошибку 22."
+  ],
+  "questions": [
+    {
+      "id": "ch41_01_q01",
+      "type": "single_choice",
+      "difficulty": "easy",
+      "question": "Что означает ошибка curl 22 при `--fail-with-body`?",
+      "options": [
+        "Ошибка HTTP 400+",
+        "Ошибка HTTP 22",
+        "Ошибка DNS 22",
+        "Ошибка TCP 22"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "curl возвращает ошибку 22 для серверной HTTP-ошибки в этом режиме.",
+      "references": [
+        "vol4/part7/ch41_network_scripts/01_exit_status.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch41_01_q02",
+      "type": "single_choice",
+      "difficulty": "easy",
+      "question": "Может ли curl вернуть ошибку без HTTP-ответа?",
+      "options": [
+        "Да",
+        "Нет"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Например, ошибка подключения возникает до получения HTTP-ответа.",
+      "references": [
+        "vol4/part7/ch41_network_scripts/01_exit_status.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch41_01_q03",
+      "type": "single_choice",
+      "difficulty": "medium",
+      "question": "Может ли curl завершиться успешно при HTTP 404 без `--fail`?",
+      "options": [
+        "Да, если сервер ответил",
+        "Нет, всегда ошибка",
+        "Только для HTTP/3",
+        "Только для root"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "По умолчанию curl не считает HTTP-статус ошибкой команды.",
+      "references": [
+        "vol4/part7/ch41_network_scripts/01_exit_status.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch41_01_q04",
+      "type": "single_choice",
+      "difficulty": "medium",
+      "question": "Почему важна ошибка `verify` из OpenSSL?",
+      "options": [
+        "Она показывает проблему проверки сертификата",
+        "Она означает HTTP 500",
+        "Она меняет DNS-зону",
+        "Она включает TCP"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Проверка сертификата — отдельный этап с собственной диагностикой.",
+      "references": [
+        "vol4/part7/ch41_network_scripts/01_exit_status.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch41_01_q05",
+      "type": "single_choice",
+      "difficulty": "hard",
+      "question": "Почему нельзя заменить HTTP-статус кодом возврата curl?",
+      "options": [
+        "Это разные уровни результата",
+        "curl всегда возвращает HTTP-статус",
+        "HTTP-статус всегда равен errno",
+        "Они всегда одинаковы"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Код возврата curl и HTTP-статус относятся к разным механизмам.",
+      "references": [
+        "vol4/part7/ch41_network_scripts/01_exit_status.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    }
+  ],
+  "source_refs": [
+    "src/refs/bash/exit-status__ch41_01.md"
+  ],
+  "metadata": {
+    "created": "2026-12-13",
+    "total_questions": 5,
+    "estimated_time_minutes": 5
+  }
+}

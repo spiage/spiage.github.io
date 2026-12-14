@@ -1,0 +1,131 @@
+{
+  "chapter": "ch42",
+  "subchapter": "01",
+  "title": "Полная послойная диагностика",
+  "description": "Диагностика начинается с локального интерфейса и идёт до ответа приложения. Каждый уровень даёт отдельное доказательство и отдельное место следующей проверки.",
+  "learning_objectives": [
+    "Сначала проверяется интерфейс и локальное соединение.",
+    "Затем проверяются адрес, маршрут, DNS и путь к серверу.",
+    "Далее проверяются TCP, TLS, сертификат и HTTP-ответ."
+  ],
+  "questions": [
+    {
+      "id": "ch42_01_q01",
+      "type": "single_choice",
+      "difficulty": "easy",
+      "question": "С чего начинается диагностика сети?",
+      "options": [
+        "С локального интерфейса",
+        "С HTTP-статуса",
+        "С закрытия DNS",
+        "С изменения сертификата"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Сначала проверяется локальный интерфейс и локальное соединение.",
+      "references": [
+        "vol4/part7/ch42_scenarios/01_layered_diagnosis.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch42_01_q02",
+      "type": "single_choice",
+      "difficulty": "easy",
+      "question": "Что делает `ip route get ADDRESS`?",
+      "options": [
+        "Спрашивает у ядра путь к адресу",
+        "Запускает DNS-сервер",
+        "Подписывает сертификат",
+        "Запускает HTTP-сервер"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Команда показывает маршрут к указанному адресу.",
+      "references": [
+        "vol4/part7/ch42_scenarios/01_layered_diagnosis.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch42_01_q03",
+      "type": "single_choice",
+      "difficulty": "medium",
+      "question": "Что проверяется после DNS?",
+      "options": [
+        "TCP и далее TLS и HTTP",
+        "Только MAC-адрес",
+        "Только размер MTU",
+        "Только PID"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "После разрешения имени проверяется TCP, затем TLS и HTTP.",
+      "references": [
+        "vol4/part7/ch42_scenarios/01_layered_diagnosis.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch42_01_q04",
+      "type": "single_choice",
+      "difficulty": "medium",
+      "question": "Почему нельзя менять DNS, firewall и приложение одновременно?",
+      "options": [
+        "Так теряется место первой доказанной ошибки",
+        "Это запрещено Linux",
+        "Так всегда ускоряется диагностика",
+        "Это меняет только DNS"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Нужно остановиться на первом доказанном отказе.",
+      "references": [
+        "vol4/part7/ch42_scenarios/01_layered_diagnosis.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch42_01_q05",
+      "type": "single_choice",
+      "difficulty": "hard",
+      "question": "Какой путь наиболее логичен для HTTPS?",
+      "options": [
+        "Интерфейс → маршрут → DNS → TCP → TLS → HTTP",
+        "DNS → HTTP → TCP → маршрут → интерфейс",
+        "HTTP → DNS → MAC → TCP → TLS",
+        "TCP → DNS → MAC → HTTP"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Этот путь последовательно сокращает область ошибки.",
+      "references": [
+        "vol4/part7/ch42_scenarios/01_layered_diagnosis.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    }
+  ],
+  "source_refs": [
+    "src/refs/diagnostics/layered-model__ch42_01.md"
+  ],
+  "metadata": {
+    "created": "2026-12-13",
+    "total_questions": 5,
+    "estimated_time_minutes": 5
+  }
+}

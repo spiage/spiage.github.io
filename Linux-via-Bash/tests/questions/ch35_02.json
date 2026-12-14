@@ -1,0 +1,129 @@
+{
+  "chapter": "ch35",
+  "subchapter": "02",
+  "title": "`openssl verify` и `openssl x509`",
+  "description": "`openssl verify` проверяет цепочку сертификатов, а `openssl x509` выводит и преобразует данные сертификата. Это два разных этапа: просмотр данных ещё не означает доверие.",
+  "learning_objectives": [
+    "`openssl verify` проверяет цепочку сертификатов.",
+    "`-CAfile` задаёт файл доверенных CA, `-untrusted` добавляет не доверенные напрямую сертификаты для построения цепочки.",
+    "`x509 -text` выводит содержимое сертификата, `-noout` подавляет вывод самого сертификата."
+  ],
+  "questions": [
+    {
+      "id": "ch35_02_q01",
+      "type": "single_choice",
+      "difficulty": "easy",
+      "question": "Какая команда проверяет цепочку сертификатов?",
+      "options": [
+        "`openssl verify`",
+        "`openssl x509 -text`",
+        "`openssl req -text`",
+        "`openssl version`"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Команда `verify` предназначена для проверки цепочки.",
+      "references": [
+        "vol4/part7/ch35_openssl/02_verify_x509.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch35_02_q02",
+      "type": "single_choice",
+      "difficulty": "easy",
+      "question": "Для чего нужен `openssl x509 -noout -text`?",
+      "options": [
+        "Вывести содержимое сертификата",
+        "Подписать CSR",
+        "Запустить TLS-сервер",
+        "Проверить доступность порта"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Опция `-text` выводит содержимое, а `-noout` подавляет вывод самого сертификата.",
+      "references": [
+        "vol4/part7/ch35_openssl/02_verify_x509.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch35_02_q03",
+      "type": "single_choice",
+      "difficulty": "medium",
+      "question": "Что задаёт `openssl verify -CAfile ca.pem`?",
+      "options": [
+        "Файл доверенных CA",
+        "Файл приватного ключа",
+        "Файл TLS-сессии",
+        "Файл HTTP-ответа"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "CAfile определяет доверенные CA для проверки цепочки.",
+      "references": [
+        "vol4/part7/ch35_openssl/02_verify_x509.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch35_02_q04",
+      "type": "single_choice",
+      "difficulty": "medium",
+      "question": "Можно ли заменить проверку цепочки просмотром `x509 -text`?",
+      "options": [
+        "Да",
+        "Нет"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Просмотр полей сертификата не проверяет цепочку доверия.",
+      "references": [
+        "vol4/part7/ch35_openssl/02_verify_x509.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch35_02_q05",
+      "type": "single_choice",
+      "difficulty": "hard",
+      "question": "Какая операция преобразует сертификат в DER?",
+      "options": [
+        "`x509 -outform DER`",
+        "`verify -outform DER`",
+        "`req -verify`",
+        "`s_client -showcerts`"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "`x509 -outform DER` задаёт формат выходного сертификата.",
+      "references": [
+        "vol4/part7/ch35_openssl/02_verify_x509.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    }
+  ],
+  "source_refs": [
+    "src/refs/openssl/verify-x509__ch35_02.md"
+  ],
+  "metadata": {
+    "created": "2026-12-13",
+    "total_questions": 5,
+    "estimated_time_minutes": 5
+  }
+}

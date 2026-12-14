@@ -1,0 +1,131 @@
+{
+  "chapter": "ch39",
+  "subchapter": "01",
+  "title": "Forward proxy, reverse proxy и HTTP CONNECT",
+  "description": "Forward proxy принимает запросы клиента, reverse proxy принимает запросы для сервера. `HTTP CONNECT` позволяет установить TCP-туннель через proxy, например для HTTPS.",
+  "learning_objectives": [
+    "Forward proxy выступает промежуточной стороной между клиентом и сервером.",
+    "Reverse proxy принимает соединения от клиентов от имени сервера.",
+    "`CONNECT` изменяет назначение соединения на туннель в указанный адрес и порт."
+  ],
+  "questions": [
+    {
+      "id": "ch39_01_q01",
+      "type": "single_choice",
+      "difficulty": "easy",
+      "question": "Для чего нужен HTTP CONNECT?",
+      "options": [
+        "TCP-туннель через proxy",
+        "Замена DNS-запроса",
+        "Проверка DNSSEC",
+        "Шифрование файлов"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "`CONNECT` устанавливает TCP-туннель через прокси.",
+      "references": [
+        "vol4/part7/ch39_proxy_access/01_http_proxy_connect.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch39_01_q02",
+      "type": "single_choice",
+      "difficulty": "easy",
+      "question": "Что делает `CONNECT ...:443` после установления туннеля?",
+      "options": [
+        "Позволяет передать TLS-соединение",
+        "Меняет HTTP-метод",
+        "Запрещает HTTPS",
+        "Заменяет сертификат"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Через установленный туннель передаётся TLS-соединение.",
+      "references": [
+        "vol4/part7/ch39_proxy_access/01_http_proxy_connect.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch39_01_q03",
+      "type": "single_choice",
+      "difficulty": "medium",
+      "question": "Какой путь соответствует forward proxy?",
+      "options": [
+        "Клиент → proxy → сервер",
+        "Сервер → proxy → клиент без клиентского запроса",
+        "Только reverse proxy",
+        "Только SSH"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Forward proxy принимает запросы клиента и перенаправляет их.",
+      "references": [
+        "vol4/part7/ch39_proxy_access/01_http_proxy_connect.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch39_01_q04",
+      "type": "single_choice",
+      "difficulty": "medium",
+      "question": "Что делает reverse proxy?",
+      "options": [
+        "Принимает соединения от имени сервера",
+        "Всегда работает только как SOCKS",
+        "Отключает TLS",
+        "Заменяет DNS"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Reverse proxy принимает соединения от клиентов от имени сервера.",
+      "references": [
+        "vol4/part7/ch39_proxy_access/01_http_proxy_connect.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch39_01_q05",
+      "type": "single_choice",
+      "difficulty": "hard",
+      "question": "Нужно ли после `CONNECT` отдельно устанавливать TLS?",
+      "options": [
+        "Да, для HTTPS TLS проходит внутри туннеля",
+        "Нет, CONNECT заменяет TLS",
+        "Только для HTTP/3",
+        "Только для UDP"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Туннель сам по себе не заменяет TLS-согласование.",
+      "references": [
+        "vol4/part7/ch39_proxy_access/01_http_proxy_connect.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    }
+  ],
+  "source_refs": [
+    "src/refs/rfc/http-proxy-connect__ch39_01.md"
+  ],
+  "metadata": {
+    "created": "2026-12-13",
+    "total_questions": 5,
+    "estimated_time_minutes": 5
+  }
+}

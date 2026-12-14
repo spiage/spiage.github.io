@@ -1,0 +1,131 @@
+{
+  "chapter": "ch36",
+  "subchapter": "01",
+  "title": "Путь пакета через Netfilter",
+  "description": "Netfilter обрабатывает пакеты на определённых участках сетевого стека. Правила привязываются к этим участкам и различают входящие, исходные, пересылаемые и локальные пакеты.",
+  "learning_objectives": [
+    "Netfilter включает точки обработки пакетов, в которые подключаются правила фильтрации и NAT.",
+    "Цепочка определяет место в обработке пакета и, если требуется, поведение по умолчанию.",
+    "Пакет локального или удалённого назначения может пройти другую последовательность операций."
+  ],
+  "questions": [
+    {
+      "id": "ch36_01_q01",
+      "type": "single_choice",
+      "difficulty": "easy",
+      "question": "Что описывает категория `forward`?",
+      "options": [
+        "Пересылку пакетов",
+        "Создание DNS-зоны",
+        "Запуск локального процесса",
+        "Обязательное шифрование"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "`forward` относится к пересылке пакетов между интерфейсами.",
+      "references": [
+        "vol4/part7/ch36_firewall_nat/01_netfilter_path.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch36_01_q02",
+      "type": "single_choice",
+      "difficulty": "easy",
+      "question": "Где подключается правило Netfilter?",
+      "options": [
+        "К определённому месту обработки пакета",
+        "Только к DNS-запросу",
+        "Только к HTTP-ответу",
+        "Только к закрытию процесса"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Правила привязаны к местам обработки пакета в стеке.",
+      "references": [
+        "vol4/part7/ch36_firewall_nat/01_netfilter_path.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch36_01_q03",
+      "type": "single_choice",
+      "difficulty": "medium",
+      "question": "Какой путь важен для маршрутизатора?",
+      "options": [
+        "Forward",
+        "Только input",
+        "Только output",
+        "Только DNS"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Маршрутизатор пересылает пакеты, поэтому нужно проверять forward.",
+      "references": [
+        "vol4/part7/ch36_firewall_nat/01_netfilter_path.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch36_01_q04",
+      "type": "single_choice",
+      "difficulty": "medium",
+      "question": "Что показывает HTTP 503 в контексте Netfilter?",
+      "options": [
+        "Ошибку приложения",
+        "Обязательную ошибку DNS",
+        "Отсутствие сетевого интерфейса",
+        "Отсутствие правила forward"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "HTTP 503 относится к приложению и не является кодом ошибки Netfilter.",
+      "references": [
+        "vol4/part7/ch36_firewall_nat/01_netfilter_path.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch36_01_q05",
+      "type": "single_choice",
+      "difficulty": "hard",
+      "question": "Почему нужно проверять обратный путь?",
+      "options": [
+        "Ответ может не пройти ту же цепочку правил",
+        "Обратный трафик всегда разрешён",
+        "Netfilter не обрабатывает ответы",
+        "DNS всегда разрешает ответ"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Правила input, output, forward и состояние соединения влияют на оба направления.",
+      "references": [
+        "vol4/part7/ch36_firewall_nat/01_netfilter_path.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    }
+  ],
+  "source_refs": [
+    "src/refs/nftables/netfilter-hooks__ch36_01.md"
+  ],
+  "metadata": {
+    "created": "2026-12-13",
+    "total_questions": 5,
+    "estimated_time_minutes": 5
+  }
+}

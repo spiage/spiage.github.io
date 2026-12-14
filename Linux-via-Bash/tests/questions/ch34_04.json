@@ -1,0 +1,127 @@
+{
+  "chapter": "ch34",
+  "subchapter": "04",
+  "title": "TLS 1.2 и TLS 1.3",
+  "description": "TLS 1.3 переосмысливает handshake и применяет установленные параметры для защиты трафика. Версию и параметры необходимо проверять в реальном соединении, а не только в конфигурации.",
+  "learning_objectives": [
+    "TLS 1.3 использует `supported_versions` для согласования версии.",
+    "Handshake аутентифицирует стороны и согласует ключевой материал.",
+    "После ServerHello TLS 1.3 шифрует последующие handshake-сообщения."
+  ],
+  "questions": [
+    {
+      "id": "ch34_04_q01",
+      "type": "single_choice",
+      "difficulty": "easy",
+      "question": "Как TLS 1.3 согласует версию?",
+      "options": [
+        "Через `supported_versions`",
+        "Только через номер TCP-порта",
+        "Только через DNS",
+        "Только через HTTP-заголовок"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "В TLS 1.3 используется соответствующее расширение ClientHello.",
+      "references": [
+        "vol4/part7/ch34_tls/04_tls_versions_ciphers.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch34_04_q02",
+      "type": "single_choice",
+      "difficulty": "easy",
+      "question": "Какие сообщения TLS 1.3 шифруются после ServerHello?",
+      "options": [
+        "Последующие handshake-сообщения",
+        "Только DNS-ответы",
+        "Только MAC-адреса",
+        "Никакие"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "TLS 1.3 защищает последующие handshake-сообщения.",
+      "references": [
+        "vol4/part7/ch34_tls/04_tls_versions_ciphers.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch34_04_q03",
+      "type": "single_choice",
+      "difficulty": "medium",
+      "question": "Зависит ли итоговая версия TLS только от конфигурации клиента?",
+      "options": [
+        "Да",
+        "Нет"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Версия согласуется сторонами в реальном handshake.",
+      "references": [
+        "vol4/part7/ch34_tls/04_tls_versions_ciphers.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch34_04_q04",
+      "type": "single_choice",
+      "difficulty": "medium",
+      "question": "Нужно ли проверять фактическую версию TLS при диагностике?",
+      "options": [
+        "Да",
+        "Нет"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Настройка допускает возможность, но не доказывает выбранный сторонами протокол.",
+      "references": [
+        "vol4/part7/ch34_tls/04_tls_versions_ciphers.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch34_04_q05",
+      "type": "single_choice",
+      "difficulty": "hard",
+      "question": "Можно ли переносить все правила TLS 1.2 на TLS 1.3?",
+      "options": [
+        "Да, без изменений",
+        "Нет, handshake и параметры отличаются",
+        "Только для HTTP/3",
+        "Только для SSH"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "TLS 1.3 изменяет модель handshake и ряд параметров.",
+      "references": [
+        "vol4/part7/ch34_tls/04_tls_versions_ciphers.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    }
+  ],
+  "source_refs": [
+    "src/refs/rfc/tls-versions__ch34_04.md"
+  ],
+  "metadata": {
+    "created": "2026-12-13",
+    "total_questions": 5,
+    "estimated_time_minutes": 5
+  }
+}

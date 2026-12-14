@@ -1,0 +1,131 @@
+{
+  "chapter": "ch33",
+  "subchapter": "02",
+  "title": "HTTP/1.1, HTTP/2 и HTTP/3",
+  "description": "HTTP/2 добавляет мультиплексирование поверх TLS и TCP, HTTP/3 переносит независимые потоки через QUIC и UDP. Общая семантика HTTP при этом сохраняется.",
+  "learning_objectives": [
+    "HTTP/1.1 не предоставляет мультиплексирования запросов внутри одного соединения.",
+    "HTTP/2 добавляет бинарный framing, мультиплексирование и эффективное сжатие полей.",
+    "HTTP/3 использует QUIC и UDP вместо TCP."
+  ],
+  "questions": [
+    {
+      "id": "ch33_02_q01",
+      "type": "single_choice",
+      "difficulty": "easy",
+      "question": "Какой транспорт использует HTTP/3?",
+      "options": [
+        "QUIC и UDP",
+        "Только TCP",
+        "Только Unix-сокеты",
+        "ICMP"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "HTTP/3 отображает HTTP-семантику на QUIC поверх UDP.",
+      "references": [
+        "vol4/part7/ch33_http_curl/02_http_versions.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch33_02_q02",
+      "type": "single_choice",
+      "difficulty": "easy",
+      "question": "Что добавляет HTTP/2?",
+      "options": [
+        "Мультиплексирование и бинарный framing",
+        "Новый DNS-формат",
+        "Замену URL MAC-адресами",
+        "Обязательный UDP"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "HTTP/2 мультиплексирует запросы и добавляет бинарный framing.",
+      "references": [
+        "vol4/part7/ch33_http_curl/02_http_versions.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch33_02_q03",
+      "type": "single_choice",
+      "difficulty": "medium",
+      "question": "Меняется ли смысл GET при переходе на HTTP/3?",
+      "options": [
+        "Да, GET становится POST",
+        "Нет, сохраняется общая семантика HTTP",
+        "Только для HTTPS",
+        "Только для IPv6"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "HTTP/3 сохраняет семантику HTTP, меняя транспортную модель.",
+      "references": [
+        "vol4/part7/ch33_http_curl/02_http_versions.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch33_02_q04",
+      "type": "single_choice",
+      "difficulty": "medium",
+      "question": "Почему HTTP/1.1 не мультиплексирует запросы внутри одного соединения?",
+      "options": [
+        "В нём нет соответствующего слоя мультиплексирования",
+        "TCP не поддерживает соединения",
+        "HTTP запрещает параллельные запросы",
+        "IPv4 это запрещает"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Для параллельных запросов HTTP/1.1 часто используются отдельные TCP-соединения.",
+      "references": [
+        "vol4/part7/ch33_http_curl/02_http_versions.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch33_02_q05",
+      "type": "single_choice",
+      "difficulty": "hard",
+      "question": "Что обеспечивает QUIC?",
+      "options": [
+        "Независимые потоки, управление потоком и защиту данных",
+        "Только сжатие HTML",
+        "Только DNSSEC",
+        "Только статические IP-адреса"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "QUIC объединяет потоки, управление и защиту транспорта.",
+      "references": [
+        "vol4/part7/ch33_http_curl/02_http_versions.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    }
+  ],
+  "source_refs": [
+    "src/refs/rfc/http-versions__ch33_02.md"
+  ],
+  "metadata": {
+    "created": "2026-12-13",
+    "total_questions": 5,
+    "estimated_time_minutes": 5
+  }
+}

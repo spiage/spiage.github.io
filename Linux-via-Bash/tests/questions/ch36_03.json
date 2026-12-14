@@ -1,0 +1,129 @@
+{
+  "chapter": "ch36",
+  "subchapter": "03",
+  "title": "Stateful-фильтрация и `conntrack`",
+  "description": "Система отслеживания соединений позволяет принимать решения не по каждому пакету как независимой единице, а с учётом состояния соединения и связанных с ним потоков.",
+  "learning_objectives": [
+    "Conntrack и nftables технически разные компоненты netfilter.",
+    "Система отслеживает состояние соединений и использует его для stateful-фильтрации.",
+    "Новое соединение не следует смешивать с пакетами уже установленного соединения."
+  ],
+  "questions": [
+    {
+      "id": "ch36_03_q01",
+      "type": "single_choice",
+      "difficulty": "easy",
+      "question": "Какой тип соединения относится к уже установленному?",
+      "options": [
+        "established",
+        "new",
+        "related",
+        "invalid"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "`established` относится к уже отслеживаемому соединению.",
+      "references": [
+        "vol4/part7/ch36_firewall_nat/03_stateful_conntrack.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch36_03_q02",
+      "type": "single_choice",
+      "difficulty": "easy",
+      "question": "Для чего нужна категория `related`?",
+      "options": [
+        "Связанные потоки",
+        "Любой новый HTTP-запрос",
+        "Только DNS-запросы",
+        "Только исходящие пакеты"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "`related` описывает потоки, связанные с уже отслеживаемым соединением.",
+      "references": [
+        "vol4/part7/ch36_firewall_nat/03_stateful_conntrack.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch36_03_q03",
+      "type": "single_choice",
+      "difficulty": "medium",
+      "question": "Связаны ли `conntrack` и `nftables` с одним состоянием соединений?",
+      "options": [
+        "`conntrack` отслеживает соединения, `nftables` использует их при фильтрации",
+        "Это одно и то же",
+        "`nftables` не использует conntrack",
+        "Состояние существует только в HTTP"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Это разные компоненты netfilter, совместно используемые для stateful-фильтрации.",
+      "references": [
+        "vol4/part7/ch36_firewall_nat/03_stateful_conntrack.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch36_03_q04",
+      "type": "single_choice",
+      "difficulty": "medium",
+      "question": "Зачем нужен stateful firewall?",
+      "options": [
+        "Отслеживать состояние соединений вместо независимой оценки каждого пакета",
+        "Шифровать DNS",
+        "Заменить TCP",
+        "Сжимать HTTP"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Состояние позволяет пропускать ответы по уже отслеживаемому соединению.",
+      "references": [
+        "vol4/part7/ch36_firewall_nat/03_stateful_conntrack.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch36_03_q05",
+      "type": "single_choice",
+      "difficulty": "hard",
+      "question": "Означает ли `new` ошибку соединения?",
+      "options": [
+        "Да",
+        "Нет"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "`new` обозначает новое соединение, а не ошибку.",
+      "references": [
+        "vol4/part7/ch36_firewall_nat/03_stateful_conntrack.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    }
+  ],
+  "source_refs": [
+    "src/refs/nftables/conntrack__ch36_03.md"
+  ],
+  "metadata": {
+    "created": "2026-12-13",
+    "total_questions": 5,
+    "estimated_time_minutes": 5
+  }
+}

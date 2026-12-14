@@ -1,0 +1,131 @@
+{
+  "chapter": "ch36",
+  "subchapter": "02",
+  "title": "`nftables`: таблицы, цепочки и правила",
+  "description": "Правила `nft` объединяются в цепочки, а цепочки — в таблицы. Базовая цепочка задаёт место обработки пакета и политику по умолчанию.",
+  "learning_objectives": [
+    "Таблица объединяет набор связанных правил `nft`.",
+    "Цепочка определяет место в обработке пакета.",
+    "Правило содержит условие и выполняемое действие."
+  ],
+  "questions": [
+    {
+      "id": "ch36_02_q01",
+      "type": "single_choice",
+      "difficulty": "easy",
+      "question": "Что объединяет таблица `nft`?",
+      "options": [
+        "Набор связанных правил",
+        "Только DNS-записи",
+        "Только TCP-соединения",
+        "Только MAC-адреса"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Таблица `nft` служит контейнером связанных правил.",
+      "references": [
+        "vol4/part7/ch36_firewall_nat/02_nftables_basics.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch36_02_q02",
+      "type": "single_choice",
+      "difficulty": "easy",
+      "question": "Что определяет цепочка `nft`?",
+      "options": [
+        "Место обработки пакета",
+        "Длину DNS-имени",
+        "Тип сертификата",
+        "Номер PID"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Цепочка привязывает правила к определённому месту обработки пакета.",
+      "references": [
+        "vol4/part7/ch36_firewall_nat/02_nftables_basics.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch36_02_q03",
+      "type": "single_choice",
+      "difficulty": "medium",
+      "question": "Что содержит правило `nft`?",
+      "options": [
+        "Условие и действие",
+        "Только имя таблицы",
+        "Только номер порта",
+        "Только HTTP-статус"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Правило сопоставляет пакет условию и выполняет действие.",
+      "references": [
+        "vol4/part7/ch36_firewall_nat/02_nftables_basics.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch36_02_q04",
+      "type": "single_choice",
+      "difficulty": "medium",
+      "question": "Зачем нужны счётчики `nft`?",
+      "options": [
+        "Проверить, срабатывают ли правила",
+        "Подписать пакет",
+        "Изменить DNS",
+        "Запустить HTTP-сервер"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Счётчики показывают фактическую обработку пакетов правилами.",
+      "references": [
+        "vol4/part7/ch36_firewall_nat/02_nftables_basics.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch36_02_q05",
+      "type": "single_choice",
+      "difficulty": "hard",
+      "question": "Достаточно ли проверить только файл конфигурации `nft`?",
+      "options": [
+        "Да, он всегда совпадает с ядром",
+        "Нет, нужно сравнить с действующим ruleset",
+        "Только для UDP",
+        "Только для HTTP"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Файл может отличаться от действующих правил.",
+      "references": [
+        "vol4/part7/ch36_firewall_nat/02_nftables_basics.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    }
+  ],
+  "source_refs": [
+    "src/refs/nftables/nft-basics__ch36_02.md"
+  ],
+  "metadata": {
+    "created": "2026-12-13",
+    "total_questions": 5,
+    "estimated_time_minutes": 5
+  }
+}

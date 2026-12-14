@@ -1,0 +1,129 @@
+{
+  "chapter": "ch39",
+  "subchapter": "05",
+  "title": "Tor и подключаемые транспорты",
+  "description": "Подключаемые транспорты предназначены для обхода сетевых ограничений: они изменяют представление трафика и запускаются как отдельные подпроцессы с межпроцессным взаимодействием.",
+  "learning_objectives": [
+    "Pluggable Transports служат механизмом разработки и развёртывания методов обхода ограничений.",
+    "Транспорты преобразуют представление трафика для противодействия цензуре.",
+    "Для запуска, завершения и межпроцессного взаимодействия предусмотрена отдельная модель."
+  ],
+  "questions": [
+    {
+      "id": "ch39_05_q01",
+      "type": "single_choice",
+      "difficulty": "easy",
+      "question": "Для чего нужны Pluggable Transports?",
+      "options": [
+        "Обход ограничений через преобразование трафика",
+        "Замена сертификатов",
+        "Замена DNS-запросов",
+        "Запуск HTTP-сервера"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Pluggable Transports служат механизмом обхода ограничений.",
+      "references": [
+        "vol4/part7/ch39_proxy_access/05_tor_transports.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch39_05_q02",
+      "type": "single_choice",
+      "difficulty": "easy",
+      "question": "Что преобразует PT?",
+      "options": [
+        "Представление трафика",
+        "Содержимое сертификата",
+        "Номер UDP-порта",
+        "Количество процессов"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "PT изменяет представление трафика для противодействия цензуре.",
+      "references": [
+        "vol4/part7/ch39_proxy_access/05_tor_transports.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch39_05_q03",
+      "type": "single_choice",
+      "difficulty": "medium",
+      "question": "Почему важна версия документации для Xray и PT?",
+      "options": [
+        "Описания могут относиться к разным версиям",
+        "Все версии взаимозаменяемы",
+        "Все параметры одинаковы всегда",
+        "Название продукта не меняется"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Параметры и поведение меняются между версиями.",
+      "references": [
+        "vol4/part7/ch39_proxy_access/05_tor_transports.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch39_05_q04",
+      "type": "single_choice",
+      "difficulty": "medium",
+      "question": "Заменяет ли соединение остальные проверки?",
+      "options": [
+        "Да",
+        "Нет"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Нужно отдельно проверять DNS, TLS, сертификат и маршрут.",
+      "references": [
+        "vol4/part7/ch39_proxy_access/05_tor_transports.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch39_05_q05",
+      "type": "single_choice",
+      "difficulty": "hard",
+      "question": "Входит ли Tor в модель 'установлено соединение — работает приложение'?",
+      "options": [
+        "Да, без дополнительных проверок",
+        "Нет, нужны отдельные проверки DNS и TLS",
+        "Только для UDP",
+        "Только для root"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Соединение само по себе не доказывает успех всего приложения.",
+      "references": [
+        "vol4/part7/ch39_proxy_access/05_tor_transports.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    }
+  ],
+  "source_refs": [
+    "src/refs/tor/pluggable-transports__ch39_05.md"
+  ],
+  "metadata": {
+    "created": "2026-12-13",
+    "total_questions": 5,
+    "estimated_time_minutes": 5
+  }
+}

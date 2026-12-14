@@ -1,0 +1,127 @@
+{
+  "chapter": "ch29",
+  "subchapter": "02",
+  "title": "Жизненный цикл TCP-соединения",
+  "description": "TCP-соединение начинается установлением связи, продолжается двусторонней передачей и завершается закрытием. Новый сокет сам по себе ещё не готов передавать данные.",
+  "learning_objectives": [
+    "Для исходящего соединения используется `connect`, для входящего — последовательность `bind`, `listen`, `accept`.",
+    "Данные нельзя передавать через слушающий или ещё не подключённый сокет.",
+    "TCP обеспечивает полнодуплексную передачу и восстановление потерянных данных повторной передачей."
+  ],
+  "questions": [
+    {
+      "id": "ch29_02_q01",
+      "type": "single_choice",
+      "difficulty": "easy",
+      "question": "Можно ли передавать данные через слушающий TCP-сокет?",
+      "options": [
+        "Да",
+        "Нет"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Документация `tcp(7)` запрещает передачу через слушающий сокет.",
+      "references": [
+        "vol4/part7/ch29_sockets_transport/02_tcp_lifecycle.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch29_02_q02",
+      "type": "single_choice",
+      "difficulty": "easy",
+      "question": "Какая операция делает сокет готовым к исходящему TCP-обмену?",
+      "options": [
+        "Успешный `connect`",
+        "Вызов `listen` без соединения",
+        "Вызов `socket` без адреса",
+        "Вызов `bind` без `connect`"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Успешный `connect` устанавливает исходящее соединение.",
+      "references": [
+        "vol4/part7/ch29_sockets_transport/02_tcp_lifecycle.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch29_02_q03",
+      "type": "single_choice",
+      "difficulty": "medium",
+      "question": "Поддерживает ли TCP передачу данных в обоих направлениях?",
+      "options": [
+        "Да",
+        "Нет"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "TCP предоставляет полнодуплексное соединение.",
+      "references": [
+        "vol4/part7/ch29_sockets_transport/02_tcp_lifecycle.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch29_02_q04",
+      "type": "single_choice",
+      "difficulty": "medium",
+      "question": "Как TCP восстанавливает потерянные данные?",
+      "options": [
+        "Через повторную передачу",
+        "Через новый DNS-запрос",
+        "Через смену MAC-адреса",
+        "Через повторный `bind`"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "TCP обнаруживает потери и повторно передаёт данные.",
+      "references": [
+        "vol4/part7/ch29_sockets_transport/02_tcp_lifecycle.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch29_02_q05",
+      "type": "single_choice",
+      "difficulty": "hard",
+      "question": "Почему `shutdown` нельзя автоматически приравнивать к `close`?",
+      "options": [
+        "`shutdown` всегда создаёт новый сокет",
+        "`shutdown` закрывает выбранное направление, а `close` закрывает дескриптор",
+        "`close` работает только с UDP",
+        "Разницы нет"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Это разные операции интерфейса сокетов.",
+      "references": [
+        "vol4/part7/ch29_sockets_transport/02_tcp_lifecycle.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    }
+  ],
+  "source_refs": [
+    "src/refs/man7/tcp-lifecycle__ch29_02.md"
+  ],
+  "metadata": {
+    "created": "2026-12-13",
+    "total_questions": 5,
+    "estimated_time_minutes": 5
+  }
+}

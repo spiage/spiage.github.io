@@ -1,0 +1,129 @@
+{
+  "chapter": "ch28",
+  "subchapter": "02",
+  "title": "`ip route` и `ip rule`: маршруты и политики выбора",
+  "description": "Команда `ip route` управляет записями таблиц маршрутизации ядра. Она позволяет не только читать таблицу, но и спрашивать у ядра, какой маршрут будет выбран для конкретного адреса.",
+  "learning_objectives": [
+    "`ip route show` отображает записи выбранной таблицы маршрутизации.",
+    "`ip route get` выполняет разрешение маршрута для адреса и показывает результат так, как его видит ядро.",
+    "Запись может содержать префикс, шлюз `via`, выходное устройство `dev`, метрику и таблицу."
+  ],
+  "questions": [
+    {
+      "id": "ch28_02_q01",
+      "type": "single_choice",
+      "difficulty": "easy",
+      "question": "Какая команда спрашивает у ядра фактический маршрут к адресу?",
+      "options": [
+        "`ip route get ADDRESS`",
+        "`ip address flush`",
+        "`ip neigh flush`",
+        "`ss -s`"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "`ip route get` разрешает маршрут вместо простого отображения существующих записей.",
+      "references": [
+        "vol4/part7/ch28_interfaces_routing/02_ip_route_rules.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch28_02_q02",
+      "type": "single_choice",
+      "difficulty": "easy",
+      "question": "Что задаёт атрибут `via` обычного unicast-маршрута?",
+      "options": [
+        "Следующий маршрутизатор",
+        "Локальный MAC-адрес",
+        "Номер TCP-порта",
+        "Длину пакета"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "`via` задаёт следующий маршрутизатор для маршрута.",
+      "references": [
+        "vol4/part7/ch28_interfaces_routing/02_ip_route_rules.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch28_02_q03",
+      "type": "single_choice",
+      "difficulty": "medium",
+      "question": "Поддерживает ли Linux несколько таблиц маршрутизации?",
+      "options": [
+        "Да",
+        "Нет"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "iproute2 адресует таблицы по номеру или имени и позволяет использовать policy routing.",
+      "references": [
+        "vol4/part7/ch28_interfaces_routing/02_ip_route_rules.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch28_02_q04",
+      "type": "single_choice",
+      "difficulty": "medium",
+      "question": "Для чего нужна метрика маршрута?",
+      "options": [
+        "Для задания TTL",
+        "Для предпочтения маршрутов с меньшим значением",
+        "Для выбора DNS-сервера",
+        "Для ограничения MTU"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Меньшее значение metric означает более предпочтительный маршрут.",
+      "references": [
+        "vol4/part7/ch28_interfaces_routing/02_ip_route_rules.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    },
+    {
+      "id": "ch28_02_q05",
+      "type": "single_choice",
+      "difficulty": "hard",
+      "question": "В `main` есть корректный default-маршрут, но `ip route get` выбирает другой путь. Где искать объяснение?",
+      "options": [
+        "Только в DNS",
+        "В правилах policy routing и других таблицах",
+        "В содержимом сертификата",
+        "В числе открытых файлов"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Policy routing может выбрать иную таблицу и изменить итоговый результат.",
+      "references": [
+        "vol4/part7/ch28_interfaces_routing/02_ip_route_rules.md"
+      ],
+      "tags": [
+        "Networks via Bash"
+      ]
+    }
+  ],
+  "source_refs": [
+    "src/refs/man7/ip-route-rule__ch28_02.md"
+  ],
+  "metadata": {
+    "created": "2026-12-13",
+    "total_questions": 5,
+    "estimated_time_minutes": 5
+  }
+}
