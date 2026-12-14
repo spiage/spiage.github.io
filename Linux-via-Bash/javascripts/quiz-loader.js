@@ -307,7 +307,7 @@ const QUIZ_CONFIG = {
       ]
     }
     {
-      part: "Части VII–X. Networks via Bash",
+      part: "Части VII–X. Networks via Linux",
       chapters: [
         {
           id: "ch27",
